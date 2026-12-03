@@ -10,9 +10,9 @@ Uso:
 El script:
   1. Sube la imagen a la API de Hunyuan3D-2.1
   2. Llama a generation_all para generar el modelo 3D
-  3. Descarga el GLB resultante a arte/modelos/fuentes/<id>.glb
+  3. Descarga el GLB resultante a la carpeta de trabajo local, fuera de git, con el nombre del id
   4. Devuelve la ruta para que se procese con:
-     python3 tools/modelos/modelos.py traer <id> --archivo arte/modelos/fuentes/<id>.glb --fuente trellis2 --girar 90
+     python3 tools/modelos/modelos.py traer <id> --archivo <glb> --girar 90
 
 No instala dependencias nuevas: usa solo urllib.request y json de la stdlib.
 """
@@ -222,7 +222,7 @@ def main(argv):
     ap.add_argument("imagen", help="Ruta a la imagen de entrada (JPG/PNG)")
     ap.add_argument("id", help="Id de inventario del animal (p. ej. animal.montura.camello_bactriano)")
     ap.add_argument("--url", default=API_URL, help="URL del espacio de Hugging Face")
-    ap.add_argument("--out", default=None, help="Ruta de salida del GLB (default: arte/modelos/fuentes/<id>.glb)")
+    ap.add_argument("--out", default=None, help="Ruta de salida del GLB (default: la carpeta de trabajo local, fuera de git)")
     a = ap.parse_args(argv[1:])
 
     if not os.path.isfile(a.imagen):

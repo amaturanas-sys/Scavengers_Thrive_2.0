@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Los animales de arte/fuentes/animales/modelos (los que subio el usuario a IMPORTED/Animals/Models): mallas sin esqueleto (de Hunyuan3D, blancas salvo la del leopardo, que trae
+"""Herramienta de la tuberia anterior (v0.18): en v2 los animales se hacen a mano con Canva AI + Hunyuan 3D y se
+dejan en assets/models/animal/<sub>/<id>.glb. Las rutas de trabajo que cita abajo, fuera de git, ya no existen en
+este repo; se conserva por las reglas de color y de esqueleto, que siguen valiendo.
+
+Los animales de arte/fuentes/animales/modelos (los que subio el usuario a IMPORTED/Animals/Models): mallas sin esqueleto (de Hunyuan3D, blancas salvo la del leopardo, que trae
 textura), con su esqueleto de cuadrupedo y sus clips armados aqui.
 
   python3 tools/modelos/animales.py arte/fuentes/animales/modelos arte/fuentes/animales/imagenes [<n> ...]

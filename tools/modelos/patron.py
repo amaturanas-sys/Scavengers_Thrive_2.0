@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""El equipo de los humanoides desde el patron armado a mano: arte/fuentes/patron/model_equipped_01.glb.
+"""El equipo de los humanoides desde el patron armado a mano.
+
+Herramienta de la tuberia anterior (v0.18): en v2 el equipo se modela a mano con Canva AI + Hunyuan 3D y se deja
+en assets/models/<categoria>/<sub>/<id>.glb. Las rutas de trabajo que cita abajo, fuera de git, ya no existen en
+este repo; se conserva por las reglas de anclaje y calce, que siguen valiendo.
 
   python3 tools/modelos/patron.py medir              lo que se lee del patron: cada pieza, su malla de Props, la
                                                      transformacion exacta, la holgura a la piel y su hueso
@@ -2392,7 +2396,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("medir")
     sub.add_parser("cascos", help="cada casco en cada cuerpo: contacto, piel que asoma, techo y borde")
-    r = sub.add_parser("referencias", help="arte/fuentes/patron/cascos_colocados.glb desde las referencias del usuario")
+    r = sub.add_parser("referencias", help="cascos_colocados.glb (carpeta de trabajo, fuera de git) desde las referencias del usuario")
     r.add_argument("carpeta", help="la carpeta con Model equipped 02.glb a 07.glb (IMPORTED/References 3d)")
     h = sub.add_parser("hacer")
     h.add_argument("ids", nargs="*")

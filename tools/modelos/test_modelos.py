@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pruebas de la tuberia de modelos (tools/modelos), sin GPU ni red: una fuente sintetica hace de
-salida de TRELLIS.2 (una vasija densa con textura). Corre en el CI (con las dependencias de
+salida de un generador 3D (una vasija densa con textura). Corre en el CI (con las dependencias de
 requirements.txt) y a mano: python3 tools/modelos/test_modelos.py
 """
 import json
@@ -30,11 +30,11 @@ RED, CLAY, BLACK = (200, 30, 30), (176, 98, 60), (30, 24, 20)
 
 
 class Salta(Exception):
-    """Una prueba que no se puede correr aca: le falta una referencia de arte/ que no se migro (no es un fallo)."""
+    """Una prueba que no se puede correr aca: le falta una referencia que no se migro (no es un fallo)."""
 
 
 def fuente_trellis(path):
-    """Una vasija de revolucion como las de TRELLIS: densa, con textura, +Y arriba, de un metro, con
+    """Una vasija de revolucion como las de un generador de malla: densa, con textura, +Y arriba, de un metro, con
     una mancha roja hacia -Z (para ver el giro) y un pedacito suelto (el ruido de la generacion)."""
     prof = np.array([[0.0, 0.0], [0.30, 0.0], [0.42, 0.25], [0.40, 0.55], [0.22, 0.80], [0.18, 0.95], [0.24, 1.0], [0.0, 1.0]])
     jar = trimesh.creation.revolve(prof, sections=96).subdivide().subdivide()
@@ -134,7 +134,7 @@ def test_check_model(tmp):
     big = dict(it, tris_max="20")
     errors, _ = modelos.check_model(big, ok_path)
     assert errors and "tris_max" in errors[0], errors
-    # Una textura grande (la de TRELLIS sin bajar) es un error; el modelo flotando, un aviso.
+    # Una textura grande (la original sin reducir) es un error; el modelo flotando, un aviso.
     box = trimesh.creation.box(extents=[0.6, 0.5, 0.6])
     box.apply_translation([0, 0.6, 0])
     img = Image.fromarray(np.zeros((512, 512, 3), np.uint8) + 120)

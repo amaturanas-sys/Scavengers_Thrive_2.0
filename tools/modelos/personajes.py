@@ -2,6 +2,10 @@
 """Las 67 personas de IMPORTED/CHARACTERS (rama cline/modelos-animales) como la gente del juego
 (docs/PLAN_BIBLIOTECAS_Y_MONTURA.md, fase 3).
 
+Herramienta de la tuberia anterior (v0.18): en v2 las personas se hacen a mano con Canva AI + Hunyuan 3D y se dejan
+en assets/models/personaje/<sub>/<id>.glb. Las rutas de trabajo que cita abajo, fuera de git, ya no existen en este
+repo.
+
 Las mallas (MODELS, de Hunyuan3D: 5000 triangulos, sin color) salieron de las imagenes de IMAGES (de frente, en pose T,
 sobre un croma verde o menta), pero los nombres no dicen cual es cual. El primer paso es emparejarlas:
 
@@ -1551,7 +1555,7 @@ def main():
     c = sub.add_parser("candidatas", help="la ficha de las 3 imagenes candidatas de cada malla")
     c.add_argument("base", help="la carpeta CHARACTERS (con IMAGES y MODELS)")
     c.add_argument("--salida", default=FICHAS)
-    t = sub.add_parser("traer", help="las mallas y las imagenes elegidas, a arte/fuentes/personajes")
+    t = sub.add_parser("traer", help="las mallas y las imagenes elegidas, a la carpeta de trabajo (fuera de git)")
     t.add_argument("base", help="la carpeta CHARACTERS (con IMAGES y MODELS)")
     t.add_argument("--eleccion", default="", help="las que no son la A, como 34=C,51=B (el 29/11: todas A)")
     e = sub.add_parser("espaldas", help="las espaldas de las dos hojas del usuario, recortadas para cada persona")

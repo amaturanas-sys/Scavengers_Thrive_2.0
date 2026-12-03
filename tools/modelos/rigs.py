@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Los rigs de referencia de los animales, llevados a otras mallas.
 
+Herramienta de la tuberia anterior (v0.18): en v2 los animales se hacen a mano con Canva AI + Hunyuan 3D, con su
+esqueleto y sus clips, y se dejan en assets/models/animal/<sub>/<id>.glb. Las rutas de trabajo que cita abajo, fuera
+de git, ya no existen en este repo; se conserva por las reglas de marcas y pesos, que siguen valiendo.
+
 El usuario subio a IMPORTED/Better animals/Modelos tres rigs hechos (en arte/fuentes/animales/rigs):
 - caballo.glb: un burro con el esqueleto de caballo (56 huesos: la columna en seis, la cabeza con orejas, hocico y
   boca, cada pata en seis y la cola en cuatro) y sus clips (Idle, Walk, Trot, Run, Eating, Rear, Kick, Death...);

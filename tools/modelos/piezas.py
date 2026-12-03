@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Piezas low-poly con textura, desde una hoja de tres vistas (frente | lado | espalda), al estilo de PS2:
+"""Herramienta de la tuberia anterior (v0.18), para la hoja de tres vistas. En v2 las piezas se generan con Hunyuan
+3D a partir de las vistas ortograficas de Canva AI y se dejan en su ruta canonica de assets/models/; las rutas de
+trabajo que cita abajo, fuera de git, ya no existen en este repo.
+
+Piezas low-poly con textura, desde una hoja de tres vistas (frente | lado | espalda), al estilo de PS2:
 pocas caras, una textura chica (<= 256 px, filtro de punto) y sin luz horneada. Para lo duro: armas, escudos,
 cascos; y para el volumen de personas y animales.
 
@@ -37,7 +41,7 @@ cresta o el penacho de arriba, de otro color, va aparte como una aleta plana), -
 redondos, no tan hondos como el torso), --res N (volumen: celdas del lado mas largo), --filas N --fila K
 (varios objetos en la hoja), --vertical (las vistas una debajo de la otra),
 --umbral U (el fondo), --voltear-lado, --textura 256, --salida RUTA (si no, la del id; personas y animales van
-a arte/modelos/para_riggear/), --sin-inventario (no toca assets/inventario.tsv ni el manifiesto).
+a la carpeta de trabajo para riggear, fuera de git), --sin-inventario (no toca assets/inventario.tsv ni el manifiesto).
 Dependencias: las de tools/modelos/requirements.txt.
 """
 import argparse
