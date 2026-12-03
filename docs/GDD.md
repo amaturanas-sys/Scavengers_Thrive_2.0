@@ -54,7 +54,7 @@ RPG de mundo abierto en 3D con gráficos pixel/low-res, ambientado en las estepa
   - **Dones:** de 1 a 3 sorteados, entre mayor talla, rapidez, fuerza, aguante, arma especial, sanación, puntería y monta. Cada don se traduce en multiplicadores de combate.
   - **Rasgo de tropa:** lo fija su aspiración. Por ejemplo, quien sueña con un clan propio es ambicioso.
   - **En la tropa:** pueden ser integrantes o prisioneros, y siguen la moral de la tribu (desertar, rebelarse, ser desterrados). Si uno deserta, la moral de todos cae; y tienden a encabezar las rebeliones.
-  - Ver [NARRATIVA.md](NARRATIVA.md#reputación-y-grandes-guerreros).
+  - Ver «Reputación y grandes guerreros» en la narrativa (documento no migrado: `docs/NARRATIVA.md`).
 - **Afinidad con los pueblos del mundo:** las decisiones secundarias y la conducta del jugador mueven la hostilidad o afinidad de cada pueblo hacia la tribu.
 
 **Pendiente de definir:** consecuencias jugables de una rebelión (duelo por el liderazgo, escisión de la tropa), cómo se ganan nuevos reclutas en el mundo, economía del tributo.
@@ -638,7 +638,7 @@ Cada asentamiento del mundo (las capitales y las aldeas de `world.h`) tiene su e
   - El tesoro paga a los soldados (0,5 por día); se reclutan con armas de la armería si hay paga para veinte días. Si no alcanza, los mercenarios se van y los soldados desertan.
   - Con plata de sobra, por encima de la reserva (1,5 por alma), llegan mercenarios (1,2 por día). Bajo la reserva, no se les renueva el contrato.
 - **La ciudad crece desde el centro** (`city_layout`, de la semilla y de su gente):
-  - en la capital, el palacio mirando a una de sus cuatro puertas y, alrededor, la fundición, el cuartel y la carpintería, al estilo de su región; después, dos anillos de casas (las grandes adentro), con graneros, el templo del fuego (desierto y altiplano) y carretas-casa (estepa). Todo sale del kit de edificios de la edad del hierro (`src/sim/buildkit.c`, v0.10.0; ver [ARQUITECTURA_EDAD_DEL_HIERRO.md](ARQUITECTURA_EDAD_DEL_HIERRO.md));
+  - en la capital, el palacio mirando a una de sus cuatro puertas y, alrededor, la fundición, el cuartel y la carpintería, al estilo de su región; después, dos anillos de casas (las grandes adentro), con graneros, el templo del fuego (desierto y altiplano) y carretas-casa (estepa). Todo sale del kit de edificios de la edad del hierro (`src/sim/buildkit.c`, v0.10.0; ver el documento del kit (no migrado: `docs/ARQUITECTURA_EDAD_DEL_HIERRO.md`));
   - afuera, entre las puertas, los campos y dos corrales, en huecos fijos que no se mueven cuando la ciudad crece, en seco y sin cuesta;
   - las tiendas de los mercenarios, junto a la puerta principal;
   - la aldea, un anillo de casas chicas (la del jefe, un poco más grande), sus campos y un corral.
@@ -766,7 +766,7 @@ De las hojas del cuaderno del usuario; el detalle, en [PLAN_TACTICO_Y_CUEVAS.md]
 - **Las cuevas (B1 a B3):** cada guarida tiene la suya (de la semilla): de fieras, abandonada, de forajidos, de una tribu o
   almacén del imperio. Junto a la boca, F la explora (se carga aparte): un vestíbulo, la bajada sin vuelta a la Cisterna
   Magna y el anillo de recámaras por donde se sale, por pasillos largos y con vueltas. Las salas son grandes y altas (v0.14.0,
-  el techo a más de tres personas; [PLAN_CUEVAS_GRANDES.md](PLAN_CUEVAS_GRANDES.md)), con la roca, las estalactitas y las
+  el techo a más de tres personas; documento no migrado: `docs/PLAN_CUEVAS_GRANDES.md`), con la roca, las estalactitas y las
   estalagmitas de voxeles. Adentro, la oscuridad y las antorchas; F toma lo que hay (cofres, ánforas, armas, botín,
   vetas, huesos, nidos), enciende antorchas y fogatas, muestra las pinturas y libera prisioneros (se unen a la tribu o te
   traicionan). Las habitadas tienen guardias que salen a la boca una vez por día. Desde afuera, la boca dice de quién
@@ -800,7 +800,7 @@ Botes, veleros, barcos, carruajes y yunta de bueyes con carreta (transporte del 
 - Pendiente: biomas (desierto, montaña, ríos), asentamientos de los reinos, clima.
 
 ## Narrativa
-Historia principal con protagonista de **nombre elegido por el jugador**: hijo de un jefe nómade exiliado, traicionado por su medio-hermano, que sobrevive en cinco climas bajo la filosofía *Scavengers Thrive* y regresa a la ciudad de su infancia. El prólogo se juega con el padre, a caballo, durante la masacre. Hay **tres finales** (asedio, asesinato o exilio del medio-hermano) que cambian el mundo, y la partida continúa después. Argumento completo en [NARRATIVA.md](NARRATIVA.md). Los diálogos y las escenas los define el autor.
+Historia principal con protagonista de **nombre elegido por el jugador**: hijo de un jefe nómade exiliado, traicionado por su medio-hermano, que sobrevive en cinco climas bajo la filosofía *Scavengers Thrive* y regresa a la ciudad de su infancia. El prólogo se juega con el padre, a caballo, durante la masacre. Hay **tres finales** (asedio, asesinato o exilio del medio-hermano) que cambian el mundo, y la partida continúa después. Argumento completo en la narrativa (documento no migrado: `docs/NARRATIVA.md`). Los diálogos y las escenas los define el autor.
 
 ## Dirección de arte
 - 3D low-poly con sombreado plano, renderizado a 640×360 y escalado sin suavizado.
@@ -812,6 +812,6 @@ Historia principal con protagonista de **nombre elegido por el jugador**: hijo d
 
 ## Preguntas abiertas
 - Título definitivo.
-- Preguntas de la narrativa: ver [NARRATIVA.md](NARRATIVA.md#preguntas-abiertas-para-el-autor).
+- Preguntas de la narrativa: ver la narrativa (documento no migrado: `docs/NARRATIVA.md`).
 - ¿Muerte permanente del líder o escenarios de derrota a lo Outward?
 - Escala del mapa y número de reinos.

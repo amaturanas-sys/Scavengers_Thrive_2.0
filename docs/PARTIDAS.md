@@ -1,6 +1,6 @@
 # Partidas guardadas
 
-Desde la v0.4.4 la partida es una **lista de bloques**, uno por módulo, y cada bloque lleva el **esquema** de su struct: el nombre, el tipo, la posición y el tamaño de cada campo. Así una versión nueva del juego carga las partidas de las anteriores aunque los structs hayan cambiado, que es lo que pasará en casi todas las fases del [plan grande](PLAN_GRAN_ACTUALIZACION.md).
+Desde la v0.4.4 la partida es una **lista de bloques**, uno por módulo, y cada bloque lleva el **esquema** de su struct: el nombre, el tipo, la posición y el tamaño de cada campo. Así una versión nueva del juego carga las partidas de las anteriores aunque los structs hayan cambiado, que es lo que pasará en casi todas las fases del plan grande (documento no migrado: `docs/PLAN_GRAN_ACTUALIZACION.md`).
 
 Antes (hasta la v0.4.3) la partida era plana: los structs uno tras otro, tal como estaban en memoria, con una huella de sus tamaños. Si cambiaba un solo tamaño, la partida no se podía cargar. Esas partidas se siguen leyendo con su esquema congelado y se reescriben en el formato nuevo la próxima vez que se guardan.
 

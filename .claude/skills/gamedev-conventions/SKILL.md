@@ -1,9 +1,22 @@
 ---
 name: gamedev-conventions
-description: Cross-engine game development conventions and standards for the game-dev team
+description: Cross-engine game development conventions and standards for the game-dev team, with the SCAVENGERS THRIVE (C11 + raylib 5.5) reading of each rule.
 ---
 
 # Game Dev Team Conventions
+
+## En este repo (v2)
+
+`AGENTS.md` manda; esta skill traduce las convenciones genéricas al proyecto.
+- **C11 + raylib 5.5**, sin ECS genérico, sin motor de terceros. `src/sim/` no incluye raylib.
+- **Sin asignaciones por cuadro:** arreglos fijos con `*_MAX`, estructuras planas, nada de contenedores que
+  crezcan en el update.
+- **Instancing** para lo repetido: vegetación, árboles y (cuando llegue `src/entities/`) NPCs, monturas y fauna
+  por VAT con `DrawMeshInstanced`.
+- **Estado serializable:** la partida es una lista de bloques con su esquema (`src/game/save_*.c`,
+  `docs/PARTIDAS.md`); los enums crecen al final.
+- **Shaders dobles:** todo shader va en `assets/shaders/glsl330/` y en `glsl100/` (`precision highp float;` en
+  el vértice).
 
 ## General
 
@@ -78,4 +91,4 @@ description: Cross-engine game development conventions and standards for the gam
 - Agents should not modify files outside their responsibility
 - Engine-dev and gameplay-dev agree on system interfaces before implementation
 - All changes must follow patterns found in the existing codebase
-- Use the engine-specific skill as your primary reference
+- Use the engine-specific skill (`estepa`) as your primary reference

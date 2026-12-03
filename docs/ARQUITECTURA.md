@@ -134,5 +134,5 @@ docs/       Diseño, roadmap, arquitectura
 
 ## Testing
 - `ctest` corre `sim_tests`: unas 130 pruebas y más de 150 000 comprobaciones (cada versión las dice en su PR).
-- **Las guardas** (`tools/ci/guardas.py`, en el CI de cada PR y en el pre-push del Codespace): pruebas que no se borran ni se recortan, enums que crecen al final, un tipo en un solo header, nada vacío ni suelto, versiones con sus novedades (ver [GUIA_IA.md](GUIA_IA.md), sección 6).
+- **Las guardas** (`tools/ci/guardas.py`, en el CI de cada PR y en el pre-push del Codespace): pruebas que no se borran ni se recortan, enums que crecen al final, un tipo en un solo header, nada vacío ni suelto, versiones con sus novedades (ver [AGENTS.md](../AGENTS.md), §4 y §5).
 - CI compila el juego, corre los tests, las partidas de referencia y genera una captura del render bajo Xvfb como artefacto.

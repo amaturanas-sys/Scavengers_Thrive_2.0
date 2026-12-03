@@ -51,7 +51,7 @@ Para actualizar el skill: copiar de nuevo `skills/cad` del repositorio de text-t
 
 # Inventario editable en Nomad Sculpt (`nomad.py`)
 
-`nomad.py` genera en [`arte/nomad/`](../../arte/nomad/README.md) un modelo de partida (blockout low-poly en GLB) para cada id del inventario, todos mapeados sobre un único atlas de materiales pintable a mano. Solo usa Python 3 y Pillow. No escribe nada en `assets/models/` ni en `assets/textures/`.
+`nomad.py` genera en `arte/nomad/` (fuera del repo v2) un modelo de partida (blockout low-poly en GLB) para cada id del inventario, todos mapeados sobre un único atlas de materiales pintable a mano. Solo usa Python 3 y Pillow. No escribe nada en `assets/models/` ni en `assets/textures/`.
 
 ```bash
 python3 tools/assets/nomad.py atlas [--forzar]             # atlas_materiales.png (solo si falta), guía ×4 y TSV de celdas

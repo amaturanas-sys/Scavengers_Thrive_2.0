@@ -4,15 +4,15 @@
 > sola) y de A2 a B3 del #139 al #144. La revisión final los corrigió y completó en la rama del #138, y salen juntas en la
 > **v0.13.0**. Lo que queda pendiente está marcado como tal en cada fase.
 
-Pedido (2 de noviembre de 2026): cinco hojas del cuaderno del usuario y un documento que las resume («actualización maestra»). Las hojas están en [`docs/hojas/`](hojas/):
+Pedido (2 de noviembre de 2026): cinco hojas del cuaderno del usuario y un documento que las resume («actualización maestra»). Las hojas del cuaderno no se migraron (vivían en `docs/hojas/`); queda la tabla que las resume:
 
 | Hoja | Qué dice |
 |---|---|
-| [Sistema de equipamiento y combate](hojas/equipamiento_combate.jpg) | La fila numérica elige lo que se tiene en la mano; Tab cambia lo que va en ella (el cursor y un número). H J K L según la espada y el escudo; 1 enfunda la espada, 2 guarda el escudo. |
-| [Otros ítems, sigilo y armas de rango](hojas/barra_sigilo_rango.jpg) | Beber, el lazo, el gancho de asedio y la montura desde la barra. G agarra por la espalda: H ejecuta, I empuja. Con armas de rango, el clic elige al de delante y cambia a la izquierda o la derecha; mantenerlo 1 s lo suelta. |
-| [Selector de objetivos](hojas/selector_objetivos.jpg) | El personaje mira siempre al objetivo. 5 s de día, 7 s de noche, 3 s con luz. C para cubrirse antes de ser visto; disparar el arco desde la cobertura. |
-| [Cuevas y mazmorras](hojas/cuevas_planta.jpg) | El umbral de roca y la cara plana que finge el túnel. La Cisterna Magna en el centro y las recámaras alrededor, a distintas alturas; la bajada desde el umbral, empinada y sin vuelta. |
-| [Los tipos de cueva](hojas/cuevas_tipos.jpg) | Animales, bestias terribles (pendiente), forajidos, tribus, imperios y abandonadas; lo que hay en cada una; los prisioneros que se unen o traicionan. |
+| Sistema de equipamiento y combate | La fila numérica elige lo que se tiene en la mano; Tab cambia lo que va en ella (el cursor y un número). H J K L según la espada y el escudo; 1 enfunda la espada, 2 guarda el escudo. |
+| Otros ítems, sigilo y armas de rango | Beber, el lazo, el gancho de asedio y la montura desde la barra. G agarra por la espalda: H ejecuta, I empuja. Con armas de rango, el clic elige al de delante y cambia a la izquierda o la derecha; mantenerlo 1 s lo suelta. |
+| Selector de objetivos | El personaje mira siempre al objetivo. 5 s de día, 7 s de noche, 3 s con luz. C para cubrirse antes de ser visto; disparar el arco desde la cobertura. |
+| Cuevas y mazmorras | El umbral de roca y la cara plana que finge el túnel. La Cisterna Magna en el centro y las recámaras alrededor, a distintas alturas; la bajada desde el umbral, empinada y sin vuelta. |
+| Los tipos de cueva | Animales, bestias terribles (pendiente), forajidos, tribus, imperios y abandonadas; lo que hay en cada una; los prisioneros que se unen o traicionan. |
 
 ---
 
@@ -229,9 +229,9 @@ Lo tomado, encendido o rescatado queda en `GameActions.cave_done` (un bit por ob
 `--cueva tipo[:lugar]` (tipo: `animal`, `abandonada`, `forajidos`, `tribu`, `imperio`; lugar: una sala o `boca`, `celda`,
 `dialogo`, `nido`, `huevos`, `presa`, `botin`, `arma`, `cofre`, `anfora`, `deposito`, `pintura`, `fogata`, `antorcha`,
 `veta`, `columna`, o algo del decorado: `racimo`, `poza`, `claraboya`, `jergon`, `alfombra`, `brasero`, `estela`...; la
-lista, en [PLAN_CUEVAS_GRANDES.md](PLAN_CUEVAS_GRANDES.md#1b-el-plan-de-cada-tipo-v0143-hecho)), `--cueva-f` (F en el cuadro 20; con el diálogo abierto, romper las cadenas), `--antorcha` (encendida
+lista, en el plan de las cuevas (documento no migrado: `docs/PLAN_CUEVAS_GRANDES.md`)), `--cueva-f` (F en el cuadro 20; con el diálogo abierto, romper las cadenas), `--antorcha` (encendida
 en la mano), `--caminar adelante|atras` e `--ir boca-<tipo>` (la más cercana; `boca-<tipo>-ladera`, la de ese tipo con
-más desnivel en la boca; con `-lado` al final, desde un costado). Las capturas: [CAPTURAS.md](CAPTURAS.md#las-cuevas).
+más desnivel en la boca; con `-lado` al final, desde un costado). Las capturas: `docs/CAPTURAS.md` (documento no migrado).
 
 ---
 

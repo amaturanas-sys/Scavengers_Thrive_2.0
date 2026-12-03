@@ -1,11 +1,17 @@
 ---
 name: engine-patterns
-description: Cross-engine design pattern comparison for game development including ECS, state machines, networking, and common architectures
+description: Cross-engine design pattern comparison for game development including ECS, state machines, networking, and common architectures, with notes on how SCAVENGERS THRIVE applies them.
 ---
 
 # Cross-Engine Design Patterns
 
 A reference for implementing common game patterns across different engines. Use this when deciding on architecture or translating patterns between engines.
+
+> **En SCAVENGERS THRIVE (C11 + raylib 5.5)** ninguno de estos patrones se copia tal cual: no hay ECS ni clases.
+> Las reglas viven en `src/sim/` (C puro, determinista, sin raylib), el estado es un struct plano por módulo con
+> arreglos fijos, las transiciones son funciones explícitas y la partida se guarda como bloques con esquema
+> (`docs/PARTIDAS.md`). El patrón de instancing aplica a vegetación, árboles y, en `src/entities/`, a los NPCs,
+> monturas y fauna por VAT con `DrawMeshInstanced`. `AGENTS.md` manda.
 
 ## Entity-Component-System (ECS)
 
