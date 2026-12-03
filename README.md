@@ -244,7 +244,7 @@ El objetivo con Ctrl+Q y Ctrl+E (v0.10.5): en combate, `Ctrl+Q` pasa al enemigo 
 
 Personajes con equipamiento, sin conectar (v0.10.8): `src/entities/` tiene la base de un sistema de personajes 3D con piezas de armadura en los huesos y texturas por material. Nada del juego lo usa todavía: espera los cuerpos riggeados y los modelos de cada pieza (ver `docs/ARQUITECTURA.md`).
 
-Las 67 personas de la estepa (v0.18.0), la fase 3 de [docs/PLAN_BIBLIOTECAS_Y_MONTURA.md](docs/PLAN_BIBLIOTECAS_Y_MONTURA.md):
+Las 67 personas de la estepa (v0.18.0), la fase 3 de `docs/PLAN_BIBLIOTECAS_Y_MONTURA.md` (no migrado):
 - **Cada NPC, una persona:** la tropa y los enemigos ya no llevan el cuerpo de su clase, sino una de las 67 personas de
   `IMPORTED/CHARACTERS` (en `arte/fuentes/personajes`). Se elige por el oficio, el sexo y la región de donde sale
   (`gente_cuerpo`, `src/sim/gente.c`): la gente del desierto y la de los glaciares del altiplano tienen las suyas; los
@@ -263,7 +263,7 @@ Las 67 personas de la estepa (v0.18.0), la fase 3 de [docs/PLAN_BIBLIOTECAS_Y_MO
 Pruebas: `--ver personaje.gente.p05 --patron empunado` (o `guardado`): una persona animada con los clips de su clase, de
 frente y de espaldas. `--enemigos bandidos`: una banda delante del jugador, cada uno con su persona y sus colores.
 
-La montura que anda, las ovejas y la liebre (v0.17.5), con el plan en [docs/PLAN_BIBLIOTECAS_Y_MONTURA.md](docs/PLAN_BIBLIOTECAS_Y_MONTURA.md):
+La montura que anda, las ovejas y la liebre (v0.17.5), con el plan en `docs/PLAN_BIBLIOTECAS_Y_MONTURA.md` (no migrado):
 - **La marcha de la montura:** antes se deslizaba con el clip de quieta, porque nadie le medía la velocidad. Ahora la
   mide al seguirte (`mount_follow`, `src/sim/riding.h`) y anda con el clip que le toca. El caballo multiplica tu paso
   por 2,4: con sigilo trota (unos 4 m/s), con W galopa (de 8 a 10) y corriendo va al galope tendido (de 17 a 20).
@@ -549,7 +549,7 @@ el detalle, en [docs/PLAN_TACTICO_Y_CUEVAS.md](docs/PLAN_TACTICO_Y_CUEVAS.md#b1-
   una plaza de losas y los estandartes en sus mástiles.
 
 Las cuevas como sus referencias (v0.14.4), con las 20 imágenes de Perchance del usuario (cuatro por tipo; lo que se
-tomó, en [docs/PLAN_CUEVAS_GRANDES.md](docs/PLAN_CUEVAS_GRANDES.md#lo-que-se-tomó-de-las-referencias-de-perchance)):
+tomó, en `docs/PLAN_CUEVAS_GRANDES.md` (no migrado)):
 - **En todas:** la roca en facetas, como el low poly de las imágenes, y el decorado con sombra en cada cara (antes, de un
   solo color). En las cuevas frías, el fuego alumbra más blanco y la roca sigue de su color.
 - **La guarida de fieras:** el lago oscuro con el reflejo de la luz que baja, rayos fríos y enredaderas en el agujero,
@@ -564,7 +564,7 @@ tomó, en [docs/PLAN_CUEVAS_GRANDES.md](docs/PLAN_CUEVAS_GRANDES.md#lo-que-se-to
   alumbran cerca y el óculo con su anillo de piedra.
 - **Con `--cueva tipo:lugar`**, también `columna_rota`, `marco`, `antorcha_pared`, `tapiz` y `poste`.
 
-Las cuevas por dentro, según quién vive en ellas (v0.14.3), con el plan de [docs/PLAN_CUEVAS_GRANDES.md](docs/PLAN_CUEVAS_GRANDES.md#1b-el-plan-de-cada-tipo-v0143-hecho):
+Las cuevas por dentro, según quién vive en ellas (v0.14.3), con el plan de `docs/PLAN_CUEVAS_GRANDES.md` (no migrado):
 - **Cada tipo tiene su forma, su roca, su luz y su decorado**, armados con el orden de WorldClaw (el plan, la forma, lo
   de cada sala y la revisión mirando capturas):
   - **la guarida de fieras:** caliza gris azulada y mojada, con entrantes; en la Cisterna, un lago oscuro, columnas
@@ -640,7 +640,7 @@ Las estructuras de voxeles y los modelos (v0.14.0):
 - **Personas, animales y armas al estilo PS2** (`tools/modelos/piezas.py`): pocas caras y la textura de su hoja. Los
   animales, al tamaño de los ejemplares más grandes de su especie.
 
-Las cuevas grandes (v0.14.0), la base del plan de [docs/PLAN_CUEVAS_GRANDES.md](docs/PLAN_CUEVAS_GRANDES.md):
+Las cuevas grandes (v0.14.0), la base del plan de `docs/PLAN_CUEVAS_GRANDES.md` (no migrado):
 - **Explorar:** junto a la boca, `F` (o un toque en el aviso). La cueva se carga aparte, con «Explorando la cueva...» en
   pantalla, y se entra; al salir caminando por la boca, se libera. Mientras tanto el mundo de afuera ni se mueve ni se
   dibuja.

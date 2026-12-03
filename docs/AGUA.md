@@ -9,7 +9,7 @@ shader, con el vaivén de los lagos, la corriente de los ríos, las olas en la c
 cascadas; y la **fase 5 (v0.11.4)**: los bordes, con el muro de roca tras el canal del bosque y el mar abierto, donde
 espera el tiburón. Están todas.
 
-![El agua](mundo/agua.png)
+*Imagen no migrada: El agua (`mundo/agua.png`).*
 
 *Un lago del altiplano · el desborde de un lago glaciar, por donde sale su río · una cascada en la estepa · un
 río de meandros en la estepa · un río trenzado del deshielo · un arroyo junto al glaciar (`--ir lago`,
@@ -164,7 +164,7 @@ esté seco (`terrain_water_full`).
    aguanta (y lo rompen como antes). Los peces no se ven ni se pescan donde el agua se fue. Las construcciones,
    los árboles del campamento y el pasto que puede quemarse miran el agua completa.
 
-![Las estaciones del agua](mundo/estaciones.png)
+*Imagen no migrada: Las estaciones del agua (`mundo/estaciones.png`).*
 
 *El mismo lugar en dos momentos del año: un río de meandros del glaciar en otoño y ya seco · un lago glaciar
 antes y después de helarse · el mar al romperse su hielo en la primavera y helado en invierno · la lengua del
@@ -211,7 +211,7 @@ glaciar en la primavera y retirada en el verano (`--ir meandro`, `lago`, `mar`, 
 6. **Las partidas** guardan quién está hundido (`Npc.sunk`, `Animal.sunk`) y los agujeros para pescar; las
    anteriores cargan sin ninguno.
 
-![Hielo, nado y pesca](mundo/hielo_nado_pesca.png)
+*Imagen no migrada: Hielo, nado y pesca (`mundo/hielo_nado_pesca.png`).*
 
 *La escolta cruza un río a nado y sale a la orilla · un compañero que rompió el hielo espera a que lo saquen ·
 el agujero para pescar en el lago helado (`--ir meandro --trampa nado`; `--dia 25 --ir lago`, con
@@ -263,7 +263,7 @@ respiran y la malla de espuma); `--sin-shader` lo muestra.
      deforma;
    - el CI compila el juego para OpenGL ES 2.0 y lo dibuja con Mesa: el shader de Android se prueba en cada PR.
 
-![Cómo se ve el agua](mundo/como_se_ve_el_agua.png)
+*Imagen no migrada: Cómo se ve el agua (`mundo/como_se_ve_el_agua.png`).*
 
 *La corriente del río, con la espuma de quien nada · las olas del mar en las rocas · un lago glaciar por su
 desborde · los rápidos de un arroyo · la cascada de cerca, con su bruma · el agua sin su shader (`--ir meandro
@@ -300,7 +300,7 @@ desborde · los rápidos de un arroyo · la cascada de cerca, con su bruma · el
    - **el druida**, de una vez: «Curar mis secuelas» en su diálogo (F junto a él), por dos hierbas y una miel.
 5. **Las partidas** guardan las secuelas de cada uno (las anteriores cargan sin ninguna).
 
-![Los bordes](mundo/los_bordes.png)
+*Imagen no migrada: Los bordes (`mundo/los_bordes.png`).*
 
 *El muro de roca del otro lado del canal, desde la orilla y desde arriba · la aleta del tiburón alrededor de quien
 nada mar adentro · despierta en la playa, herido y con secuelas (`--ir muro-canal`; `--ir canal --dron 45`;

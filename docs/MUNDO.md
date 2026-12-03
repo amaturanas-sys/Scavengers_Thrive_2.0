@@ -4,7 +4,7 @@ El mundo es una **gran tierra casi redonda** de 4,8 km de radio medio. Su borde 
 
 El norte es −Z y el este +X.
 
-![Seis semillas](mundo/semillas.png)
+*Imagen no migrada: Seis semillas (`mundo/semillas.png`).*
 
 *Seis mundos (semillas 1206, 7, 42, 1984, 2024 y 31337) generados con las mismas reglas.*
 
@@ -27,7 +27,7 @@ El norte es −Z y el este +X.
 | **Estructuras** | Unas 78 por mundo, según la región (de ellas, veintiséis fortalezas derruidas, en todas las regiones, y seis ciudades enterradas, en el desierto; v0.14.7: eran catorce y dos). Al verlas quedan en el mapa. Las ruinas son kurganes, balbales, piedras de ciervos, fortalezas derruidas, ciudades enterradas, asentamientos antiguos y petroglifos. En uso están los caravasares, torres de vigía, ovoos, pozos y embarcaderos. Reparto por región: estepa (kurganes, balbales, piedras de ciervos, ovoos, pozos, caravasar); bosque (fortalezas, torres, petroglifos); altiplano (ovoos, piedras de ciervos, petroglifos); costa (embarcaderos, túmulos); desierto (ciudades enterradas, caravasares, pozos); fortalezas derruidas en todas (de cuatro a siete por región). |
 | **Reinos** | Estepa: **Kanato de Hierro** (al que la tribu rinde tributo). Bosque: **Principado de los Pinos Negros**. Altiplano: **Señorío del Glaciar**. Costa: **Jarlazgo de la Costa Helada**. Desierto: **Reino de los Oasis**. |
 
-![La v0.17.0](mundo/v0.17.png)
+*Imagen no migrada: La v0.17.0 (`mundo/v0.17.png`).*
 
 *La v0.17.0: el arrecife con su pasto marino y sus algas, y el mar hondo · la transición de la estepa al bosque, en
 manchas · la de la estepa al desierto, seca · la frontera del bosque con el desierto, con los árboles secos y muertos
@@ -93,11 +93,11 @@ manchas · la de la estepa al desierto, seca · la frontera del bosque con el de
 
   Las formaciones son modelos de voxeles (`voxs_draw_feature`, 4 variantes de cada una; `--formaciones desierto|hielo|costa` las muestra). La arena, el hielo, la creta y la arenisca van casi sin tono de celda a celda (`VoxGrid.tone`): las capas y las grietas los dibujan. El suelo usa tres celdas del atlas: arena volcánica, cantos rodados y seracs.
 
-  ![Paisajes](mundo/paisajes.png)
+  *Imagen no migrada: Paisajes (`mundo/paisajes.png`).*
 
   *Farallones y basalto en los fiordos, roquerío con espuma, arroyo con cantos y rápidos · cañón con farallones en estratos, torre de arenisca y creta, frente de seracs (hasta la v0.14.1).*
 
-  ![Los muros y las formaciones](mundo/muros.png)
+  *Imagen no migrada: Los muros y las formaciones (`mundo/muros.png`).*
 
   *v0.14.2: el muro del cañón de cerca (`--ir muro`) y entero (`--ir panorama-muro`), con sus estratos; el frente del glaciar, en columnas, con los bloques caídos al pie (`--ir hielo`); las formaciones de arenisca y la creta (`--formaciones desierto`).*
 - **Agua:**
@@ -127,7 +127,7 @@ manchas · la de la estepa al desierto, seca · la frontera del bosque con el de
   - **El detalle:** de cerca (34 m; en Android, 16), el modelo tal cual; a media distancia (72 m; en Android, 40), con celdas del doble; más lejos, del cuádruple (`vox_downsample`). Solo los que caen delante de la cámara; en Android, hasta 85 m. La copa que tapa al personaje, entre él y la cámara lejana, no se dibuja.
   - **Quemados:** los del campamento inicial, en un incendio, se oscurecen; calcinados, queda el tronco negro.
 
-  ![Vegetación](mundo/vegetacion.png)
+  *Imagen no migrada: Vegetación (`mundo/vegetacion.png`).*
 
   *Al galope por la estepa en verano · la estepa en otoño · el cañón de un río en verano · tallos secos en la nieve.*
 - **Estructuras de voxeles, resolución:** cada modelo se refina al doble (`vox_refine`: cada celda en 2×2×2, esquinas salientes gastadas y rincones rellenos) y lleva tono por celda, piedra a piedra y tabla a tabla. Las murallas de las capitales son tramos de voxeles: piedra con almenas o empalizada.
@@ -149,11 +149,11 @@ manchas · la de la estepa al desierto, seca · la frontera del bosque con el de
   - con la cámara dentro de una nube (según la densidad de sus voxeles), la vista se cubre de niebla.
 - **Estructuras de voxeles** (`src/world/voxstruct.c`): cada estructura del mundo y cada casa son un modelo de voxeles de 0,25 a 0,5 m.
   - **Malla:** solo las caras expuestas, como en la representación por voxeles de nubes de puntos, con oclusión ambiental por vértice y sombreado por cara.
-  - **Ruinas** (v0.10.2): la fortaleza derruida y la ciudad enterrada salen del kit de edificios, con la muralla de su región o las casas de ladrillo de adobe del desierto. Las fortalezas (v0.14.2): las grandes, con el torreón del homenaje de tres pisos y torres en ruinas de uno a tres pisos en las esquinas; las chicas, una torre sola con un pedazo de muralla (ver [ARQUITECTURA_EDAD_DEL_HIERRO.md](ARQUITECTURA_EDAD_DEL_HIERRO.md)). Las nueve de más se agregan al final de los sitios, con su propio azar, y después otras doce fortalezas y cuatro ciudades enterradas (v0.14.7, `place_more_ruins`): las partidas viejas valen (los sitios vistos pasan de 64: los de después, en `seen_sites_hi`). Después pasa el tiempo: cada columna pierde lo de arriba hasta una altura que da el ruido (lo alto cae primero y nada queda en el aire), lo caído se amontona al pie y crece el pasto, el musgo o la arena. Cada ruina es una de cuatro variantes, según donde esté.
+  - **Ruinas** (v0.10.2): la fortaleza derruida y la ciudad enterrada salen del kit de edificios, con la muralla de su región o las casas de ladrillo de adobe del desierto. Las fortalezas (v0.14.2): las grandes, con el torreón del homenaje de tres pisos y torres en ruinas de uno a tres pisos en las esquinas; las chicas, una torre sola con un pedazo de muralla (documento no migrado: `docs/ARQUITECTURA_EDAD_DEL_HIERRO.md`). Las nueve de más se agregan al final de los sitios, con su propio azar, y después otras doce fortalezas y cuatro ciudades enterradas (v0.14.7, `place_more_ruins`): las partidas viejas valen (los sitios vistos pasan de 64: los de después, en `seen_sites_hi`). Después pasa el tiempo: cada columna pierde lo de arriba hasta una altura que da el ruido (lo alto cae primero y nada queda en el aire), lo caído se amontona al pie y crece el pasto, el musgo o la arena. Cada ruina es una de cuatro variantes, según donde esté.
   - **Asentamientos antiguos** (v0.14.0): los vestigios de un pueblo de otros tiempos, como en las excavaciones (Ras Ibn Hani, Elefantina). La planta (`src/sim/ancient.c`, de una semilla) es un palacio de cuartos alrededor de su patio y de tres a seis casas de dos a cinco cuartos, separadas por calles, en un cuadrado de 44 m. Los muros son de ladrillo sobre zócalo de piedra, y el tiempo dejó poco: casi todos a ras del suelo, con brechas y puertas, y de dos a cuatro tramos de pie (el muro en ruinas del inventario). De uno a tres por región (tres en la estepa, dos en el desierto y el altiplano, uno en el bosque y los fiordos), en un llano; se agregan después de los demás sitios, así que las partidas viejas valen. `--ir asentamiento`.
   - **Color por región:** arenisca en el desierto, liquen en el bosque y la costa.
   - **El ladrillo** (v0.14.2, `M_BRICK`): el mallador lo traba (`VoxGrid.brick`): cada ladrillo, dos celdas de un tono; cada hilada, corrida media pieza; la junta, más oscura abajo y al principio de cada ladrillo. De adobe en el desierto, cocido en lo demás. Lo llevan la ciudad enterrada, las fortalezas del desierto y los asentamientos antiguos.
-  - **Los edificios de las ciudades, las aldeas y las tribus** salen del kit de la edad del hierro (`src/sim/buildkit.c`, v0.10.0): la yurta y la carreta-casa en la estepa (rehecha en la v0.14.1: la casilla de fieltro sobre la plataforma, la plataforma sobre los ejes y cuatro o seis ruedas de rayos de 1,25 m por fuera, sin tocarse), la casa de postes y paja en el bosque, la de piedra y adobe en el altiplano, la casa larga de turba en los fiordos y la de adobe con patio en el desierto; cada tipo y región con cuatro variantes (dos chicas, dos grandes), el palacio, los talleres, los graneros y el templo del fuego. De cerca (menos de 32 m), refinados; de lejos, simples. Ver [ARQUITECTURA_EDAD_DEL_HIERRO.md](ARQUITECTURA_EDAD_DEL_HIERRO.md). La muralla de las capitales (v0.10.2), también del kit: el muro y las torres de su región, y la puerta acodada con su antemuro.
+  - **Los edificios de las ciudades, las aldeas y las tribus** salen del kit de la edad del hierro (`src/sim/buildkit.c`, v0.10.0): la yurta y la carreta-casa en la estepa (rehecha en la v0.14.1: la casilla de fieltro sobre la plataforma, la plataforma sobre los ejes y cuatro o seis ruedas de rayos de 1,25 m por fuera, sin tocarse), la casa de postes y paja en el bosque, la de piedra y adobe en el altiplano, la casa larga de turba en los fiordos y la de adobe con patio en el desierto; cada tipo y región con cuatro variantes (dos chicas, dos grandes), el palacio, los talleres, los graneros y el templo del fuego. De cerca (menos de 32 m), refinados; de lejos, simples. El documento del kit no se migró (`docs/ARQUITECTURA_EDAD_DEL_HIERRO.md`). La muralla de las capitales (v0.10.2), también del kit: el muro y las torres de su región, y la puerta acodada con su antemuro.
   - **Claro:** alrededor de las estructuras y los campamentos no crecen árboles ni rocas.
 - **Barrancos del altiplano:** son permafrost; sus paredes son hielo (seracs) todo el año. Un lago o un río no flota sobre un cañón: donde el suelo cae muy por debajo de su nivel, manda el agua de abajo.
 - **Fogatas y hogueras** (`src/world/hearth.c`), a partir de fotos de fogatas reales:
@@ -165,15 +165,15 @@ manchas · la de la estepa al desierto, seca · la frontera del bosque con el de
   - la **hoguera** es la misma fogata al doble de tamaño: más piedras, más leños, llamas más altas y una columna de humo más larga. La capital también tiene una;
   - las tribus y las aldeas tienen la suya. Con la lluvia, todas quedan apagadas: sin llamas ni humo.
 
-![Barrancos de permafrost](mundo/permafrost.png)
+*Imagen no migrada: Barrancos de permafrost (`mundo/permafrost.png`).*
 
 *Un cañón del altiplano en verano y en invierno: sus paredes son hielo todo el año, y el río corre en el fondo (antes un lago de arriba quedaba flotando sobre el barranco).*
 
-![HUD](mundo/hud.png)
+*Imagen no migrada: HUD (`mundo/hud.png`).*
 
 *El HUD: el minimapa (lo explorado muestra su geografía; lo demás, a oscuras), la placa de las constantes, la barra rápida 1-9 y 0 y los cuatro botones de combate (las acciones, en `Tab`). La cámara, cerca: `N` cambia de vista.*
 
-![Cielo](mundo/cielo.png)
+*Imagen no migrada: Cielo (`mundo/cielo.png`).*
 
 *El ocaso al oeste y la luna creciente al este, de noche.*
 
@@ -330,19 +330,19 @@ En el juego, **F5** abre la vista orbital (flechas: girar e inclinar).
 
 | | |
 |---|---|
-| ![1206](mundo/mapa_1206.png) | ![42](mundo/mapa_42.png) |
-| ![2024](mundo/mapa_2024.png) | ![31337](mundo/mapa_31337.png) |
+| *Imagen no migrada: 1206 (`mundo/mapa_1206.png`).* | *Imagen no migrada: 42 (`mundo/mapa_42.png`).* |
+| *Imagen no migrada: 2024 (`mundo/mapa_2024.png`).* | *Imagen no migrada: 31337 (`mundo/mapa_31337.png`).* |
 
-![Fogatas](mundo/fogatas.png)
+*Imagen no migrada: Fogatas (`mundo/fogatas.png`).*
 
 *Una hoguera junto a la fogata del campamento, de día y de noche (`--ir hoguera`).*
 
 ### Vista orbital
 
-![Orbitales](mundo/orbitales.png)
+*Imagen no migrada: Orbitales (`mundo/orbitales.png`).*
 
 ### A pie
 
-![A pie](mundo/a_pie.png)
+*Imagen no migrada: A pie (`mundo/a_pie.png`).*
 
 *Estepa, meandro, arroyo · bosque, canal, altiplano · río trenzado, muro de hielo, cumbre entre las nubes · desierto, muro de estratos, mar · capital del bosque, tribu amiga, tribu rival · kurgán, caravasar, ovoo.*
