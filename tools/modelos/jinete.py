@@ -2,6 +2,10 @@
 """La silla de montar y donde se sienta el jinete, desde la referencia del usuario (IMPORTED/References 3d/Model
 horserider 01.glb: un caballo con su silla y estribos, y un cuerpo en pose T con la cadera en el asiento).
 
+Herramienta de la tuberia anterior (v0.18): en v2 las monturas se hacen a mano con Canva AI + Hunyuan 3D y se dejan
+en assets/models/animal/<sub>/<id>.glb, con el hueso asiento. Las rutas de trabajo que cita abajo, fuera de git, ya
+no existen en este repo.
+
   python3 tools/modelos/jinete.py [--fuente "<Model horserider 01.glb>"]
 
 Con --fuente guarda en arte/fuentes/patron/jinete.glb lo que se usa de la referencia: el caballo y el cuerpo,

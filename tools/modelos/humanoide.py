@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """El cuerpo humano estandar: una malla sin esqueleto (en pose T) y un esqueleto con clips (sin malla), juntos.
 
+Herramienta de la tuberia anterior (v0.18): en v2 los cuerpos se arman a mano con Canva AI + Hunyuan 3D y se dejan
+en assets/models/personaje/base/. Las rutas de trabajo que cita abajo, fuera de git, ya no existen en este repo; se
+conserva por el esqueleto de 56 huesos y los 50 clips, que siguen valiendo.
+
   python3 tools/modelos/humanoide.py <esqueleto.glb> <malla.glb> <id> [<id> ...] [--ual <UAL1.glb> <UAL2.glb>]
 
 (Las fuentes, en arte/fuentes: arte/fuentes/README.md. Los tres cuerpos con el de mujer, por ejemplo:

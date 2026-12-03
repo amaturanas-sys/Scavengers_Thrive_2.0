@@ -1,8 +1,8 @@
-"""De un modelo de alta resolucion (TRELLIS.2, un escaneo, un GLB cualquiera) al estilo del juego.
+"""De un modelo de alta resolucion (un GLB de Hunyuan 3D, un escaneo) al estilo del juego.
 
 convertir(fuente, medidas, tris_max, ...) devuelve el GLB low-poly (bytes) y un informe:
   1. junta todas las mallas de la escena (con sus transformaciones) y quita los pedacitos sueltos;
-  2. gira el frente hacia +X (girar: grados alrededor de +Y; TRELLIS suele dejarlo hacia +Z);
+  2. gira el frente hacia +X (girar: grados alrededor de +Y; los generadores suelen dejarlo hacia +Z);
   3. escala a las medidas del inventario por su lado mas largo (ancho x alto x largo: Z, Y, X) y
      deja el origen en el centro de la base (o en `origen`, el punto de agarre de un arma);
   4. diezma hasta tris_max (fast-simplification) sin mirar las costuras de la textura;

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""La tuberia de modelos: de una imagen (TRELLIS.2), un rig (RigNet) o un GLB cualquiera, al juego.
+"""La tuberia de modelos: del GLB hecho a mano (Canva AI + Hunyuan 3D) al juego.
 
 Uso:
-  python3 tools/modelos/modelos.py traer <id> (--url URL | --archivo RUTA) [opciones]
-      Baja la fuente a arte/modelos/fuentes/ (fuera de git), la convierte al estilo del juego
-      (tools/modelos/lowres.py) en la ruta de su id, la marca 'importado' en assets/inventario.tsv,
-      anota de donde salio en arte/modelos/models_manifest.json y corre los chequeos.
+  python3 tools/modelos/modelos.py traer <id> (--archivo RUTA | --url URL) [opciones]
+      Copia la fuente a una carpeta de trabajo local (fuera de git), la lleva al estilo del juego
+      (tools/modelos/lowres.py) y la deja en la ruta canonica de su id
+      (assets/models/<categoria>/<sub>/<id>.glb); la marca 'importado' en assets/inventario.tsv,
+      anota de donde salio en el manifiesto de procedencia (archivo, sha256 y parametros) y corre
+      los chequeos.
       Si el id necesita esqueleto y clips (docs/ANIMACIONES.md: personas, animales, mecanismos), la
-      version low-poly queda en arte/modelos/para_riggear/ para riggearla (RigNet) y animarla; el
+      version low-poly queda guardada aparte hasta riggearla (Blender/Mixamo) y animarla; el
       modelo riggeado entra despues con --riggeado.
   python3 tools/modelos/modelos.py bajar <id> <fuente.glb> [--salida RUTA] [opciones]
       Solo la conversion, para probar las opciones; no toca el inventario.
@@ -26,8 +28,9 @@ Opciones de la conversion:
                    lugar del facetado de colores planos
   --sin-luz        sin la luz horneada
   --limpiar F      quita los pedazos sueltos de menos de F del area (0.01; 0: ninguno)
-  --riggeado       un modelo con esqueleto y clips (RigNet, GRAIL): no se convierte, se valida y se copia
-  --fuente NOMBRE  de donde salio, para el manifiesto: trellis2, rignet, grail, kiln, otro
+  --riggeado       un modelo con esqueleto y clips (Hunyuan 3D con rig, Blender): no se convierte, se
+                   valida y se copia
+  --fuente NOMBRE  de donde salio, para el manifiesto (kiln, otro; por defecto otro)
   --reemplazar     si el id ya tiene modelo, lo reemplaza
 
 Las dependencias de la conversion (no las del chequeo): pip install -r tools/modelos/requirements.txt
@@ -52,7 +55,7 @@ import inventario  # noqa: E402
 ROOT = inventario.ROOT
 ARTE = os.path.join(ROOT, "arte", "modelos")
 FUENTES = os.path.join(ARTE, "fuentes")          # las de alta resolucion: fuera de git (.gitignore)
-PARA_RIGGEAR = os.path.join(ARTE, "para_riggear")  # low-poly sin esqueleto, para RigNet
+PARA_RIGGEAR = os.path.join(ARTE, "para_riggear")  # low-poly sin esqueleto, esperando rig
 MANIFEST = os.path.join(ARTE, "models_manifest.json")
 FUENTES_VALIDAS = ("trellis2", "rignet", "grail", "kiln", "otro")
 TEXTURE_MAX = 256    # px: el estilo pixelado (assets/models/README.md)
@@ -478,7 +481,7 @@ def traer(mid, url=None, archivo=None, girar=0.0, rotar=None, escala=None, orige
             manifest["models"][mid] = dict(entry, updated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
             save_manifest(manifest)
             log(f"[modelos] {mid} necesita esqueleto y {len(clips)} clips obligatorios (docs/ANIMACIONES.md):")
-            log(f"[modelos] la version low-poly quedo en {os.path.relpath(out, ROOT)}; riggeala (RigNet) y animala,")
+            log(f"[modelos] la version low-poly quedo en {os.path.relpath(out, ROOT)}; riggeala (Blender/Mixamo) y animala,")
             log(f"[modelos] y traela con: python3 tools/modelos/modelos.py traer {mid} --archivo <riggeado.glb> --riggeado")
             return 0
         os.makedirs(os.path.dirname(dest), exist_ok=True)

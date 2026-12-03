@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Referencias de una sola vista para AniGen, desde las hojas de tres vistas.
 
+Herramienta de la tuberia anterior (v0.18): en v2 las referencias y los modelos se hacen a mano con Canva AI +
+Hunyuan 3D y las rutas de trabajo que cita abajo, fuera de git, ya no existen en este repo. Se conserva por las
+reglas de las vistas, que siguen valiendo.
+
 AniGen (https://huggingface.co/spaces/VAST-AI/AniGen) arma el modelo con su esqueleto desde UNA imagen de un solo
-sujeto: con la hoja de tres vistas hace tres animales en una malla. Este script toma cada hoja de
-arte/referencias/_raw_multiview/ (la tabla HOJAS dice qué es cada una), separa sus tres vistas, elige las dos que
+sujeto: con la hoja de tres vistas hace tres animales en una malla. Este script toma cada hoja de tres vistas de la
+carpeta de referencias (la tabla HOJAS dice qué es cada una), separa sus tres vistas, elige las dos que
 pide el esqueleto del inventario (rig), les quita el fondo y las sombras con rembg (el modelo isnet-general-use) y
 las deja centradas sobre un color plano, en un cuadrado de 1024 px:
 
-  arte/referencias/<id>/unica_01.png   la vista principal, la que pide el esqueleto
-  arte/referencias/<id>/unica_02.png   la que la complementa
+  <id>/unica_01.png   la vista principal, la que pide el esqueleto
+  <id>/unica_02.png   la que la complementa
 
-y las anota en arte/referencias/referencias.json, el mismo registro de tools/fetch_perchance_ref.py.
+y las anota en el registro de referencias de la carpeta.
 
 Las vistas, por esqueleto:
   humanoide   unica_01 de frente y unica_02 de espalda. AniGen quiere la pose en A (los brazos a 45°): si la hoja
