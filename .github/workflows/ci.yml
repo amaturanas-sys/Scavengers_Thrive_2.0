@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+
+jobs:
+  linux:
+    name: Linux (tests + build + captura)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # las guardas comparan con el commit de antes (en un PR, el main al que entra)
+      - name: Guardas del proyecto (lo que ya salio mal no vuelve a entrar; AGENTS.md §5)
+        run: python3 tools/ci/guardas.py --base HEAD^1
+      - name: Dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev \
+            libxi-dev libgl1-mesa-dev libgl1-mesa-dri libegl1 libgles2 xvfb ninja-build
+      - name: Inventario de assets
+        run: |
+          python3 tools/assets/inventario.py check
+          python3 tools/assets/inventario.py doc --verificar
+          python3 tools/assets/animaciones.py check
+          python3 tools/assets/animaciones.py doc --verificar
+          python3 tools/assets/iconos.py check
+          python3 tools/assets/i18n.py check
+          python3 tools/modelos/modelos.py check
+      - name: Tuberia de modelos (pruebas, sin GPU ni red)
+        run: |
+          python3 -m venv /tmp/venv-modelos
+          /tmp/venv-modelos/bin/pip install --quiet -r tools/modelos/requirements.txt
+          /tmp/venv-modelos/bin/python tools/modelos/test_modelos.py
+          /tmp/venv-modelos/bin/python tools/modelos/test_piezas.py
+          /tmp/venv-modelos/bin/python tools/voxeles/test_voxeles.py
+      - name: Esquema de la partida guardada al dia
+        run: python3 tools/save/esquema.py check
+      - name: Configurar
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Compilar
+        run: cmake --build build
+      - name: Tests del nucleo
+        run: ctest --test-dir build --output-on-failure
+      - name: Partidas de referencia (las de versiones anteriores siguen cargando igual)
+        run: |
+          cd build
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" \
+            ./estepa --probar-partidas ../tests/partidas 2>/dev/null | grep -v "^INFO\|^WARNING"
+          test "${PIPESTATUS[0]}" -eq 0
+      - name: Captura del render (Xvfb, OpenGL por software)
+        run: |
+          cd build
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" \
+            ./estepa --screenshot captura.png --frames 60
+          test -s captura.png
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" \
+            ./estepa --galeria --screenshot galeria.png --frames 40
+          test -s galeria.png
+      - name: El shader del agua (GLSL 330, y GLSL ES 100 como en Android)
+        run: |
+          # El de escritorio, junto a un rio; y el juego compilado para OpenGL ES 2.0, con Mesa (el CI de Android
+          # solo arma el APK: aqui se compila y se dibuja el shader de Android). Si no compila, el agua de antes:
+          # el log no dice "el agua con su shader" y el paso falla (docs/AGUA.md, fase 4).
+          cd build
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" \
+            ./estepa --screenshot agua.png --frames 40 --ir meandro > agua.log 2>&1
+          grep "ESTEPA: el agua con su shader (GLSL 330)" agua.log
+          cd ..
+          cmake -S . -B build-es2 -G Ninja -DCMAKE_BUILD_TYPE=Release -DOPENGL_VERSION="ES 2.0" -DESTEPA_BUILD_TESTS=OFF \
+            -DFETCHCONTENT_SOURCE_DIR_RAYLIB="$PWD/build/_deps/raylib-src"
+          cmake --build build-es2 --target estepa
+          cd build-es2
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" \
+            ./estepa --screenshot agua_es2.png --frames 40 --ir meandro > agua_es2.log 2>&1
+          grep "OpenGL ES" agua_es2.log
+          grep "ESTEPA: el agua con su shader (GLSL ES 100)" agua_es2.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: estepa-linux
+          path: |
+            build/estepa
+            build/assets
+            build/captura.png
+            build/galeria.png
+            build/agua.png
+            build-es2/agua_es2.png
+
+  windows:
+    name: Windows (tests + build)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar
+        run: cmake -S . -B build
+      - name: Compilar
+        run: cmake --build build --config Release
+      - name: Tests del nucleo
+        run: ctest --test-dir build -C Release --output-on-failure
+      - uses: actions/upload-artifact@v4
+        with:
+          name: estepa-windows
+          path: |
+            build/Release/estepa.exe
+            build/Release/assets
+
+  android:
+    name: Android (APK arm64)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: sudo apt-get update && sudo apt-get install -y ninja-build zip
+      - name: Compilar y empaquetar el APK
+        run: tools/android/build_apk.sh build-android/estepa.apk
+      - name: Revisar el APK
+        run: |
+          BT="$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -1)"
+          "$BT/aapt2" dump badging build-android/estepa.apk | tee badging.txt | head -20
+          # Debe apuntar a una version estable (numerica) para instalarse en dispositivos reales.
+          grep -E "^targetSdkVersion:'[0-9]+'$" badging.txt
+          unzip -l build-android/estepa.apk | grep -E "libestepa.so|yurta_comun.glb|inventario.tsv"
+          # El juego pide los assets sin el prefijo assets/ (src/platform.c): dentro del APK
+          # tienen que estar justo bajo assets/ (la raiz del AssetManager).
+          unzip -l build-android/estepa.apk | grep -E " assets/ui/iconos.png$"
+          unzip -l build-android/estepa.apk | grep -E " assets/terrain/texturas.png$"
+          unzip -l build-android/estepa.apk | grep -E " assets/ui/logo.png$"
+          unzip -l build-android/estepa.apk | grep -E "res/mipmap-xxxhdpi(-v4)?/ic_launcher.png$" # el icono de la app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: estepa-android
+          path: build-android/estepa.apk

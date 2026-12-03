@@ -1,0 +1,221 @@
+#!/usr/bin/env bash
+# Capturas de todas las pantallas del juego (para docs/CAPTURAS.md).
+# Uso: tools/capturas.sh [carpeta_build]   (por defecto build/; necesita xvfb-run en Linux)
+# Escribe docs/capturas/*.png a 640x360, la resolucion real del juego.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+BUILD="${1:-$ROOT/build}"
+OUT="$ROOT/docs/capturas"
+mkdir -p "$OUT"
+cd "$BUILD"
+export LIBGL_ALWAYS_SOFTWARE=1
+shot() { # nombre cuadros [opciones...] (con la camara lejana, la de siempre; --vista cerca en las opciones la cambia)
+  local name="$1" frames="$2"
+  shift 2
+  xvfb-run -a -s "-screen 0 1280x720x24" ./estepa --vista lejos --screenshot "$OUT/$name.png" --frames "$frames" "$@" >/dev/null 2>&1
+  test -s "$OUT/$name.png" && echo "  $name.png"
+}
+echo "Capturas en $OUT:"
+# Una partida guardada en el hueco 1 (con su minifoto) para la pantalla de cargar.
+xvfb-run -a -s "-screen 0 1280x720x24" ./estepa --screenshot /tmp/estepa_guardado.png --frames 40 --autoguardar 1 >/dev/null 2>&1 || true
+shot 01_titulo 20 --menu
+shot 02_cargar 20 --huecos
+shot 03_instructivo 20 --instructivo
+shot 04_juego 60 --vista cerca
+shot 05_controles 30 --controles
+shot 06_pausa 30 --pausa
+shot 07_guardar 30 --guardar
+shot 08_acciones 30 --pestana 0
+shot 09_obras 30 --pestana 1
+shot 10_fabricar 30 --pestana 2
+shot 11_reparar 30 --pestana 3
+shot 12_inventario 30 --inventario
+shot 13_equipo 30 --equipo --heridas
+shot 14_jinetes 40 --enemigos jinetes
+shot 15_botin 30 --botin
+shot 16_galeria 40 --galeria
+# A caballo (v0.17.3): el jugador en la silla de su caballo, quieto y de lado.
+shot jinete 40 --montado quieto --giro-camara 90 --vista cerca
+# Al galope tendido (v0.17.5): la montura anda con el clip de su velocidad, de lado.
+shot jinete_galope 70 --montado galope --giro-camara 90 --vista media
+# El rebaño de ovejas, cada una con su pelaje (v0.17.5: src/sim/coats.h), y la liebre, que cruza de lado delante de la
+# camara (--liebre: fg_test_hare): de verano, sentada, salta y se vuelve a sentar; de invierno, blanca, huye. Las tiras,
+# ocho cuadros seguidos recortados en la franja por donde pasa.
+shot rebano_ovejas 60 --pos -12 17 --rumbo 319 --dron 7 --camara 0.55 --dia 10 --minuto 7
+liebre() { # nombre marcha cada [opciones...]
+  local name="$1" how="$2" step="$3"
+  shift 3
+  xvfb-run -a -s "-screen 0 1280x720x24" ./estepa --vista media --liebre "$how" --frames 150 --secuencia 8 "$step" "$@" \
+      --screenshot "/tmp/estepa_liebre_$name.png" >/dev/null 2>&1 || true
+  montage "/tmp/estepa_liebre_${name}_0[0-7].png[640x110+0+195]" -tile 2x4 -geometry +0+0 -depth 8 "$OUT/liebre_$name.png" \
+      2>/dev/null && echo "  liebre_$name.png"
+}
+liebre saltos paso 6 --dia 10
+liebre huida galope 2
+# Las personas de la gente (v0.18.0: tools/modelos/personajes.py y src/sim/gente.c): una banda de bandidos, cada uno con
+# su persona y sus colores, y una persona sola, animada con los clips de su clase, de frente y de espaldas.
+shot gente_banda 110 --enemigos bandidos --vista cerca
+shot gente_persona 60 --ver personaje.gente.p24 --patron empunado
+# Las manos (docs/PLAN_TACTICO_Y_CUEVAS.md, A1): los cuatro botones con el escudo solo (la espada al cinto),
+# la espada sola (el escudo a la espalda), todo guardado y con un rehen.
+shot manos_escudo 40 --enemigos bandidos --manos escudo
+shot manos_espada 40 --enemigos bandidos --manos espada
+shot manos_nada 40 --enemigos bandidos --manos nada
+shot manos_rehen 60 --enemigos bandidos --rehen
+montage "$OUT"/manos_{escudo,espada,nada,rehen}.png -tile 2x2 -geometry +0+0 -depth 8 "$OUT/las_manos.png" 2>/dev/null &&
+    echo "  las_manos.png"
+# Los arreglos del combate (v0.17.4): la guardia en alto (K mantenida) y la que cae sin aguante; la lanza ligera, que
+# golpea de punta (H) y se levanta sobre el hombro para arrojarla (J); el ultimo aliento, de rodillas con su cuenta, y
+# en pie con la vista en tunel. La guardia rota dura 1,8 s (hasta recobrar un 30 % de aguante) y el juego avanza con el
+# tiempo de cada cuadro: con 0,01 de aguante y K desde el cuadro 21, el cuadro 60 cae en esa ventana de 20 a 60 fps.
+shot combate_guardia 60 --tecla k 30 200 --giro-camara 225 --vista cerca
+shot combate_guardia_rota 60 --aguante 0.01 --tecla k 21 400 --giro-camara 225 --vista cerca
+shot combate_estocada 68 --usar-casilla 5 20 --tecla h 60 2 --giro-camara 270 --vista cerca
+shot combate_apuntar 80 --usar-casilla 5 20 --tecla j 40 60 --giro-camara 270 --vista cerca
+shot combate_rodillas 150 --ultimo-aliento rodillas --giro-camara 225 --vista media
+shot combate_en_pie 150 --ultimo-aliento en_pie --vista media
+montage "$OUT"/combate_{guardia,guardia_rota,estocada,apuntar,rodillas,en_pie}.png -tile 2x3 -geometry +0+0 -depth 8 \
+    "$OUT/el_combate.png" 2>/dev/null && echo "  el_combate.png"
+# El sistema tactico (A2 a A4): la fila de la barra rapida en el inventario (1-0), el objetivo elegido (O) y la cobertura
+# junto a una roca del mundo (C).
+shot tactico_barra 30 --inventario
+shot tactico_objetivo 50 --enemigos bandidos --objetivo
+shot tactico_cobertura 60 --cubierto --enemigos bandidos
+# Las cuevas (B1 a B3): las bocas (con los guardias de una habitada), adentro con la antorcha (la guarida de fieras, la
+# Cisterna de los forajidos), el prisionero y lo que pasa al liberarlo (se une, o traiciona), y la misma recamara a
+# oscuras y con la antorcha.
+shot cueva_boca_forajidos 45 --ir boca-forajidos --dron 7 --camara 0.3
+shot cueva_boca_fieras 45 --ir boca-animal --dron 6 --camara 0.3
+shot cueva_boca_imperio 45 --ir boca-imperio --dron 7 --camara 0.3
+shot cueva_boca_tribu 45 --ir boca-tribu --dron 7 --camara 0.3
+shot cueva_boca_abandonada 45 --ir boca-abandonada --dron 7 --camara 0.3
+shot cueva_explorar 30 --ir boca-abandonada --caminar adelante
+shot cueva_pasillo 40 --cueva tribu:pasillo3 --antorcha
+shot cueva_fieras 40 --cueva animal:nido --antorcha
+shot cueva_habitada 40 --cueva forajidos:0 --antorcha
+shot cueva_prisionero 40 --cueva forajidos:dialogo --antorcha
+shot cueva_rescate 40 --cueva imperio:dialogo --antorcha --cueva-f
+shot cueva_traicion 40 --cueva forajidos:dialogo --antorcha --cueva-f
+shot cueva_oscura 40 --cueva abandonada:1
+shot cueva_antorcha 40 --cueva abandonada:1 --antorcha
+montage "$OUT"/cueva_{boca_forajidos,habitada,prisionero,oscura}.png -tile 2x2 -geometry +0+0 -depth 8 "$OUT/las_cuevas.png" 2>/dev/null &&
+    echo "  las_cuevas.png"
+# Cada tipo por dentro (docs/PLAN_CUEVAS_GRANDES.md, «El plan de cada tipo»): el lago y los hongos de la guarida, la luz
+# del agujero de la abandonada, los jergones de los forajidos, las alfombras de la tribu y las salas labradas del imperio.
+shot cueva_tipo_fieras 40 --cueva animal:poza --antorcha
+shot cueva_tipo_fieras_racimo 40 --cueva animal:estalagmitas --antorcha
+shot cueva_tipo_abandonada 40 --cueva abandonada:claraboya --antorcha
+shot cueva_tipo_forajidos 40 --cueva forajidos:jergon --antorcha
+shot cueva_tipo_tribu 40 --cueva tribu:alfombra --antorcha
+shot cueva_tipo_tribu_pintura 40 --cueva tribu:pintura --antorcha
+shot cueva_tipo_imperio 40 --cueva imperio:0 --antorcha --dron 9 --camara 0.35
+shot cueva_tipo_imperio_tunel 40 --cueva imperio:pasillo2 --antorcha
+montage "$OUT"/cueva_tipo_{fieras,abandonada,forajidos,tribu,imperio,imperio_tunel}.png -tile 2x3 -geometry +0+0 -depth 8 \
+    "$OUT/cuevas_por_tipo.png" 2>/dev/null && echo "  cuevas_por_tipo.png"
+# El mundo (docs/MUNDO.md): a pie en cada sitio (verano, mediodia) y la vista orbital.
+for p in estepa meandro arroyo bosque altiplano trenzado hielo cumbre mar desierto muro canal capital aldea guarida tribu rival kurgan caravasar ovoo ciudad \
+         asentamiento lago desborde cascada lengua; do
+    shot "mundo_$p" 90 --dia 11 --minuto 7 --ir "$p" --camara 0.12
+done
+# Los muros del borde enteros, de lejos (v0.14.2), y las formaciones del paisaje.
+for p in panorama-hielo panorama-muro; do
+    shot "mundo_$p" 90 --dia 11 --minuto 7 --ir "$p" --camara 0.06
+done
+# La v0.17.0 (docs/MUNDO.md): el arrecife con su pasto marino y sus algas y el mar hondo, las transiciones de la estepa al
+# bosque (en manchas) y al desierto (seca), y la frontera del bosque con el desierto (los arboles secos y muertos).
+shot mundo_arrecife 90 --dia 11 --minuto 7 --ir arrecife --dron 10 --camara 0.65
+shot mundo_linde-bosque 90 --dia 11 --minuto 7 --ir linde-bosque --dron 60 --camara 0.6
+shot mundo_linde-desierto 90 --dia 11 --minuto 7 --ir linde-desierto --dron 24 --camara 0.4
+shot mundo_bosque-seco 90 --dia 11 --minuto 7 --ir bosque-seco --dron 18 --camara 0.4
+montage "$OUT"/mundo_{arrecife,linde-bosque,linde-desierto,bosque-seco}.png -tile 2x2 -geometry +0+0 -depth 8 \
+    "$ROOT/docs/mundo/v0.17.png" 2>/dev/null && echo "  docs/mundo/v0.17.png"
+# La v0.17.1 (assets/models/README.md, «El equipo de los humanoides: el patron»): el equipo del patron puesto en el cuerpo
+# comun, guardado y empunado, y cada casco en la cabeza del maniqui, de tres cuartos.
+shot equipo_guardado 40 --ver personaje.base.cuerpo_comun --patron guardado
+shot equipo_empunado 40 --ver personaje.base.cuerpo_comun --patron empunado
+for c in oro_padre fieltro culto mascara_culto laminar_cuero bronce escamas_hierro malla; do
+    shot "casco_$c" 40 --ver "armadura.casco.$c" --desde tres_cuartos
+done
+montage "$OUT"/casco_{oro_padre,fieltro,culto,mascara_culto,laminar_cuero,bronce,escamas_hierro,malla}.png -tile 4x2 -geometry +0+0 \
+    -depth 8 "$OUT/los_cascos.png" 2>/dev/null && echo "  los_cascos.png"
+shot formaciones_desierto 40 --formaciones desierto
+shot formaciones_hielo 40 --formaciones hielo
+montage "$OUT"/{mundo_muro,mundo_panorama-muro,mundo_hielo,formaciones_desierto}.png -tile 2x2 -geometry +0+0 -depth 8 \
+    "$ROOT/docs/mundo/muros.png" 2>/dev/null && echo "  docs/mundo/muros.png"
+mkdir -p "$ROOT/docs/mundo"
+montage "$OUT"/mundo_{lago,desborde,cascada,meandro,trenzado,arroyo}.png -tile 3x2 -geometry +0+0 -depth 8 "$ROOT/docs/mundo/agua.png" 2>/dev/null &&
+    echo "  docs/mundo/agua.png"
+# Las estaciones del agua (docs/AGUA.md, fase 2): el mismo lugar en dos momentos del año. El rio del glaciar
+# antes y despues de secarse; el lago antes y despues de helarse; el mar al romperse su hielo y helado; la lengua
+# del glaciar en la primavera y retirada en el verano.
+shot estacion_meandro_otono 90 --dia 17 --minuto 7 --ir meandro --camara 0.3
+shot estacion_meandro_invierno 90 --dia 20 --minuto 7 --ir meandro --camara 0.3
+shot estacion_lago_otono 90 --dia 21 --minuto 7 --ir lago --dron 30 --camara 0.45
+shot estacion_lago_invierno 90 --dia 25 --minuto 7 --ir lago --dron 30 --camara 0.45
+shot estacion_mar_deshielo 90 --dia 5 --minuto 7 --ir mar --camara 0.2
+shot estacion_mar_invierno 90 --dia 26 --minuto 7 --ir mar --camara 0.2
+shot estacion_lengua_primavera 90 --dia 6 --minuto 7 --ir lengua --camara 0.25
+shot estacion_lengua_verano 90 --dia 9 --minuto 7 --ir lengua --camara 0.25
+mkdir -p "$ROOT/docs/mundo"
+montage "$OUT"/estacion_{meandro_otono,meandro_invierno,lago_otono,lago_invierno,mar_deshielo,mar_invierno,lengua_primavera,lengua_verano}.png \
+    -tile 2x4 -geometry +0+0 -depth 8 "$ROOT/docs/mundo/estaciones.png" 2>/dev/null && echo "  docs/mundo/estaciones.png"
+# Hielo, nado y pesca (docs/AGUA.md, fase 3): la escolta cruza un rio a nado y sale a la orilla; un companero que
+# rompio el hielo espera a que lo saquen; el agujero para pescar en el lago helado.
+shot agua_nado 50 --dia 11 --minuto 7 --ir meandro --trampa nado --camara 0.2
+shot agua_orilla 160 --dia 11 --minuto 7 --ir meandro --trampa nado --camara 0.2
+shot agua_hundido 40 --dia 25 --minuto 7 --ir lago --trampa hundido --camara 0.3
+shot agua_pesca 60 --dia 25 --minuto 7 --ir lago --trampa agujero --camara 0.4
+montage "$OUT"/agua_{nado,orilla,hundido,pesca}.png -tile 2x2 -geometry +0+0 -depth 8 "$ROOT/docs/mundo/hielo_nado_pesca.png" 2>/dev/null &&
+    echo "  docs/mundo/hielo_nado_pesca.png"
+# Como se ve el agua (docs/AGUA.md, fase 4): la corriente del rio con la espuma de quien nada, las olas del mar en
+# las rocas, un lago glaciar por su desborde, los rapidos de un arroyo, la cascada de cerca (la cortina y la bruma)
+# y el agua sin su shader (--sin-shader: lo que queda si no compila).
+shot agua_corriente 60 --dia 11 --minuto 7 --ir meandro --trampa nado --camara 0.35
+shot agua_olas 60 --dia 11 --minuto 7 --ir mar --dron 6 --camara 0.45
+shot agua_lago 60 --dia 11 --minuto 7 --ir desborde --camara 0.3
+shot agua_rapidos 60 --dia 11 --minuto 7 --ir rapidos --camara 0.3
+shot agua_cascada 60 --dia 11 --minuto 7 --ir cascada-pie --camara 0.12
+shot agua_respaldo 60 --dia 11 --minuto 7 --ir mar --dron 6 --camara 0.45 --sin-shader
+montage "$OUT"/agua_{corriente,olas,lago,rapidos,cascada,respaldo}.png -tile 2x3 -geometry +0+0 -depth 8 "$ROOT/docs/mundo/como_se_ve_el_agua.png" \
+    2>/dev/null && echo "  docs/mundo/como_se_ve_el_agua.png"
+# Los bordes (docs/AGUA.md, fase 5): el muro de roca del otro lado del canal del bosque, la aleta del tiburon
+# alrededor de quien nada mar adentro y el despertar en la playa, herido y con secuelas.
+shot borde_muro_canal 90 --dia 11 --minuto 7 --ir muro-canal --camara 0.06
+shot borde_muro_lejos 90 --dia 11 --minuto 7 --ir canal --dron 45 --camara 0.2
+shot borde_tiburon 60 --dia 11 --minuto 7 --ir mar --trampa tiburon --camara 0.3
+shot borde_playa 60 --dia 11 --minuto 7 --ir mar --trampa mordida --camara 0.2
+montage "$OUT"/borde_{muro_canal,muro_lejos,tiburon,playa}.png -tile 2x2 -geometry +0+0 -depth 8 "$ROOT/docs/mundo/los_bordes.png" 2>/dev/null &&
+    echo "  docs/mundo/los_bordes.png"
+# El kit de edificios (docs/ARQUITECTURA_EDAD_DEL_HIERRO.md): las variantes de cada tipo en cada region
+# (la muralla, las ruinas y las obras de la tribu tambien) y las plazas de las cinco capitales, desde arriba.
+for k in casa palacio fundicion cuartel carpinteria granero templo carreta muralla torre puerta fortaleza enterrada \
+         refugio empalizada muro horno horno_fundicion atalaya corral taller tienda escombros cenizas asentamiento; do
+    shot "kit_$k" 60 --edificios "$k"
+done
+shot kit_enterrada_cerca 60 --edificios enterrada --dron 24
+# La puerta acodada en el asedio: desde el patio del antemuro, y la guarnicion que sale.
+shot asedio_puerta 60 --asedio puerta
+shot asedio_salida 200 --asedio salida
+for r in estepa bosque altiplano fiordos desierto; do
+    shot "kit_plaza_$r" 90 --dia 11 --minuto 7 --ir "plaza-$r" --dron 40 --camara 0.85
+done
+# El cielo: el ocaso al oeste, la luna al este y las estrellas.
+shot cielo_ocaso 60 --dia 5 --minuto 15.5 --ir estepa --camara 0.06 --rumbo 270
+shot fogatas_dia 90 --dia 11 --minuto 7 --ir hoguera --camara 0.15
+shot fogatas_noche 90 --dia 5 --minuto 18 --ir hoguera --camara 0.15
+shot cielo_luna 60 --dia 5 --minuto 18 --ir estepa --camara 0.06 --rumbo 90
+shot orbital_1206_30 40 --dia 11 --minuto 7 --orbital 30 0.5
+shot orbital_1206_150 40 --dia 11 --minuto 7 --orbital 150 0.3
+shot orbital_1206_250 40 --dia 11 --minuto 7 --orbital 250 0.9
+shot orbital_2024_300 40 --semilla 2024 --dia 11 --minuto 7 --orbital 300 0.5
+shot orbital_42_90 40 --semilla 42 --dia 11 --minuto 7 --orbital 90 0.65
+mkdir -p "$ROOT/docs/mundo"
+montage "$OUT"/{orbital_1206_30,orbital_1206_150,orbital_1206_250,orbital_2024_300,orbital_42_90,mundo_cumbre}.png -tile 2x3 \
+    -geometry +0+0 -depth 8 "$ROOT/docs/mundo/orbitales.png" 2>/dev/null && echo "  docs/mundo/orbitales.png"
+# Mapas generales de varias semillas.
+mkdir -p "$ROOT/docs/mundo"
+for s in 1206 7 42 1984 2024 31337; do
+    xvfb-run -a -s "-screen 0 1280x720x24" ./estepa --semilla "$s" --mapa-mundo "$ROOT/docs/mundo/mapa_$s.png" >/dev/null 2>&1 || true
+done
+montage "$ROOT"/docs/mundo/mapa_{1206,7,42,1984,2024,31337}.png -resize 600x600 -tile 3x2 -geometry +0+0 -depth 8 \
+    "$ROOT/docs/mundo/semillas.png" 2>/dev/null && echo "  docs/mundo/semillas.png"

@@ -1,0 +1,282 @@
+// Combate, salud y heridas en el juego. Conecta src/sim/health.h y
+// src/sim/combat.h con el jugador, la tribu, los enemigos y la interfaz:
+//  - salud del jugador: vida, sangre y heridas; la primera vez que se queda sin vida, el ultimo
+//    aliento (src/sim/health.h): de rodillas 10 s y en pie con mas fuerza, mas lento y viendo como
+//    por un tunel; si se queda sin vida otra vez antes de sanar, cae muerto y vuelve a su lugar de
+//    descanso;
+//  - cuerpo a cuerpo (src/sim/melee.h) con cuatro botones, como en las hojas
+//    (docs/PLAN_TACTICO_Y_CUEVAS.md): H ataque (combo; mantener: pesado; con lanza, de punta), J
+//    parry en la ventana justa del golpe que anuncia el rival (engancha, hace la llave o desvia,
+//    segun el arma; solo con el escudo, lo desvia y lo aturde; con la lanza ligera en la mano, J la
+//    arroja: mantener prepara el tiro, soltar la lanza), K bloqueo mantenido (escudo, o el arma:
+//    los dos cansan, al sostenerlos y con cada golpe; sin aguante la guardia cae), L carga con
+//    escudo o patada; K + H golpe de escudo; lo que hacen depende de lo que esta fuera (la espada,
+//    el escudo o los dos); los enemigos y la escolta usan las mismas reglas;
+//  - objetivo: O pasa al siguiente (Mayus+O, al anterior); clic izquierdo/derecho recorren
+//    como Ctrl+Q/Ctrl+E y Ctrl inicia o suelta la seleccion; anillo bajo los pies y su barra resaltada;
+//    se pierde a 25 m;
+//  - armas a distancia: mantener H (o clic) para tensar y soltar para disparar;
+//    con objetivo, la mira calcula la caida sola; sin el, la camara alza o baja
+//    la mira y se ve la curva que hara el proyectil; K baja el arma;
+//    Mayus+V junto a un fuego enciende la flecha: quema al que alcanza y prende el
+//    pasto, los arboles y las estructuras donde cae (la lluvia la apaga);
+//  - armadura por piezas en todos los humanos (src/sim/armor.h);
+//  - cuerpo humano articulado por zonas (src/sim/body.h): los proyectiles
+//    impactan en la zona que tocan;
+//  - vendar (B) con hierbas curativas: a uno mismo o a un companero cercano;
+//    el curandero del campamento atiende al jugador cuando esta cerca;
+//  - enemigos (bandidos, arqueros, fanaticos y captores del culto) con su salud,
+//    deteccion, persecucion, huida y heridas; la escolta pelea a tu lado;
+//  - salud de todos los integrantes de la tribu: sangran, sanan, mueren;
+//  - golpes y flechas tambien contra los animales (src/game/fauna_game.c);
+//  - combate montado: a caballo solo golpe y golpe pesado, con mas alcance y la
+//    inercia del galope (la lanza derriba); al galope se arrolla a quien este
+//    delante; los golpes enemigos a veces dan a la montura y un derribo te tira;
+//    a distancia, la velocidad dispersa el tiro (la monta lo corrige);
+//  - jinetes bandidos: derribados pierden el caballo (queda suelto);
+//  - abatidos: lo que tumba sin herida letal (mazas, patadas, escudos) deja al enemigo en el
+//    suelo; despierta a los 30-90 s y huye a avisar a los suyos. F lo toma prisionero; H o K lo
+//    rematan (a la tribu le pesa segun sus rasgos);
+//  - la espalda (src/sim/stealth.h): por detras y sin que te note (o aturdido), una daga sobre
+//    el enemigo: K lo ejecuta en silencio, G lo toma de rehen (escudo humano);
+//  - botin: los enemigos muertos dejan una bolsa (F) con lo suyo.
+#ifndef ESTEPA_COMBAT_GAME_H
+#define ESTEPA_COMBAT_GAME_H
+
+#include <stddef.h>
+
+#include "game/actions_game.h"
+#include "game/player.h"
+#include "sim/armor.h"
+#include "sim/army.h"
+#include "sim/ballistics.h"
+#include "sim/combat.h"
+#include "sim/health.h"
+#include "sim/riding.h"
+#include "sim/troop.h"
+#include "world/props.h"
+#include "world/terrain.h"
+
+#define CB_MAX_ENEMIES 24 // con el ejercito de los reinos (fase 8b) crecio de 16 a 24
+#define CB_FORMATIONS 4
+#define CB_MAX_SHOTS 48
+
+// Los estados crecen al final (se guardan como numeros, docs/PARTIDAS.md).
+typedef enum {
+    EN_WANDER,
+    EN_CHASE,
+    EN_FLEE,
+    EN_DEAD,
+    EN_DOWN,    // abatido: en el suelo, vivo; despierta a los 30-90 s y huye (src/sim/stealth.h)
+    EN_HOSTAGE, // rehen del jugador: sujeto por el cuello, delante de el
+    EN_ICE,     // rompio el hielo (v0.11.2): forcejea en el agua helada sin pelear; sale con frio, o se ahoga
+} EnemyState;
+
+typedef struct {
+    bool used;
+    EnemyKind kind;
+    Vector3 pos, home, wander_to;
+    float yaw, speed;
+    Health h;
+    EnemyState state;
+    float timer, cooldown, attack_anim, hit_anim, corpse, shown, reload; // timer: abatido, lo que falta para despertar
+    int target; // 0 jugador, >0 id del integrante, -1 nadie
+    Armor armor;
+    // Cuerpo a cuerpo (src/sim/melee.h).
+    bool shield, armed;       // lleva escudo; tiene su arma (se la pueden arrancar)
+    bool blocking;
+    float block_timer, stagger, knock; // cubriendose; desequilibrado; en el suelo
+    int move, combo;          // movimiento en curso (MeleeMove + 1) y paso del combo
+    float move_anim;
+    bool mounted;      // a caballo (jinete): derribado, pierde el caballo
+    bool loot_dropped; // ya dejo su botin al caer
+    bool awed;         // ya tiro el escarmiento al ver a su objetivo (pieles de depredador)
+    float windup;      // s que le quedan al golpe que anuncia (levanta el arma); 0: ninguno
+    int windup_move;   // el golpe anunciado (MeleeMove + 1)
+    float alert;       // s que busca al jugador aunque no lo vea (lo avisaron: un abatido que huyo, un grito)
+    float spotting;    // s viendote: tarda en reconocerte (dia 5, noche 7, antorcha 3; de cerca, menos)
+    float spot_flash;  // s que le queda al «!» sobre su cabeza (te acaba de reconocer)
+    Vector3 last_seen; // donde te vio por ultima vez: cubierto (C), va a buscarte ahi
+    // La monta (fase 6, src/sim/riding.h): el rumbo del caballo y la maniobra del arquero a caballo.
+    float ride_yaw;    // hacia donde va el caballo (el jinete mira a su blanco)
+    float orbit_dir;   // sentido en que rodea al blanco (+1 o -1; 0: sin elegir)
+    bool retreating;   // se aleja al galope (y tira hacia atras)
+    // Las ciudades (fase 8a, src/sim/city.h): de que asentamiento es + 1 (0: de ninguno). Si cae, ese
+    // asentamiento pierde un soldado.
+    int city;
+    // El ejercito (fase 8b, src/sim/army.h): su formacion + 1 (0: suelto) y su lugar en ella (-1: fuera
+    // de filas, como los carros, o despues de que la formacion se rompe); si es de la expedicion de
+    // castigo en marcha (src/game/city_game.c cuenta sus bajas).
+    int formation, slot;
+    bool punitive;
+} Enemy;
+
+// Una formacion del ejercito de un reino (fase 8b): filas que marchan juntas detras de un muro de
+// paveses (src/sim/army.h: formation_slot) hacia su meta, o hacia el enemigo que ven; con la mitad
+// de sus filas caidas, se rompe y cada uno pelea por su cuenta.
+typedef struct {
+    bool used;
+    Vector3 center, goal; // el centro del frente y adonde marcha
+    float yaw;            // hacia donde mira el frente
+    int cols, size;       // columnas y cuantos formaron en filas
+    int city;             // de que asentamiento + 1
+    bool broken;          // rota
+    bool foe_seen;        // alguno de sus hombres ve a un enemigo (foe: donde); lo ponen ellos cada cuadro
+    Vector3 foe;
+} Formation;
+
+typedef struct {
+    Projectile p;
+    int owner;  // 0 jugador, >0 id del integrante, -(1 + i) enemigo i
+    float life; // segundos en vuelo o clavado
+    bool stuck; // clavado en el suelo
+    V3 dir;     // direccion al clavarse (para dibujarlo)
+    bool burning; // flecha encendida: quema y prende lo que toca
+    bool parthian; // del jugador, al galope y hacia atras: el disparo parto (src/sim/riding.h)
+    char item[INV_ID_LEN]; // la lanza arrojada (su id): al terminar el vuelo queda en el suelo y se recoge con F
+} Shot;
+
+typedef struct {
+    unsigned seed;
+    Rng rng;
+    Health player;
+    Enemy enemies[CB_MAX_ENEMIES];
+    float attack_cd, attack_anim, hit_anim;
+    int combo;
+    bool blocking;
+    float spawn_timer, down_timer, healer_timer;
+    float comp_cd[TROOP_MAX];
+    float frost_timer;
+    bool show_panel;
+    Armor armor; // armadura del jugador
+    // Armas a distancia del jugador.
+    Shot shots[CB_MAX_SHOTS];
+    bool aiming;
+    float draw, reload, aim_pitch;
+    int ammo_shown;       // municion a mano del arma a distancia (para el HUD)
+    bool arrow_lit;       // la proxima flecha sale encendida (L junto a un fuego)
+    float arrow_lit_timer;
+    // Cuerpo a cuerpo del jugador (src/sim/melee.h).
+    float v_hold;         // s con V apretada (golpe pesado)
+    float combo_timer;    // ventana para encadenar el combo
+    int move;             // movimiento en curso (MeleeMove + 1)
+    float move_anim;
+    float stagger, knock; // desequilibrado; derribado
+    float charge_timer;   // carga con escudo en curso
+    bool charge_hit;
+    // Combate montado.
+    Vector3 last_pos;     // para la velocidad real del jugador
+    float pl_speed;       // m/s
+    float trample_cd;     // arrollar al galope
+    Vector3 loose_horse[4]; // caballos de jinetes derribados (los suelta la fauna)
+    float loose_yaw[4];
+    int loose_n;
+    // Los cuatro botones.
+    int target_lock;   // enemigo +1, animal -indice-1 (0: ninguno)
+    float target_unseen; // s sin ver al objetivo (src/sim/targeting.h, target_hold: a los 6 s se pierde)
+    float parry_cd;    // espera hasta el proximo parry
+    float exposed;     // s expuesto tras un parry a destiempo (ni se cubre ni ataca)
+    // La espalda y los rehenes (fase 2).
+    int hostage;       // enemigo tomado de rehen + 1 (0: ninguno)
+    // La monta (fase 6, src/sim/riding.h): la lanza en ristre.
+    float couch;       // s que le quedan a la lanza en ristre (L a caballo, con una lanza)
+    float couch_cd;    // espera hasta la proxima carga
+    // El ejercito de los reinos (fase 8b).
+    Formation formations[CB_FORMATIONS];
+    // El ultimo aliento del jugador (src/sim/health.h) y la guardia que cae sin aguante (s que dura la animacion).
+    LastBreath breath;
+    float guard_break;
+} Combat;
+
+void cb_init(Combat *cb, unsigned seed);
+// Un clic o un toque sobre un enemigo o animal lo elige como objetivo (y ese clic no es un golpe).
+// pointer: en la pantalla virtual de w x h. true si eligio a alguien.
+bool cb_pick_target(Combat *cb, const GameActions *ga, const Terrain *t, const Player *p,
+                    Camera3D cam, Vector2 pointer, int w, int h, char *log, size_t len);
+// Las yurtas del campamento inicial (src/world/camp.h), que no son objetos del mundo: alli se
+// esconden los pobladores en un asalto (con las tiendas, refugios y casas).
+void cb_set_shelters(const Vector3 *pos, int n);
+// Prueba (--montado): a caballo, con lo que pide what. "lanza": la lanza en ristre y un bandido
+// delante; "pesada": la lanza pesada y tres bandidos en fila (rompe la formacion); "parto": el arco
+// compuesto reflejo tenso, un bandido detras elegido de objetivo y el tiro al rato (el disparo
+// parto, si va al galope); "agotado": la montura sin aguante. Cualquier otro (main.c: "trote", con
+// sigilo, o "galope") solo monta. true si monto.
+bool cb_test_ride(Combat *cb, GameActions *ga, Player *p, const Terrain *t, const char *what, char *log, size_t len);
+// Prueba (--asalto): un asalto al campamento mas cercano al jugador.
+void cb_test_raid(Combat *cb, const GameActions *ga, const Player *p, const Terrain *t, char *log, size_t len);
+// Prueba (--espalda, --rehen): el jugador, en sigilo, a la espalda del primer enemigo, que no lo
+// vio; con hostage, ademas lo toma de rehen.
+void cb_test_back(Combat *cb, Player *p, bool hostage, char *log, size_t len);
+// Prueba (--ultimo-aliento): "rodillas" deja al jugador sin vida (cae de rodillas); "en_pie", ya levantado con el
+// ultimo aliento; "muerte", levantado y sin vida otra vez (cae muerto).
+void cb_test_breath(Combat *cb, const char *what);
+// O: el objetivo siguiente (dir 1) o el anterior (-1, Mayus+O), en orden alrededor del jugador.
+void cb_cycle_target(Combat *cb, const GameActions *ga, const Terrain *t, const Player *p,
+                     int dir, char *log, size_t len);
+// El enemigo elegido (o NULL).
+const Enemy *cb_target(const Combat *cb);
+// El animal elegido (o NULL).
+const Animal *cb_target_animal(const Combat *cb, const GameActions *ga);
+// Hay un golpe enemigo en la ventana del parry (la casilla destella).
+bool cb_parry_cue(const Combat *cb);
+// Los cuatro botones de combate, abajo a la derecha (ataque, bloqueo, parry, carga o patada):
+// dibuja y atiende los toques y clics, que valen como H J K L en el proximo cb_update.
+void cb_draw_buttons(const Combat *cb, const GameActions *ga, int w, int h);
+bool cb_blocks_input(const Combat *cb); // abatido
+float cb_speed_scale(const Combat *cb);
+// input_ok: el jugador puede atacar/vendar (sin menu ni minijuego). night/winter: cambian lo que aparece.
+// cam_yaw / cam_pitch: la camara (la mira de las armas a distancia).
+void cb_update(Combat *cb, Player *p, GameActions *ga, Troop *troop, Props *props, const Terrain *t, Vector3 camp_fire,
+               bool input_ok, bool night, bool winter, float cam_yaw, float cam_pitch, float dt, char *log, size_t log_len);
+// Cada amanecer: el jugador descansa como la tribu (con curandero, mejor) y se reparan las armaduras.
+void cb_new_day(Combat *cb, Troop *troop);
+// Enemigos, proyectiles, la curva de la mira y el cuerpo del jugador (sin modelo). Dentro de BeginMode3D.
+void cb_draw_world(const Combat *cb, Props *props, const GameActions *ga, const Terrain *t, const Player *p,
+                   bool player_has_model, float time);
+// El jugador sin modelo importado: el cuerpo articulado, con su armadura, su ropa y el escudo, teñido con light (WHITE
+// afuera; en una cueva, la luz del lugar).
+void cb_draw_player_body(const Combat *cb, const GameActions *ga, Props *props, const Player *p, float time, Color light);
+// Barras de vida sobre enemigos y companeros heridos. Fuera de BeginMode3D.
+void cb_draw_overlay(const Combat *cb, const GameActions *ga, const Troop *troop, Camera3D cam, int w, int h);
+// Vida del jugador (bajo el calor), panel de heridas (P) y aviso de abatido.
+// Capturar con F a un abatido (src/game/actions_game.c decide si F va a el o a otra cosa):
+// la distancia al abatido mas cercano en el ultimo cuadro, y el pedido.
+#define CB_DOWNED_REACH 1.8f // m: F lo toma prisionero; H o K lo rematan
+float cb_capture_dist(void);
+void cb_request_capture(void);
+void cb_request_bandage(void);     // como pulsar B (desde el HUD)
+// El halo oscuro del ultimo aliento (vision en tunel, src/sim/health.h: last_breath_vignette), sobre la escena y
+// debajo de todo el HUD: main lo dibuja antes que el resto.
+void cb_draw_tunnel(const Combat *cb, int w, int h);
+void cb_draw_hud(const Combat *cb, const GameActions *ga, const Troop *troop, int right_x, int y, int w, int h);
+// Prueba: hace aparecer enemigos cerca del jugador ("bandidos", "culto", "arqueros"),
+// o fieras por nombre ("lobos", "tigre", "jabali"...).
+// Una banda en at (bandidos, culto, arqueros, jinetes o «caravana»: la escolta de una caravana).
+// La guardia de la ciudad idx (src/sim/city.h): n soldados que salen de from hacia to, sabiendo donde
+// esta el jugador. Si caen, la ciudad los pierde (src/game/city_game.c). Devuelve cuantos salieron.
+int cb_spawn_city_guard(Combat *cb, const Terrain *t, int city, int n, Vector3 from, Vector3 to);
+// El ejercito de la ciudad idx (src/sim/army.h): sale de from en formacion cerrada (los paveses
+// delante, los tiradores detras) hacia goal, y los carros por los flancos. punitive: es la expedicion
+// de castigo. Devuelve cuantas figuras salieron.
+int cb_spawn_army(Combat *cb, const Terrain *t, int city, const ArmyComp *a, Vector3 from, Vector3 goal, bool punitive);
+// Los de la expedicion de castigo que siguen en pie (o abatidos) en el mundo, y si alguno llego a
+// menos de r de at.
+int cb_punitive_alive(const Combat *cb);
+bool cb_punitive_near(const Combat *cb, Vector3 at, float r);
+// La expedicion se vuelve a su ciudad (to): su formacion marcha hacia alla.
+void cb_punitive_withdraw(Combat *cb, Vector3 to);
+// Los de la ciudad idx en pie (la guardia y el ejercito que salio).
+int cb_city_standing(const Combat *cb, int city);
+// «guardia_cueva», «guerreros_cueva» y «guardia_imperial»: los que defienden una cueva habitada (src/game/cave_game.c).
+void cb_spawn_party_at(Combat *cb, const char *what, Vector3 at, const Terrain *t, char *log, size_t len);
+// Los enemigos en pie (ni caidos, ni abatidos, ni rehenes, ni en el hielo) a menos de r de at.
+int cb_hostiles_near(const Combat *cb, Vector3 at, float r);
+void cb_spawn_group(Combat *cb, GameActions *ga, const char *what, const Player *p, const Terrain *t, float dist, char *log,
+                    size_t len);
+// Un animal ataca a una persona: kind 0 el jugador, 1 el integrante id, 2 el enemigo id (indice).
+// Un caballo bajo un jinete (enemigos a caballo, la escolta que parte montada).
+void cb_draw_horse(Vector3 pos, float yaw, float speed, float time, bool hit);
+void cb_beast_strike(Combat *cb, Player *p, GameActions *ga, Troop *troop, int kind, int id, Vector3 from, float dmg,
+                     WoundKind wound, float venom, const char *who, char *log, size_t len);
+
+#endif
