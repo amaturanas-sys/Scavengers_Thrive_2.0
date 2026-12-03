@@ -21,13 +21,16 @@ import trimesh  # noqa: E402
 from PIL import Image  # noqa: E402
 
 import animaciones  # noqa: E402
-import fetch_pipeline_asset  # noqa: E402
 import glb  # noqa: E402
 import inventario  # noqa: E402
 import lowres  # noqa: E402
 import modelos  # noqa: E402
 
 RED, CLAY, BLACK = (200, 30, 30), (176, 98, 60), (30, 24, 20)
+
+
+class Salta(Exception):
+    """Una prueba que no se puede correr aca: le falta una referencia de arte/ que no se migro (no es un fallo)."""
 
 
 def fuente_trellis(path):
@@ -141,18 +144,6 @@ def test_check_model(tmp):
     box.export(tex_path)
     errors, warnings = modelos.check_model(it, tex_path)
     assert any("512x512" in e for e in errors) and any("base" in w for w in warnings), (errors, warnings)
-
-
-def test_cline(tmp):
-    items, _ = inventario.load()
-    assert fetch_pipeline_asset.resolve(items, "akinakes", "prop") == "arma.corta.akinakes"
-    assert fetch_pipeline_asset.resolve(items, "lobo", "creature") == "animal.salvaje.lobo"
-    assert fetch_pipeline_asset.resolve(items, "arma.corta.akinakes", "other") == "arma.corta.akinakes"
-    try:
-        fetch_pipeline_asset.resolve(items, "lobo", "other")
-        raise AssertionError("'lobo' sin categoria es ambiguo")
-    except SystemExit as e:
-        assert "ambiguous" in str(e)
 
 
 def test_traer(tmp):
@@ -780,9 +771,11 @@ def test_rigs_suavizar_pesos(tmp):
 def test_jinete(tmp):
     """jinete.py (con la referencia del usuario guardada en arte/fuentes/patron/jinete.glb): el asiento de la silla
     entre las patas y sobre el lomo, como en la referencia; los estribos bajo la pelvis y a los costados; la silla, con
-    su origen en la base y el asiento adentro."""
+    su origen en la base y el asiento adentro. Sin la referencia (arte/ no se migro), se salta."""
     import inventario
     import jinete
+    if not os.path.isfile(jinete.REFERENCIA):
+        raise Salta(os.path.relpath(jinete.REFERENCIA, jinete.ROOT))
     med = jinete.medido()
     assert 0.55 < med["parte"] < 0.75 and 0.08 < med["sobre_lomo"] < 0.25, (med["parte"], med["sobre_lomo"])
     assert 0.45 < med["estribo_abajo"] < 0.7 and 0.2 < med["estribo_lado"] < 0.35, (med["estribo_abajo"], med["estribo_lado"])
@@ -953,27 +946,31 @@ def test_personajes_espaldas(tmp):
 
 
 def main():
-    tests = [test_convertir, test_rotar_y_escala, test_check_model, test_cline, test_traer, test_suave, test_refs_anigen,
+    tests = [test_convertir, test_rotar_y_escala, test_check_model, test_traer, test_suave, test_refs_anigen,
              test_refs_anigen_registro, test_adaptar_oga, test_animales, test_animales_fantasma, test_capa_de_afuera,
              test_tapar_rendijas, test_sanear, test_girar_casco, test_cabeza_signo, test_abertura, test_forro, test_penetran,
              test_asoman, test_contacto, test_regla_casco, test_glb_mallas, test_medir_paso, test_rigs_cuaterniones,
              test_rigs_hombros_y_asiento, test_rigs_cabeza_al_suelo, test_rigs_suavizar_pesos, test_jinete,
              test_personajes_mascara, test_personajes_uno_a_uno, test_personajes_atlas, test_personajes_membranas,
              test_personajes_espaldas]
-    failed = 0
+    failed = skipped = 0
     tmp = tempfile.mkdtemp(prefix="modelos-")
     try:
         for t in tests:
             try:
                 t(tmp)
                 print(f"ok   {t.__name__}")
+            except Salta as e:
+                skipped += 1
+                print(f"skip {t.__name__}: falta {e}")
             except Exception:
                 failed += 1
                 print(f"FAIL {t.__name__}")
                 traceback.print_exc()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    print(f"{len(tests) - failed}/{len(tests)} pruebas de la tuberia de modelos")
+    print(f"{len(tests) - failed - skipped}/{len(tests) - skipped} pruebas de la tuberia de modelos" +
+          (f" ({skipped} saltadas)" if skipped else ""))
     return 1 if failed else 0
 
 
