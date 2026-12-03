@@ -1,0 +1,2634 @@
+# Traducciones al idioma 'en'. Columna 1: el texto en español tal como esta en el codigo;
+# columna 2: la traduccion (vacia = sin traducir, se muestra en español). Conserva %d, %s, %.1f...
+# Se regenera con 'python3 tools/assets/i18n.py extraer' (las traducciones se conservan).
+# --- assets/inventario.tsv
+Abedul	Birch
+Abeja (enjambre)	Bee (swarm)
+Acantilado	Cliff
+Acantilado modular	Modular cliff
+Acero wootz (torta)	Wootz steel (cake)
+Agua con vino	Watered wine
+Agua cruda	Raw water
+Agua hervida	Boiled water
+Akinakes	Akinakes
+Alabarda	Halberd
+Alerce	Larch
+Altar del culto	Cult altar
+Amuleto del caballo	Horse amulet
+Amuleto del ciervo	Deer amulet
+Amuleto del lobo	Wolf amulet
+Amuleto del oso	Bear amulet
+Amuleto del tigre y el dragón	Tiger and dragon amulet
+Amuleto del águila y el íbice	Eagle and ibex amulet
+Anciano	Elder
+Anillo de bronce	Bronze ring
+Anillo de oro	Gold ring
+Anillo de plata	Silver ring
+Antorcha	Torch
+Arbol	Tree
+Arbusto	Bush
+Arbusto Sorrel	Sorrel bush
+Arbusto estepario	Steppe shrub
+Arce	Maple
+Arco compuesto de cuerno	Horn composite bow
+Arco compuesto reflejo	Reflex composite bow
+Arco encolado (secando: falta 1 día)	Glued bow (drying: 1 day left)
+Arco encolado (secando: faltan 2 días)	Glued bow (drying: 2 days left)
+Arco largo	Longbow
+Arco seco (sin terminar)	Dried bow (unfinished)
+Aretes de bronce	Bronze earrings
+Aretes de oro	Gold earrings
+Aretes de plata	Silver earrings
+Ariete cubierto	Covered ram
+Arrecife de coral	Coral reef
+Artillero	Gunner
+Atalaya de madera	Wooden watchtower
+Avispa (enjambre)	Wasp (swarm)
+Avispero	Wasp nest
+Bala de cañón	Cannonball
+Bala de mosquete	Musket ball
+Balbal (estatua de piedra)	Balbal (stone statue)
+Ballesta	Crossbow
+Ballesta de repetición	Repeating crossbow
+Balsa	Raft
+Barco de carga	Cargo ship
+Barco de guerra con cañones	Cannon warship
+Barda de cuero para caballo	Leather horse barding
+Barda de hierro para caballo	Iron horse barding
+Barril de pólvora	Powder keg
+Barro (adobe)	Clay (adobe)
+Boleadoras	Bolas
+Botas (par) de escamas de hierro	Iron scale boots (pair)
+Botas (par) de fieltro acolchado	Padded felt boots (pair)
+Botas (par) de malla	Mail boots (pair)
+Botas (par) laminar de cuero	Leather lamellar boots (pair)
+Botas (par) ritual del culto	Cult ritual boots (pair)
+Bote de remos	Rowboat
+Brazales (par) de escamas de hierro	Iron scale bracers (pair)
+Brazales (par) de fieltro acolchado	Padded felt bracers (pair)
+Brazales (par) de malla	Mail bracers (pair)
+Brazales (par) laminar de cuero	Leather lamellar bracers (pair)
+Brazales (par) ritual del culto	Cult ritual bracers (pair)
+Brazalete de bronce	Bronze bracelet
+Brazalete de oro	Gold bracelet
+Brazalete de plata	Silver bracelet
+Bufanda / velo contra la arena	Sand scarf / veil
+Buitre	Vulture
+Burro (variante 2)	Donkey (variant 2)
+Burócrata	Bureaucrat
+Caballo de guerra	Warhorse
+Caballo estepario (variante 2)	Steppe horse (variant 2)
+Caballo estepario (variante 3)	Steppe horse (variant 3)
+Cadalso de ejecución pública	Public execution scaffold
+Caldero	Cauldron
+Camello bactriano (variante 2)	Bactrian camel (variant 2)
+Campamento abandonado del padre	Father's abandoned camp
+Campesino	Peasant
+Canoa de pieles	Hide canoe
+Carbón vegetal	Charcoal
+Carne fresca	Fresh meat
+Carne seca	Dried meat
+Carreta de mercancías	Goods wagon
+Carro con yurta montada (kibitka)	Yurt wagon (kibitka)
+Carruaje imperial	Imperial carriage
+Casa campesina	Peasant house
+Casa larga de los fiordos	Fjord longhouse
+Casa urbana de dos plantas	Two-storey town house
+Casco de escamas de hierro	Iron scale helmet
+Casco de fieltro acolchado	Padded felt helmet
+Casco de malla	Mail helmet
+Casco de oro del padre	Father's gold helmet
+Casco ritual del culto	Cult ritual helmet
+Catapulta	Catapult
+Cazador del bosque	Forest hunter
+Cañón de campaña	Field cannon
+Cenizas de una estructura	Ashes of a structure
+Cerveza	Beer
+Chamán	Shaman
+Cierva	Red deer hind
+Cinturón con placa de estilo animal	Animal-style plaque belt
+Cofre de botín	Loot chest
+Cola de hueso	Bone glue
+Colina	Hill
+Collar de bronce	Bronze necklace
+Collar de oro	Gold necklace
+Collar de plata	Silver necklace
+Colmena silvestre	Wild beehive
+Comerciante de caravana	Caravan merchant
+Coral rojo	Red coral
+Coraza / peto de escamas de hierro	Iron scale cuirass
+Coraza / peto de fieltro acolchado	Padded felt cuirass
+Coraza / peto de malla	Mail cuirass
+Coraza / peto laminar de cuero	Leather lamellar cuirass
+Coraza / peto ritual del culto	Cult ritual cuirass
+Cornalina	Carnelian
+Corral de cuerdas y estacas	Rope and stake corral
+Cuartel	Barracks
+Cuchillo de hueso y hierro	Bone and iron knife
+Cuero	Leather
+Cuerpo base: adulto común	Base body: common adult
+Cuerpo base: adulto común (variante 2)	Base body: common adult (variant 2)
+Cuerpo base: adulto común (variante 3)	Base body: common adult (variant 3)
+Cuerpo base: adulto común (variante 4)	Base body: common adult (variant 4)
+Cuerpo base: adulto robusto	Base body: sturdy adult
+Cuerpo base: anciano	Base body: elder
+Cuerpo base: gigante (gran guerrero)	Base body: giant (champion)
+Cuerpo base: mujer adulta	Base body: adult woman
+Cuerpo base: mujer adulta (variante 2)	Base body: adult woman (variant 2)
+Cuerpo base: mujer adulta (variante 3)	Base body: adult woman (variant 3)
+Cuerpo base: mujer adulta (variante 4)	Base body: adult woman (variant 4)
+Cuerpo base: mujer adulta (variante 5)	Base body: adult woman (variant 5)
+Cuerpo base: niño	Base body: child
+Curandero	Healer
+Daga	Dagger
+Daga de anillo frágil (mal templada)	Brittle ring-pommel dagger (badly tempered)
+Daga de anillo templada	Tempered ring-pommel dagger
+Deel (caftán cruzado)	Deel (wrap caftan)
+Downroad 2X2 Seam 01A	Downroad 2X2 Seam 01A
+Downroad 2X2 Seam 01B	Downroad 2X2 Seam 01B
+Downroad 2X2 Seam 01C	Downroad 2X2 Seam 01C
+Downroad 2X2 Seam 01D	Downroad 2X2 Seam 01D
+Downroad 4X4 Bend 01A	Downroad 4X4 Bend 01A
+Downroad 4X4 Bend 01B	Downroad 4X4 Bend 01B
+Downroad 4X4 Bend 01C	Downroad 4X4 Bend 01C
+Downroad 4X4 Bend 01D	Downroad 4X4 Bend 01D
+Downroad 4X4 Bend 01E	Downroad 4X4 Bend 01E
+Dromedario	Dromedary
+Duna	Dune
+Ea01 Env Branch 01	Ea01 Env Branch 01
+Ea01 Env Branch 02	Ea01 Env Branch 02
+Ea01 Env Branch 03	Ea01 Env Branch 03
+Ea01 Env Branch 04	Ea01 Env Branch 04
+Ea01 Env Road Bend 01A	Ea01 Env Road Bend 01A
+Ea01 Env Road Bend 01B	Ea01 Env Road Bend 01B
+Ea01 Env Road Bend 01C	Ea01 Env Road Bend 01C
+Ea01 Env Road Bend 01D	Ea01 Env Road Bend 01D
+Ea01 Env Road Cobble 02	Ea01 Env Road Cobble 02
+Ea01 Env Road Cobble 02B	Ea01 Env Road Cobble 02B
+Ea01 Env Road Cobble 04	Ea01 Env Road Cobble 04
+Ea01 Env Road Cobble 04B	Ea01 Env Road Cobble 04B
+Ea01 Env Road Cobble Stair 01B	Ea01 Env Road Cobble Stair 01B
+Ea01 Env Road Cobble Stair 01C	Ea01 Env Road Cobble Stair 01C
+Ea01 Env Road Seam 01	Ea01 Env Road Seam 01
+Ea01 Env Road Winding 01A	Ea01 Env Road Winding 01A
+Ea01 Env Road Winding 01B	Ea01 Env Road Winding 01B
+Ea01 Env Road Winding 01C	Ea01 Env Road Winding 01C
+Ea01 Env Road Winding 02A	Ea01 Env Road Winding 02A
+Ea01 Env Road Winding 02C	Ea01 Env Road Winding 02C
+Ea01 Env Road Wooden Beam 01A	Ea01 Env Road Wooden Beam 01A
+Ea01 Env Road Wooden Beam 01B	Ea01 Env Road Wooden Beam 01B
+Ea01 Env Road Wooden Beam 02A	Ea01 Env Road Wooden Beam 02A
+Ea01 Env Road Wooden Beam 02B	Ea01 Env Road Wooden Beam 02B
+Ea01 Env Road Wooden Beam 03A	Ea01 Env Road Wooden Beam 03A
+Ea01 Env Road Wooden Beam 03B	Ea01 Env Road Wooden Beam 03B
+Ea01 Env Road Wooden Planks 01A	Ea01 Env Road Wooden Planks 01A
+Ea01 Env Road Wooden Planks 01B	Ea01 Env Road Wooden Planks 01B
+Ea01 Env Road Wooden Planks 02A	Ea01 Env Road Wooden Planks 02A
+Ea01 Env Road Wooden Planks 02B	Ea01 Env Road Wooden Planks 02B
+Ea01 Env Road Wooden Planks 03A	Ea01 Env Road Wooden Planks 03A
+Ea01 Env Road Wooden Planks 03B	Ea01 Env Road Wooden Planks 03B
+Ea01 Env Treecrown 01	Ea01 Env Treecrown 01
+Ea01 Env Treecrown 01 1	Ea01 Env Treecrown 01 1
+Ea01 Env Treecrown 02	Ea01 Env Treecrown 02
+Ea01 Env Treecrown 02 1	Ea01 Env Treecrown 02 1
+Ea01 Env Treecrown 03	Ea01 Env Treecrown 03
+Ea01 Env Treecrown 03 1	Ea01 Env Treecrown 03 1
+Ea01 Env Treecrown 04	Ea01 Env Treecrown 04
+Ea01 Env Treecrown 04 1	Ea01 Env Treecrown 04 1
+Ea01 Env Treecrown 05	Ea01 Env Treecrown 05
+Ea01 Env Treecrown 05 1	Ea01 Env Treecrown 05 1
+Ea01 Env Treecrown 06	Ea01 Env Treecrown 06
+Ea01 Env Treecrown 06 1	Ea01 Env Treecrown 06 1
+Ea01 Env Treecrown 07	Ea01 Env Treecrown 07
+Ea01 Env Treecrown 07 1	Ea01 Env Treecrown 07 1
+Ea01 Env Treecrown 08	Ea01 Env Treecrown 08
+Ea01 Env Treecrown 08 1	Ea01 Env Treecrown 08 1
+Ea01 Env Treecrown 09	Ea01 Env Treecrown 09
+Ea01 Env Treecrown 09 1	Ea01 Env Treecrown 09 1
+Ea01 Env Treecrown 10	Ea01 Env Treecrown 10
+Ea01 Env Treecrown 10 1	Ea01 Env Treecrown 10 1
+Ea01 Env Treecrown 11	Ea01 Env Treecrown 11
+Ea01 Env Treecrown 11 1	Ea01 Env Treecrown 11 1
+Ea01 Env Treecrown 12	Ea01 Env Treecrown 12
+Ea01 Env Treecrown 12 1	Ea01 Env Treecrown 12 1
+Ea01 Env Treecrown 13	Ea01 Env Treecrown 13
+Ea01 Env Treecrown 13 1	Ea01 Env Treecrown 13 1
+Ea01 Env Treeroot 01A	Ea01 Env Treeroot 01A
+Ea01 Env Treeroot 01B	Ea01 Env Treeroot 01B
+Ea01 Env Treeroot 01C	Ea01 Env Treeroot 01C
+Ea01 Env Treeroot 01D	Ea01 Env Treeroot 01D
+Ea01 Env Treeroot 01E	Ea01 Env Treeroot 01E
+Ea01 Env Treeroot 01F	Ea01 Env Treeroot 01F
+Ea01 Env Treeroot 01G	Ea01 Env Treeroot 01G
+Ea01 Env Treeroot 01H	Ea01 Env Treeroot 01H
+Ea01 Env Treeroot 01I	Ea01 Env Treeroot 01I
+Ea01 Env Treeroot 01J	Ea01 Env Treeroot 01J
+El medio-hermano	The half-brother
+El padre (jefe de la confederación)	The father (confederation chief)
+El rey (anciano)	The king (elder)
+Elefante de guerra	War elephant
+Empalizada modular	Modular palisade
+Env Bridge 01	Env Bridge 01
+Env Bridge 02	Env Bridge 02
+Env Bridge 02 1	Env Bridge 02 1
+Env Bridge 03	Env Bridge 03
+Env Bridge 05	Env Bridge 05
+Env Bridge 06	Env Bridge 06
+Env Bridge Hanging 01	Env Bridge Hanging 01
+Env Bridge Hanging 02	Env Bridge Hanging 02
+Env Bridge Hanging 03	Env Bridge Hanging 03
+Env Bridge Hanging 04	Env Bridge Hanging 04
+Env Bridge Pier 04A	Env Bridge Pier 04A
+Env Bridge Pier 04B	Env Bridge Pier 04B
+Env Bridge Pier 04C	Env Bridge Pier 04C
+Env Bridge Pier Element 04A	Env Bridge Pier Element 04A
+Env Bridge Pier Element 04B	Env Bridge Pier Element 04B
+Env Bridge Pier Element 04C	Env Bridge Pier Element 04C
+Env Bridge Pier Element 04D	Env Bridge Pier Element 04D
+Env Bridge Pier End 04A	Env Bridge Pier End 04A
+Env Fence Pin 01A	Env Fence Pin 01A
+Env Fence Pin 01B	Env Fence Pin 01B
+Env Fence Pin 01C	Env Fence Pin 01C
+Env Fence Pin 02A	Env Fence Pin 02A
+Env Fence Pin 03A	Env Fence Pin 03A
+Env Fence Rock 01A	Env Fence Rock 01A
+Env Fence Rock 01B	Env Fence Rock 01B
+Env Fence Rock 01C	Env Fence Rock 01C
+Env Fence Rock 01D	Env Fence Rock 01D
+Env Fence Rock 01E	Env Fence Rock 01E
+Env Fence Rock 01F	Env Fence Rock 01F
+Env Fence Wood 01A	Env Fence Wood 01A
+Env Fence Wood 01B	Env Fence Wood 01B
+Env Fence Wood 01C	Env Fence Wood 01C
+Env Fence Wood 02A	Env Fence Wood 02A
+Env Fence Wood 02B	Env Fence Wood 02B
+Env Fence Wood 02C	Env Fence Wood 02C
+Env Fence Wood 02D	Env Fence Wood 02D
+Env Fence Wood 02E	Env Fence Wood 02E
+Env Fence Wood 03A	Env Fence Wood 03A
+Env Fence Wood 03B	Env Fence Wood 03B
+Env Fence Wood 03B 1	Env Fence Wood 03B 1
+Env Fence Wood 03C	Env Fence Wood 03C
+Env Fence Wood 04A	Env Fence Wood 04A
+Env Fence Wood 04B	Env Fence Wood 04B
+Env Fence Wood 04C	Env Fence Wood 04C
+Env Fence Wood Wine 01A	Env Fence Wood Wine 01A
+Env Fence Wood Wine 01B	Env Fence Wood Wine 01B
+Env Fence Wood Wine 02D	Env Fence Wood Wine 02D
+Env Fence Wood Wine 04A	Env Fence Wood Wine 04A
+Env Rock 01A	Env Rock 01A
+Env Rock 01B	Env Rock 01B
+Env Rock 01C	Env Rock 01C
+Env Rock 01D	Env Rock 01D
+Env Rock Flat 01A	Env Rock Flat 01A
+Env Rock Flat 01B	Env Rock Flat 01B
+Env Rock Flat 01C	Env Rock Flat 01C
+Env Rock Flat 01D	Env Rock Flat 01D
+Env Rock Sand 01A	Env Rock Sand 01A
+Env Rock Sand 01C	Env Rock Sand 01C
+Env Rock Sand 01E	Env Rock Sand 01E
+Env Rock Sand 01E 1	Env Rock Sand 01E 1
+Env Rock Sand 01G	Env Rock Sand 01G
+Env Rock Sand 01I	Env Rock Sand 01I
+Escombros	Rubble
+Escudo ceremonial del culto	Cult ceremonial shield
+Escudo de cuero endurecido	Hardened leather shield
+Escudo de madera con umbo	Bossed wooden shield
+Escudo redondo de mimbre	Round wicker shield
+Espada ceremonial del padre	Father's ceremonial sword
+Espada larga	Longsword
+Especias	Spices
+Estandarte con la tamga del padre	Banner with father's tamga
+Estribos (par)	Stirrups (pair)
+Explorador	Scout
+Faldar de escamas de hierro	Iron scale tassets
+Faldar de fieltro acolchado	Padded felt tassets
+Faldar de malla	Mail tassets
+Faldar laminar de cuero	Leather lamellar tassets
+Faldar ritual del culto	Cult ritual tassets
+Flecha silbadora (señales)	Whistling arrow (signals)
+Fogata	Campfire
+Fogata de piedra	Stone campfire
+Forja portátil	Portable forge
+Forraje	Fodder
+Frostp Portal	Frostp Portal
+Fundición / taller industrial	Foundry / workshop
+Gorjal / cofia de escamas de hierro	Iron scale gorget
+Gorjal / cofia de fieltro acolchado	Padded felt gorget
+Gorjal / cofia de malla	Mail coif
+Gorjal / cofia laminar de cuero	Leather lamellar gorget
+Gorjal / cofia ritual del culto	Cult ritual gorget
+Granate	Garnet
+Granero	Granary
+Grasa animal	Animal fat
+Grebas (par) de escamas de hierro	Iron scale greaves (pair)
+Grebas (par) de malla	Mail greaves (pair)
+Grebas (par) laminar de cuero	Leather lamellar greaves (pair)
+Grebas (par) ritual del culto	Cult ritual greaves (pair)
+Grieta de glaciar	Glacier crevasse
+Grilletes y cadenas	Shackles and chains
+Guanteletes (par) de escamas de hierro	Iron scale gauntlets (pair)
+Guanteletes (par) de malla	Mail gauntlets (pair)
+Guanteletes (par) laminar de cuero	Leather lamellar gauntlets (pair)
+Guanteletes (par) ritual del culto	Cult ritual gauntlets (pair)
+Guerrero nómada	Nomad warrior
+Guja	Glaive
+Guja de hoja ancha	Broad-bladed glaive
+HDRI: Flores silvestres	HDRI: Wildflowers
+HDRI: Pradera abierta	HDRI: Open meadow
+HDRI: Veld abierto	HDRI: Open veld
+Hacha ceremonial	Ceremonial axe
+Hacha de mano	Hand axe
+Halcón (cetrería)	Falcon (falconry)
+Harapos de prisionero	Prisoner rags
+Haz de leña	Bundle of firewood
+Hebilla de cinturón de bronce	Bronze belt buckle
+Hebilla de cinturón de oro	Gold belt buckle
+Hebilla de cinturón de plata	Silver belt buckle
+Herrero	Smith
+Hierba	Grass
+Hierba alta (escondite)	Tall grass (hiding)
+Hierba escasa	Sparse grass
+Hierba marchita	Withered grass
+Hierbas curativas	Healing herbs
+Hoguera grande	Large bonfire
+Hoja de sable de acero	Steel sabre blade
+Hombreras (par) de escamas de hierro	Iron scale pauldrons (pair)
+Hombreras (par) de fieltro acolchado	Padded felt pauldrons (pair)
+Hombreras (par) de malla	Mail pauldrons (pair)
+Hombreras (par) laminar de cuero	Leather lamellar pauldrons (pair)
+Hombreras (par) ritual del culto	Cult ritual pauldrons (pair)
+Honda	Sling
+Horno de cocina de barro	Clay cooking oven
+Horno de fundición de acero	Steel furnace
+Horno de fundición de bronce	Bronze furnace
+Huesos	Bones
+Jade	Jade
+Jaula de cautivos para el sacrificio	Sacrifice captive cage
+Jaula de prisioneros	Prisoner cage
+Jinete arquero	Horse archer
+Kurgán (túmulo funerario)	Kurgan (burial mound)
+La madre	The mother
+Ladrillos de adobe	Adobe bricks
+Lana	Wool
+Lanza de caballería de doble punta	Double-tipped cavalry lance
+Lanza ligera	Light lance
+Lapislázuli	Lapis lazuli
+Lazo	Lasso
+Lazo con plomadas	Weighted lasso
+Leche	Milk
+Leopardo de las nieves	Snow leopard
+Liquen y musgo de tundra	Tundra lichen and moss
+Lobo (variante 2)	Wolf (variant 2)
+Mantelete	Mantlet
+Mata de hierbas curativas	Healing herb patch
+Maza	Mace
+Maza de bronce con cabeza de tigre	Tiger-head bronze mace
+Mercenario	Mercenary
+Miel silvestre	Wild honey
+Mineral de cobre	Copper ore
+Mineral de estaño	Tin ore
+Mineral de hierro	Iron ore
+Mochila grande	Large backpack
+Mochila mediana	Medium backpack
+Mochila pequeña	Small backpack
+Molino	Mill
+Mosca (nube)	Fly (cloud)
+Mosquete de mecha	Matchlock musket
+Mosquetero	Musketeer
+Mosquito (nube)	Mosquito (cloud)
+Muralla modular	Modular city wall
+Muro de piedra seca	Dry stone wall
+Muro en ruinas	Ruined wall
+Máscara ritual del culto	Cult ritual mask
+Niño	Child
+Nómada del desierto	Desert nomad
+Oasis	Oasis
+Objeto generico	Generic object
+Obrero de la fundición	Foundry worker
+Odre de airag (leche de yegua)	Airag skin (mare's milk)
+Odre de cuero	Leather waterskin
+Oficial imperial	Imperial officer
+Oro	Gold
+Oso polar	Polar bear
+Oveja (variante 2)	Sheep (variant 2)
+Ovoo (túmulo de piedras chamánico)	Ovoo (shamanic cairn)
+Pala	Shovel
+Palacio imperial	Imperial palace
+Palmera datilera	Date palm
+Pan del imperio	Imperial bread
+Pantalón de montar	Riding trousers
+Pastor	Herder
+Pavés imperial	Imperial pavise
+Pedernal	Flint
+Perla	Pearl
+Perro pastor (mastín)	Sheepdog (mastiff)
+Persona #01	Person #01
+Persona #02	Person #02
+Persona #03	Person #03
+Persona #04	Person #04
+Persona #05	Person #05
+Persona #06	Person #06
+Persona #07	Person #07
+Persona #08	Person #08
+Persona #09	Person #09
+Persona #10	Person #10
+Persona #11	Person #11
+Persona #12	Person #12
+Persona #13	Person #13
+Persona #14	Person #14
+Persona #15	Person #15
+Persona #16	Person #16
+Persona #17	Person #17
+Persona #18	Person #18
+Persona #19	Person #19
+Persona #20	Person #20
+Persona #21	Person #21
+Persona #22	Person #22
+Persona #23	Person #23
+Persona #24	Person #24
+Persona #25	Person #25
+Persona #26	Person #26
+Persona #27	Person #27
+Persona #28	Person #28
+Persona #29	Person #29
+Persona #30	Person #30
+Persona #31	Person #31
+Persona #32	Person #32
+Persona #33	Person #33
+Persona #34	Person #34
+Persona #35	Person #35
+Persona #36	Person #36
+Persona #37	Person #37
+Persona #38	Person #38
+Persona #39	Person #39
+Persona #40	Person #40
+Persona #41	Person #41
+Persona #42	Person #42
+Persona #43	Person #43
+Persona #44	Person #44
+Persona #45	Person #45
+Persona #46	Person #46
+Persona #47	Person #47
+Persona #48	Person #48
+Persona #49	Person #49
+Persona #50	Person #50
+Persona #51	Person #51
+Persona #52	Person #52
+Persona #53	Person #53
+Persona #54	Person #54
+Persona #55	Person #55
+Persona #56	Person #56
+Persona #57	Person #57
+Persona #58	Person #58
+Persona #59	Person #59
+Persona #60	Person #60
+Persona #61	Person #61
+Persona #62	Person #62
+Persona #63	Person #63
+Persona #64	Person #64
+Persona #65	Person #65
+Persona #66	Person #66
+Persona #67	Person #67
+Pescador de los fiordos	Fjord fisher
+Pez (banco)	Fish (shoal)
+Peñasco (escalable)	Crag (climbable)
+Pica imperial	Imperial pike
+Picahielo	Ice pick
+Piedra con mensaje cifrado	Stone with coded message
+Piedra de honda	Sling stone
+Piedra-ciervo	Deer stone
+Piedras	Stones
+Piel de coyote	Coyote pelt
+Piel de hiena	Hyena pelt
+Piel de lobo	Wolf pelt
+Piel de oso	Bear pelt
+Piel de puma	Puma pelt
+Piel de reno	Reindeer pelt
+Piel de tigre	Tiger pelt
+Pieles curtidas	Tanned hides
+Pila de cráneos del culto	Cult skull pile
+Pino	Pine
+Placa de arreo de estilo animal del padre	Father's animal-style harness plaque
+Planta	Plant
+Plata	Silver
+Plumas	Feathers
+Poste de castigo	Punishment post
+Poste tótem del clan	Clan totem pole
+Pradera libre (30 modelos)	Free meadow (30 models)
+Prisionero	Prisoner
+Protagonista ({NOMBRE})	Protagonist ({NOMBRE})
+Puerta de la ciudad	City gate
+Puntas de flecha de hierro	Iron arrowheads
+Puntas de hueso	Bone points
+Refugiado	Refugee
+Refugio de ramas y pieles	Branch and hide shelter
+Refugio excavado en la nieve	Snow dugout shelter
+Reno de tiro	Draft reindeer
+Road 2X2 Bend 01A	Road 2X2 Bend 01A
+Road 2X2 Bend 01B	Road 2X2 Bend 01B
+Road 2X2 End 01A	Road 2X2 End 01A
+Road 2X2 End 01B	Road 2X2 End 01B
+Road 2X2 Seam 01A	Road 2X2 Seam 01A
+Road 2X2 Seam 01B	Road 2X2 Seam 01B
+Road 2X2 Seam 01C	Road 2X2 Seam 01C
+Road 2X4 Seam 01A	Road 2X4 Seam 01A
+Road 4X4 Bend 01A	Road 4X4 Bend 01A
+Road 4X4 Bend 01B	Road 4X4 Bend 01B
+Roble	Oak
+Roca mediana	Medium rock
+Roca pequeña	Small rock
+Rollo de cuerda	Coil of rope
+Sable de acero damasquinado	Damascus steel sabre
+Sable de acero frágil (mal templado)	Brittle steel sabre (badly tempered)
+Sable de acero templado	Tempered steel sabre
+Sable de la estepa	Steppe sabre
+Sable wootz frágil (mal templado)	Brittle wootz sabre (badly tempered)
+Sable wootz templado	Tempered wootz sabre
+Sacerdote del culto	Cult priest
+Saco de grano	Sack of grain
+Sauce llorón	Weeping willow
+Saxaúl (arbusto del desierto)	Saxaul (desert shrub)
+Secadero de carne	Meat drying rack
+Seda	Silk
+Seta	Mushroom
+Soldado ballestero	Crossbow soldier
+Soldado lancero	Spear soldier
+Suelo con hierba	Grassy ground
+Suelo rocoso	Rocky ground
+Suelo rocoso 02	Rocky ground 02
+Suelo: Altiplano glaciar	Ground: glacial plateau
+Suelo: Bosque de coníferas	Ground: conifer forest
+Suelo: Costa de fiordos	Ground: fjord coast
+Suelo: Desierto	Ground: desert
+Suelo: Estepa	Ground: steppe
+Sulde (estandarte de crines)	Sulde (horsehair banner)
+Swamp Rockbig 01A	Swamp Rockbig 01A
+Swamp Rockbig 01B	Swamp Rockbig 01B
+Swamp Rockbig 01C	Swamp Rockbig 01C
+Swamp Rockbig 02A	Swamp Rockbig 02A
+Swamp Rockbig 02B	Swamp Rockbig 02B
+Swamp Rockbig 02C	Swamp Rockbig 02C
+Tablilla de madera cifrada	Coded wooden tablet
+Tambor chamánico	Shaman drum
+Tatuaje de la tamga	Tamga tattoo
+Tatuaje de olas	Wave tattoo
+Tatuaje del ciervo	Deer tattoo
+Tatuaje del grifo	Griffin tattoo
+Tatuaje del lobo	Wolf tattoo
+Telar de fieltro	Felt loom
+Templo del culto	Cult temple
+Tendones	Sinew
+Tienda ligera de viaje	Light travel tent
+Torre de asedio	Siege tower
+Tramo de río modular	Modular river section
+Trebuchet	Trebuchet
+Tree2A	Tree2A
+Trepa (gancho con cuerda)	Grapple (hook and rope)
+Trinchera	Trench
+Trineo	Sled
+Tronco	Log
+Troncos	Logs
+Tumba helada del padre	Father's frozen tomb
+Turquesa	Turquoise
+Témpano de hielo	Ice floe
+Tótem del ciervo	Deer totem
+Tótem del lobo	Wolf totem
+Tótem del tigre	Tiger totem
+Tótem del águila	Eagle totem
+Túnica campesina	Peasant tunic
+Túnica del culto	Cult robe
+Uniforme imperial	Imperial uniform
+Vaca	Cow
+Velas de sebo	Tallow candles
+Velero	Sailboat
+Verdugo	Executioner
+Vino	Wine
+Virote de ballesta	Crossbow bolt
+Wood Fence3	Wood Fence3
+Wood Fence3B	Wood Fence3B
+Wood Fence3C	Wood Fence3C
+Yak	Yak
+Yunque	Anvil
+Yunta de bueyes con carreta	Ox team with wagon
+Yurta común	Common yurt
+Yurta del jefe	Chief's yurt
+Yurta enfermería	Infirmary yurt
+Yurta quemada	Burnt yurt
+Zorro	Fox
+Águila (cetrería)	Eagle (falconry)
+Ámbar	Amber
+Íbice (variante 2)	Ibex (variant 2)
+Ídolo del culto	Cult idol
+# --- src/game/actions_game.c
+ (%d no caben)	 (%d don't fit)
+ (%d sin ración)	 (%d unfed)
+ (arma enfundada)	 (weapon sheathed)
+ (enfundado)	 (sheathed)
+ (escudo a la espalda)	 (shield on the back)
+ (izquierda guardada)	 (left hand stowed)
+ (lo que no cabe, al acopio)	 (the rest goes to the store)
+ (silla para montarlo)	 (saddle it to ride)
+ Los oficios: %d tandas.	 Trades: %d batches.
+ · OCULTO	 · HIDDEN
+ · montado	 · mounted
+%d bebieron agua cruda y les cayeron los espíritus malditos (hace falta leña para hervirla).	%d drank raw water and the cursed spirits fell upon them (firewood is needed to boil it).
+%d pasaron sed: no hay agua cerca ni en el acopio.	%d went thirsty: no water nearby or in the stockpile.
+%d+ personas	%d+ people
+%s necesita un campamento grande: %d personas o más (aquí viven %d).	%s needs a large camp: %d people or more (%d live here).
+%s no se empuña.	%s can't be wielded.
+%s terminó: %s.	%s finished: %s.
+%s · Enter o clic otra vez: reparar	%s · Enter or click again: repair
+, antorcha	, torch
+, lleva algo	, carrying
+Abriste un agujero en el hielo. Pesca en él (Tab → Acciones), y no lo pises.	You cut a hole in the ice. Fish in it (Tab → Actions), and don't step in it.
+Acciones	Actions
+Cambia la estación (%s): aquí el pasto no alcanza y el ganado pasará hambre. Conviene migrar.	The season turns (%s): the grass here is not enough and the herd will go hungry. Better to migrate.
+Cambia la estación (%s): aquí hay buen pasto; los pastores juntan más forraje.	The season turns (%s): the grass is good here; the herders gather more fodder.
+Cambia la estación (%s): el pasto de aquí alcanza.	The season turns (%s): the grass here is enough.
+Campamento de las estelas	Camp of the Stelae
+Campamento grande: %d personas o más (aquí viven %d)	Large camp: %d people or more (%d live here)
+Cuadrilla de %d · se levanta 6 m delante de ti	Crew of %d · built 6 m ahead of you
+Demasiadas obras a la vez.	Too many works at once.
+Desenfundas: %s.	You draw: %s.
+Desenfundaste.	You draw your weapons.
+Desmonta antes de trepar (R).	Dismount before climbing (R).
+Desmontaste.	You dismount.
+Día %d: comieron %d%s, recolectaron %d. Ánimo del campamento %+.0f.	Day %d: %d ate%s, %d gathered. Camp morale %+.0f.
+El %s está demasiado entero: debilítalo peleando antes del lazo.	The %s is too strong: weaken it in a fight before the lasso.
+El %s se zafó del lazo.	The %s slipped the lasso.
+El horno: elige qué fabricar.	The oven: choose what to make.
+El temple salió mal: %s. Puede quebrarse en un golpe.	The temper went wrong: %s. It may shatter on a blow.
+Empuñadura: %s.	Grip: %s.
+Empuñas: %s.	You wield: %s.
+Empuñe: %s%s%s%s%s%s	Grip: %s%s%s%s%s%s
+En la cueva no se construye: sal primero.	You can't build inside the cave: go outside first.
+En la cueva no se puede: %s.	Not inside the cave: %s.
+Encendiste la antorcha (mano izquierda).	You light the torch (left hand).
+Enfundas: %s.	You sheathe: %s.
+Enfundaste las armas: manos libres.	Weapons sheathed: hands free.
+Enter: hablar con %s, %s	Enter: talk to %s, %s
+Es un potro: todavía no se ensilla (crece en %.0f días).	It's a foal: it can't be saddled yet (grown in %.0f days).
+Escolta: te defienden; no se alejan de tu lado.	Escort: they defend you; they won't leave your side.
+Escolta: te siguen sin pelear.	Escort: they follow you without fighting.
+Escolta: ¡al ataque! Van a tu objetivo o al enemigo más cercano.	Escort: attack! They go for your target or the nearest enemy.
+F es para las cosas: para hablar o comerciar, Enter.	F is for things: to talk or trade, Enter.
+Fabricando: %s.	Crafting: %s.
+Fabricar	Craft
+Falta en el acopio: %s (%d de %d).	Missing from the store: %s (%d of %d).
+Falta: %s (%d de %d).	Missing: %s (%d of %d).
+Forjado	Forged
+Forjando: %s.	Forging: %s.
+Hace falta un %s en la tribu.	The tribe needs a %s.
+Hace falta una forja móvil a mano (o un horno, o el taller del herrero).	You need a mobile forge at hand (or a furnace, or the smith's workshop).
+Hace falta: %s.	Needs: %s.
+Haciendo: %s %d%%	Making: %s %d%%
+Hecho	Made
+Hecho: %s.	Done: %s.
+Hecho: %s. Queda colgado en el acopio del campamento: tarda %d días en secarse.	Done: %s. It hangs in the camp store: it takes %d days to dry.
+Hierves el agua: +%d agua hervida, sin espíritus malditos.	You boil the water: +%d boiled water, free of cursed spirits.
+La trepa se engancha en las almenas: ¡a escalar la muralla!	The grappling hook catches on the battlements: climb the wall!
+La trepa se engancha: ¡a escalar!	The grapple holds: climb!
+Lanzaste: %s.	You threw: %s.
+Llenas el odre: +%d agua cruda. Hiérvela junto a un fuego antes de beberla (o bebe con riesgo).	You fill the waterskin: +%d raw water. Boil it by a fire before drinking (or drink at your own risk).
+Lo que hicieron los oficios:	What the trades made:
+Montaste el %s (%s).	You mount the %s (%s).
+Montura instalada: R para montar.	Saddle on: R to ride.
+Nada que reparar	Nothing to repair
+Necesitas una mano libre (enfunda con la tecla de su casilla, 1 a 9).	You need a free hand (sheathe with its slot key, 1 to 9).
+Ninguna pieza gastada a mano	No worn gear at hand
+No cabe en la mochila: llevas %s en brazos (T para soltarlo).	Won't fit in the pack: you carry %s in your arms (T to drop).
+No hay nada que tomar al alcance.	Nothing within reach to take.
+No hay un animal domado cerca para ensillar.	No tamed animal nearby to saddle.
+No hay un animal salvaje a tiro de lazo delante.	No wild animal in lasso range ahead.
+No hay un muro a tiro de trepa delante.	No wall in grapple range ahead.
+No hay una montura ensillada cerca (lazo + silla).	No saddled mount nearby (lasso + saddle).
+No llevas nada para lanzar (F para tomar).	You carry nothing to throw (F to take).
+No se puede: el escudo va en el brazo izquierdo y las armas a dos manos, en las dos (%s).	Can't: the shield goes on the left arm and two-handed weapons in both (%s).
+No te cabe: %s.	No room for: %s.
+No te caben más hierbas.	No room for more herbs.
+No tienes %s.	You don't have %s.
+No tienes agua cruda que hervir (llena el odre en la orilla).	You have no raw water to boil (fill the waterskin at the shore).
+No tienes armas que enfundar.	You have no weapons to sheathe.
+Obra terminada: %s.	Work finished: %s.
+Obras	Works
+Para abrir un agujero hay que estar sobre el hielo de un lago o un río hondo, mirando adonde lo quieres.	To cut a hole you must stand on the ice of a deep lake or river, facing where you want it.
+Para cribar hay que estar en la orilla, mirando al agua.	To pan you must stand on the shore, facing the water.
+Para hervir el agua hace falta un fuego encendido cerca.	Boiling water needs a lit fire nearby.
+Para llenar el odre hay que estar en la orilla, mirando al agua, o junto a un pozo.	To fill the waterskin you must stand on the shore, facing the water, or next to a well.
+Para pescar en el hielo hay que estar junto a un agujero (ábrelo con el picahielo).	To fish through the ice you must stand next to a hole (cut it with the ice pick).
+Para picar hay que estar junto a una veta de hierro (los exploradores las marcan en el mapa).	To mine you must stand by an iron vein (scouts mark them on the map).
+Pasas el arma a la otra mano: %s.	You switch the weapon to the other hand: %s.
+Q / E cambia de pestaña	Q / E switches tab
+Recoges %d hierbas curativas.	You gather %d healing herbs.
+Reparar	Repair
+Requiere: %s	Requires: %s
+Sacas agua del pozo: +%d agua limpia (no hace falta hervirla).	You draw water from the well: +%d clean water (no need to boil it).
+Te cuelgas %s a la espalda.	You sling %s on your back.
+Te falta: %s.	You lack: %s.
+Te pones %s en el brazo.	You strap %s to your arm.
+Templado: %s. Filo duro y lomo flexible: pega más.	Tempered: %s. Hard edge and flexible spine: it hits harder.
+Tomas %d cosas%s.	You take %d things%s.
+Tomaste: %s (T para lanzarlo).	You took: %s (T to throw it).
+Tomaste: %s.	You took: %s.
+Tus odres ya están llenos.	Your waterskins are already full.
+Un %s no se puede montar.	A %s can't be ridden.
+Un animal así no se doma (%s): solo se caza.	That animal can't be tamed (%s): only hunted.
+Vacío	Empty
+Ya es de la tribu.	It already belongs to the tribe.
+Ya estás fabricando algo: %s.	You are already crafting: %s.
+Ya llevas algo: T para lanzarlo.	You already carry something: T to throw it.
+Ya se secó el arco encolado (%d): termínalo con cola de hueso y tendón (Tab, Fabricar).	The glued bow has dried (%d): finish it with bone glue and sinew (Tab, Craft).
+a mano	by hand
+da %d x %s · se seca en el acopio	makes %d x %s · dries in the camp store
+da %d x %s · va a la mochila (o al acopio)	makes %d x %s · goes to the pack (or the store)
+el druida	the druid
+el guardián	the keeper
+el orfebre	the goldsmith
+en el acopio	in the store
+falta	missing
+guardada	stored
+lo tienes	you have it
+no lo tienes a mano	not at hand
+puesta	worn
+sin cuadrilla	no crew
+tienes %d %s, hacen falta %d	you have %d %s, %d needed
+y un %s en la tribu	and a %s in the tribe
+¡Atrapaste al %s con el lazo! Dale carne (F) antes de que se suelte.	You lassoed the %s! Give it meat (F) before it breaks free.
+¡Domaste: %s! Ahora sigue a la tribu%s.	Tamed: %s! It now follows the tribe%s.
+# --- src/game/apparel_game.c
+%s se pone: %s.	%s puts on: %s.
+# --- src/game/camp_game.c
+\nÚltimo informe: %s	\nLatest report: %s
+ %s no volvió: la tribu está de luto.	 %s did not come back: the tribe is in mourning.
+ %s volvieron con heridas.	 %s came back wounded.
+ %s volvió con heridas.	 %s came back wounded.
+ Las fieras atacaron el rebaño: perdieron un animal (%s).	 Beasts attacked the herd: an animal was lost (%s).
+ Las fieras se llevaron un animal (%s).	 Beasts took an animal (%s).
+ y 	 and 
+%d m	%d m
+%d,%d km	%d.%d km
+%s a %s al %s	%s %s to the %s
+%s aprende %s: %d%%. 	%s is learning %s: %d%%. 
+%s empieza a aprender el oficio de %s.	%s starts learning the %s trade.
+%s hace guardia.	%s stands guard.
+%s hacen guardia.	%s stand guard.
+%s saca el ganado a pastar.	%s takes the herd out to graze.
+%s sacan el ganado a pastar.	%s take the herd out to graze.
+%s sale a buscar gente nueva.	%s sets out to find new people.
+%s sale a cazar.	%s goes out hunting.
+%s sale a explorar los alrededores.	%s sets out to scout the surroundings.
+%s salen a buscar gente nueva.	%s set out to find new people.
+%s salen a cazar.	%s go out hunting.
+%s salen a explorar los alrededores.	%s set out to scout the surroundings.
+%s se une a %s.	%s joins %s.
+%s se unen a %s.	%s join %s.
+%s termina su turno de guardia.	%s finishes the guard shift.
+%s terminan su turno de guardia.	%s finish the guard shift.
+%s vuelve con gente nueva: 	%s comes back with new people: 
+%s vuelve con gente, pero la tribu está llena.	%s comes back with people, but the tribe is full.
+%s vuelve de cazar con las manos vacías.	%s comes back from the hunt empty-handed.
+%s vuelve de cazar: %d presas (%s).	%s comes back from the hunt: %d kills (%s).
+%s vuelve de cazar: %d presas (%s). Carne %d, pieles %d, huesos %d, tendones %d	%s comes back from the hunt: %d kills (%s). Meat %d, hides %d, bones %d, sinew %d
+%s vuelve de explorar: 	%s comes back from scouting: 
+%s vuelve de explorar: %d hallazgos, marcados en tu mapa (M).	%s comes back from scouting: %d finds, marked on your map (M).
+%s vuelve de pastorear: %d animales comieron y bebieron; leche %d.	%s comes back from herding: %d animals ate and drank; milk %d.
+%s vuelve de pastorear: leche %d.	%s comes back from herding: milk %d.
+%s vuelve sin nadie: nadie quiso venir.	%s comes back alone: nobody wanted to come.
+%s vuelven con gente nueva: 	%s come back with new people: 
+%s vuelven con gente, pero la tribu está llena.	%s come back with people, but the tribe is full.
+%s vuelven de cazar con las manos vacías.	%s come back from the hunt empty-handed.
+%s vuelven de cazar: %d presas (%s).	%s come back from the hunt: %d kills (%s).
+%s vuelven de cazar: %d presas (%s). Carne %d, pieles %d, huesos %d, tendones %d	%s come back from the hunt: %d kills (%s). Meat %d, hides %d, bones %d, sinew %d
+%s vuelven de explorar: 	%s come back from scouting: 
+%s vuelven de explorar: %d hallazgos, marcados en tu mapa (M).	%s come back from scouting: %d finds, marked on your map (M).
+%s vuelven de pastorear: %d animales comieron y bebieron; leche %d.	%s come back from herding: %d animals ate and drank; milk %d.
+%s vuelven de pastorear: leche %d.	%s come back from herding: milk %d.
+%s vuelven sin nadie: nadie quiso venir.	%s come back alone: nobody wanted to come.
+%s ya es %s (%s).	%s is now a %s (%s).
+%s · %.0f s · maestros: %d	%s · %.0f s · masters: %d
+%s · salud %d%% · ánimo %d · %s	%s · health %d%% · morale %d · %s
+%s, guardián de %s	%s, keeper of %s
+, grasa %d.	, fat %d.
+. Lo marcan en tu mapa (M).	. They mark it on your map (M).
+A %s	To %s
+Acopio (vale %d de plata): 	Store (worth %d silver): 
+Adiós	Farewell
+Aprender un oficio en el campamento	Learn a trade in the camp
+Aquí no se puede plantar: busca un sitio en seco, llano y lejos de los demás campamentos.	The camp cannot be pitched here: find a dry, level spot away from the other camps.
+Aquí no: agua o demasiada pendiente	Not here: water or too steep
+Aquí podría nacer un campamento, pero no tienes escolta para nombrar un guardián (Y).	A camp could be born here, but you have no escort to name a keeper (Y).
+Aquí puede nacer un campamento. Hace falta un guardián que lo administre: ¿a quién de tu escolta nombras?	A camp can be born here. It needs a keeper to run it: whom from your escort do you name?
+Buscar reclutas	Find recruits
+Campamento %d	Camp %d
+Capacitar	Train
+Cazar	Hunt
+Construir	Build
+Dar una tarea	Give a task
+Demasiado cerca de otro campamento (a menos de %.0f m)	Too close to another camp (less than %.0f m)
+Disolver	Dissolve
+Disolver el campamento	Dissolve the camp
+El campamento está en orden. Somos %d (%d sin tarea) y hay %d tareas en marcha. ¿Qué ordenas?	The camp is in order. We are %d (%d idle) with %d tasks under way. Your orders?
+Elige primero a quién	First choose who
+En marcha con %s · Enter junto a %s: plantar el campamento	On the march with %s · Enter next to %s: pitch the camp
+Enseñar un oficio a alguien sin tarea	Teach a trade to someone idle
+Escolta	Escort
+Estado	Status
+Explorar recursos	Scout for resources
+Gente, tareas y acopio	People, tasks and store
+Gente: %d. 	People: %d. 
+Guardia	Guard
+Hay demasiadas tareas en marcha	Too many tasks under way
+Hay demasiadas tareas en marcha en este campamento.	Too many tasks under way in this camp.
+Informes	Reports
+Junto al campamento · %.0f s · %d animales · leche	Near the camp · %.0f s · %d animals · milk
+La gente que está de salida vuelve al sitio nuevo	The people who are away come back to the new site
+La ronda del campamento · %.0f s	The camp patrol · %.0f s
+La tribu	The tribe
+La tribu está llena	The tribe is full
+Levantar el campamento	Strike the camp
+Levantar el campamento y llevarlo a otro sitio, con la gente, el acopio y el rebaño	Strike the camp and take it somewhere else, with the people, the store and the herd
+Listo	Done
+Lo que contaron los últimos que volvieron	What the last ones back reported
+Lo que contaron los últimos que volvieron a %s:	What the last ones back at %s reported:
+Migrar	Migrate
+Más gente	More people
+Nace %s. %s queda de guardián: háblale (Enter) para administrarlo.	%s is born. %s stays as keeper: talk to them (Enter) to run it.
+No alcanza el acopio de %s para eso.	The stores of %s are not enough for that.
+No fundar	Don't found
+No hay ganado suelto en el campamento	No free livestock in the camp
+No queda nadie de %s: la caravana se pierde con su carga.	No one is left of %s: the caravan is lost with its load.
+No se puede deshacer	It can't be undone
+No volvieron de su salida: %s. La tribu está de luto.	They did not come back: %s. The tribe is in mourning.
+No volvió de su salida: %s. La tribu está de luto.	Did not come back: %s. The tribe is in mourning.
+Nombrar guardián a %s (se queda aquí)	Name %s keeper (stays here)
+Pastorear	Herd
+Plantan %s aquí: arman %d viviendas (%d no caben: siguen cargadas). El acopio y la gente llegaron con ellos.	They pitch %s here: %d dwellings go up (%d do not fit: they stay loaded). The store and the people came with them.
+Plantan %s aquí: arman %d viviendas. El acopio y la gente llegaron con ellos.	They pitch %s here: %d dwellings go up. The store and the people came with them.
+Plantar el campamento aquí	Pitch the camp here
+Pobladores	Villagers
+Página %d de %d	Page %d of %d
+Quién hace qué: buscar reclutas, explorar, pastorear, cazar o hacer guardia	Who does what: find recruits, scout, herd, hunt or stand guard
+Quién sale contigo del campamento	Who leaves the camp with you
+Salida ~%.0f s · riesgo %d%% · %s, %s · llevan: %s	Trip ~%.0f s · risk %d%% · %s, %s · they take: %s
+Salida ~%.0f s · riesgo %d%% · hasta %.1f km · llevan: %s	Trip ~%.0f s · risk %d%% · up to %.1f km · they take: %s
+Salida ~%.0f s · riesgo %d%% · llevan: %s	Trip ~%.0f s · risk %d%% · they take: %s
+Se arman las viviendas en corro y la gente se queda	The dwellings go up in a ring and the people stay
+Se disuelve %s: arden las estructuras y se pierde todo el acopio (%d cosas): no había carreta ni alforjas cerca.	%s is dissolved: the structures burn and the whole store is lost (%d things): no cart or saddlebags nearby.
+Se disuelve %s: arden las estructuras; cargan %d cosas, se pierden %d.	%s is dissolved: the structures burn; %d things loaded, %d lost.
+Se levanta %s: cargan %d viviendas y el acopio; %d te siguen. Donde quieras plantarlo, háblale a %s.	%s is struck: %d dwellings and the store are loaded; %d follow you. Wherever you want to pitch it, talk to %s.
+Se queman las estructuras y la gente te sigue	The structures burn and the people follow you
+Seguir la marcha	Keep marching
+Somos %d en %s. Elige a uno o dos y dales una tarea: acompañados corren menos riesgo y rinden más.	We are %d in %s. Choose one or two and give them a task: in pairs they risk less and achieve more.
+Una obra con el acopio de este campamento	A work using this camp's store
+Vamos en marcha con todo cargado (%d viviendas y el acopio). ¿Plantamos aquí el campamento?	We are on the march with everything loaded (%d dwellings and the store). Shall we pitch the camp here?
+Volver	Back
+agua	water
+aprende %s (%d%%)	learning %s (%d%%)
+aprendiendo un oficio	learning a trade
+buscando reclutas	finding recruits
+cazando	hunting
+de guardia	on guard
+en una obra	at a building site
+explorando	scouting
+hace la ronda	on patrol
+hierro de pantano	bog iron
+la ciudadela de %s	the citadel of %s
+malherido	badly hurt
+nada	nothing
+nada nuevo a la vista.	nothing new in sight.
+ocupado en una tarea	busy with a task
+pastoreando	herding
+pastos junto al río	pastures by the river
+sin tarea	idle
+te escolta	escorting you
+te sigue · clic: que se quede	follows you · click: stay
+trabajando	working
+tu mapa ya no tiene lugar para más marcas.	your map has no room for more marks.
+un campamento rival (%s)	a rival camp (%s)
+una veta de hierro	an iron vein
+¿A quién capacitamos? Mientras aprende no hace otra cosa.	Whom shall we train? While learning they do nothing else.
+¿Disolvemos el campamento? No hay carreta cerca: solo se llevará lo que quepa en las alforjas y en nuestras mochilas. El resto arderá.	Dissolve the camp? There's no cart nearby: only what fits in the saddlebags and our backpacks goes. The rest will burn.
+¿Disolvemos el campamento? Quemaremos las estructuras, cargaremos en la carreta y en nuestras mochilas lo que quepa y te seguiremos.	Dissolve the camp? We'll burn the structures, load what fits in the cart and our backpacks, and follow you.
+¿Levantamos el campamento? Desarmaremos %d viviendas (yurtas, tiendas y chozas de fieltro) y las cargaremos con el acopio; las demás obras quedan. Te seguiremos en columna con el rebaño: donde quieras plantarlo, háblame.	Shall we strike the camp? We will take down %d dwellings (yurts, tents and felt huts) and load them with the store; the other works stay. We will follow you in a column with the herd: wherever you want to pitch it, talk to me.
+¿Quién sale contigo? Los marcados ya te siguen. La escolta no trabaja en las obras.	Who comes with you? The marked ones already follow you. The escort doesn't work on builds.
+¿Qué hace %s? Si va con alguien, corre menos riesgo y rinde más.	What does %s do? Going with someone, they risk less and achieve more.
+¿Qué hacen %s? Acompañados corren menos riesgo y rinden más.	What do %s do? In pairs they risk less and achieve more.
+¿Qué levantamos? La cuadrilla sale de la gente sin tarea de este campamento.	What shall we raise? The crew comes from this camp's idle people.
+¿Qué oficio aprende %s? Un maestro del oficio en el campamento lo acelera mucho.	Which trade does %s learn? A master of the trade in camp speeds it up a lot.
+# --- src/game/cave_game.c
+%s te da las gracias, pero la tribu está llena: se va por su cuenta.	%s thanks you, but the tribe is full: they go their own way.
+%s, el %s, se une a la tribu: te espera en la boca de la cueva.	%s, the %s, joins the tribe: waiting for you at the cave mouth.
+%s, un %s encadenado	%s, a chained %s
+A caballo no se entra en la cueva: desmonta primero.	You can't ride into the cave: dismount first.
+Abres el cofre: %d × %s (el resto no te cabe).	You open the chest: %d × %s (the rest doesn't fit).
+Abres el cofre: %d × %s.	You open the chest: %d × %s.
+Conozco cada sendero de esta tierra. Rompe estas cadenas y cazaré para tu tribu.	I know every trail in this land. Break these chains and I will hunt for your tribe.
+Cueva: %s. %s	Cave: %s. %s
+Cueva: %s. Está oscuro: enciende la antorcha.	Cave: %s. It's dark: light your torch.
+Dejarlo	Leave him
+Enciendes la antorcha de la pared.	You light the wall torch.
+Enciendes la fogata: la recámara se ilumina.	You light the fire: the chamber lights up.
+Enter: hablar con el prisionero (un %s)	Enter: talk to the prisoner (a %s)
+Explorando la cueva...	Exploring the cave...
+F es para las cosas: para hablar con el prisionero, Enter.	F is for things: to talk to the prisoner, Enter.
+F: abrir el cofre	F: open the chest
+F: arrancar la veta (%s)	F: pry out the vein (%s)
+F: deshacer el nido (%s)	F: pull apart the nest (%s)
+F: encender la antorcha de la pared	F: light the wall torch
+F: encender la fogata	F: light the fire
+F: explorar la cueva	F: explore the cave
+F: juntar los huesos	F: gather the bones
+F: mirar las pinturas	F: look at the paintings
+F: tomar del depósito de armas (%s)	F: take from the weapon rack (%s)
+F: tomar el arma abandonada (%s)	F: take the abandoned weapon (%s)
+F: tomar el botín de la fiera (%s)	F: take the beast's hoard (%s)
+F: tomar el ánfora (%s)	F: take the amphora (%s)
+Hace falta tu antorcha encendida (la barra rápida).	You need your torch lit (quick bar).
+Hace mucho que nadie vive aquí.	Nobody has lived here for a long time.
+Hay antorchas al fondo: alguien vive aquí.	Torches burn further in: someone lives here.
+Hay enemigos en pie junto a la boca: no te dejan entrar.	Enemies stand by the mouth: they won't let you in.
+Huele a fiera.	It smells of beasts.
+La bajada es demasiado empinada para subirla: busca otra salida por las recámaras.	The slope down is too steep to climb: find another way out through the chambers.
+Marcas de los forajidos: rayas por cada caravana asaltada.	Outlaw marks: a stroke for every caravan they raided.
+Me agarraron con mis ovejas. Sácame de aquí y te seguiré a donde vayas.	They took me with my sheep. Get me out of here and I'll follow you anywhere.
+Me tienen forjando sus armas. Libérame y forjaré las tuyas.	They keep me forging their weapons. Free me and I'll forge yours.
+No hay memoria para explorar esta cueva.	There is not enough memory to explore this cave.
+No sabes si fiarte.	You're not sure you can trust him.
+No soy como ellos... ya no. Suéltame: no te vas a arrepentir.	I'm not like them... not anymore. Let me go: you won't regret it.
+Pinturas de la tribu: jinetes, ciervos y el sol; cuentan de dónde vinieron.	Tribal paintings: riders, deer and the sun; they tell where the tribe came from.
+Pinturas muy viejas: manos en ocre y animales que ya no se ven en la estepa.	Very old paintings: ochre hands and animals no longer seen on the steppe.
+Romper las cadenas	Break the chains
+Sales de la cueva.	You leave the cave.
+Se lo ve sincero.	He seems sincere.
+Se une a la tribu, o te traiciona y huye	He joins the tribe, or betrays you and flees
+Sigue encadenado: puedes volver	He stays chained: you can come back
+Tiene mirada de lobo: puede traicionarte.	He has a wolf's look: he may betray you.
+Tomas %d × %s (el resto no te cabe).	You take %d × %s (the rest doesn't fit).
+Tomas %d × %s.	You take %d × %s.
+Un relieve del imperio: soldados en fila ante un rey, y una lista de lo que guardan aquí.	An imperial relief: soldiers lined up before a king, and a list of what is stored here.
+Una antorcha apagada: enciende la tuya para prenderla	An unlit torch: light yours to kindle it
+Una fogata apagada: hace falta tu antorcha encendida	A cold fire: it needs your lit torch
+¡%s (%s) te traiciona: te golpea y huye a la oscuridad!	%s (%s) betrays you: strikes you and flees into the dark!
+¡%s (%s) te traiciona: te golpea, te roba %s y huye!	%s (%s) betrays you: strikes you, steals %s and flees!
+# --- src/game/city_game.c
+ y cercada	 and under siege
+%s está cercada: no entra grano y la gente del campo se refugia adentro.	%s is besieged: no grain comes in and the country folk take refuge inside.
+%s no está en guerra contigo.	%s is not at war with you.
+%s no se rinde: le quedan %d soldados (se rinde con %d), grano para %d días y el descontento es del %d %%.	%s will not surrender: it has %d soldiers left (it gives up at %d), grain for %d days, and unrest at %d %%.
+%s: %d almas. El granero da para %d días. %s	%s: %d souls. The granary holds %d days of food. %s
+Al pie de la muralla: la trepa (Tab) se engancha en las almenas.	At the foot of the wall: the grappling hook (Tab) catches on the battlements.
+Apoyas la escala en la muralla de %s: F para subir.	You set the ladder against the wall of %s: F to climb.
+Arde un techo en %s: se queman %d raciones de su granero.	A roof burns in %s: %d rations of its granary go up in flames.
+Desmonta antes de subir por la escala (R).	Dismount before climbing the ladder (R).
+El %s no recibió tu tributo la estación pasada: la relación baja (-%d). Se paga en su capital.	The %s got no tribute from you last season: your standing drops (-%d). It is paid in its capital.
+El tributo de esta estación, pagado.	This season's tribute: paid.
+El tributo de esta estación, sin pagar (en su capital).	This season's tribute: unpaid (pay it in its capital).
+En guerra con la tribu%s. Se rinde con %d soldados o menos, sin grano o en revuelta (descontento: %d %%).	At war with the tribe%s. It surrenders with %d soldiers or fewer, without grain, or in revolt (unrest: %d %%).
+En invierno los campos no dan.	In winter the fields yield nothing.
+Es de la tribu: te paga tributo cada estación y su fundición es tu taller.	It belongs to the tribe: it pays you tribute every season and its foundry is your workshop.
+Es de la tribu: te paga tributo cada estación.	It belongs to the tribe: it pays you tribute every season.
+F: apoyar la escala en la muralla	F: set the ladder against the wall
+F: prender la puerta con la antorcha	F: set the gate on fire with the torch
+F: subir por la escala	F: climb the ladder
+Guarnición: %d soldados y %d mercenarios.	Garrison: %d soldiers and %d mercenaries.
+Guarnición: %d soldados.	Garrison: %d soldiers.
+La cosecha de esta estación viene buena.	This season's harvest looks good.
+La cosecha de esta estación viene mala.	This season's harvest looks poor.
+La cosecha viene como siempre.	The harvest looks as usual.
+La expedición de castigo de %s saqueó %s: se llevó %d de comida, grano y plata del acopio.	The punitive expedition from %s sacked %s: it carried off %d of food, grain and silver from the stores.
+La lluvia apaga el fuego de la puerta de %s.	The rain puts out the fire at the gate of %s.
+La puerta de %s se consume: queda abierta.	The gate of %s burns down: it stands open.
+Las ciudades tomadas te pagan su tributo: %d de plata, al acopio de %s.	The conquered cities pay you their tribute: %d silver, to the stores of %s.
+Los campos están arrasados.	The fields lie ravaged.
+No comercian contigo: les saqueaste los campos.	They won't trade with you: you plundered their fields.
+Pasas la muralla de %s y bajas por la escala.	You cross the wall of %s and climb down the ladder.
+Prendes fuego a la puerta de %s con la antorcha: arde.	You set the gate of %s on fire with the torch: it burns.
+Relación con el %s: %d.	Standing with the %s: %d.
+Subes por la escala a la muralla de %s.	You climb the ladder onto the wall of %s.
+Te guardan rencor por los saqueos.	They bear you a grudge for the raids.
+Tesoro: %d de plata (los escribas cobran %d al día). Armería: %d juegos de armas.	Treasury: %d silver (the scribes collect %d a day). Armory: %d sets of arms.
+Un carro de guerra del reino.	A kingdom war chariot.
+Un ejército del reino en formación, con sus carros.	A kingdom army in formation, with its chariots.
+Una escala apoyada en la muralla: F para subir.	A ladder against the wall: F to climb.
+¡%s se rinde y abre sus puertas! Su fundición es tu taller y te pagará tributo cada estación.	%s surrenders and opens its gates! Its foundry is your workshop, and it will pay you tribute every season.
+¡%s se rinde! El kanato cae: ya no le debes tributo. Su fundición es tu taller y te pagará tributo cada estación.	%s surrenders! The khanate falls: you owe it no more tribute. Its foundry is your workshop, and it will pay you tribute every season.
+¡%s se rinde! Te pagará tributo cada estación.	%s surrenders! It will pay you tribute every season.
+¡Cae la expedición de castigo de %s! %d de los suyos quedaron en el campo.	The punitive expedition from %s falls! %d of its men were left on the field.
+¡Sale la guarnición de %s: %d hombres!	The garrison of %s sallies out: %d men!
+¡Una expedición de castigo de %s marcha sobre %s: %d infantes, %d tiradores y %d carros de guerra!	A punitive expedition from %s marches on %s: %d foot soldiers, %d shooters and %d war chariots!
+# --- src/game/combat_game.c
+ (la armadura amortigua)	 (armor softens it)
+ con el arma	 with the weapon
+ y se rompe	 and breaks
+ · ENCENDIDA (%.0f s)	 · LIT (%.0f s)
+ · Mayús+V: encender	 · Shift+V: light
+ · recargando	 · reloading
+ · sangra	 · bleeding
+ · secuelas	 · lasting injury
+ · último aliento	 · last breath
+%s Mueres. Vuelves en %s; tus huesos quedan donde caíste (moral -8).	%s You die. You return at %s; your bones stay where you fell (morale -8).
+%s del %s contra tu guardia: la pierdes.	%s from the %s against your guard: you lose it.
+%s del %s: ¡te derriba!	%s by the %s: you go down!
+%s del %s: ¡te tira del caballo!	%s by the %s: you're thrown from your horse!
+%s le arranca el escudo al %s.	%s rips the shield from the %s.
+%s mató a un %s.	%s killed a %s.
+%s murió de sus heridas. La tribu está de luto (moral -6).	%s died of their wounds. The tribe mourns (morale -6).
+%s te venda las heridas.	%s binds your wounds.
+%s terminó de tratar tus secuelas: vuelves a tener todo tu aguante.	%s finished treating your lasting injury: your full stamina is back.
+%s trata tus secuelas: quédate en el campamento hasta que ceda.	%s is treating your lasting injury: stay in camp until it eases.
+%s tumbó a un %s: queda abatido.	%s knocked down a %s: it lies downed.
+%s: %s derriba al %s.	%s: %s knocks down the %s.
+%s: el %s se tambalea.	%s: the %s staggers.
+%s: ¡derribas al %s del caballo!	%s: you unhorse the %s!
+%s: ¡el %s cae al suelo!	%s: the %s hits the ground!
+%s: ¡le arrancas el escudo al %s!	%s: you rip the %s's shield away!
+%s: ¡vuelcas el carro de guerra!	%s: you overturn the war chariot!
+; se rompe la pieza	; the piece breaks
+A caballo no hay parry.	No parry on horseback.
+A caballo: golpe (H) y golpe pesado (mantener H); con una lanza, L la pone en ristre.	On horseback: strike (H) and heavy strike (hold H); with a lance, L couches it.
+A caballo: golpe y golpe pesado; con una lanza, L la pone en ristre.	On horseback: strike and heavy strike; with a lance, L couches it.
+A cubierto: C o moverte: salir	In cover: C or move: leave
+A cubierto: H te asoma para tirar · C o moverte: salir	In cover: H to lean out and shoot · C or move: leave
+Abatido: F lo toma prisionero · H lo remata	Downed: F takes them prisoner · H finishes them
+Acércate a un fuego (fogata, hoguera o algo que arda) para encender la flecha.	Get near a fire (campfire, bonfire or anything burning) to light the arrow.
+Agarrar: rehén	Grab: hostage
+Agarras al %s por el cuello: es tu rehén.	You grab the %s by the neck: your hostage.
+Agarre	Grapple
+Arma	Weapon
+Arrojar la lanza	Throw the spear
+Arrojas la lanza.	You throw the spear.
+Arrollas al %s con el caballo: queda abatido.	You ride down the %s: it lies downed.
+Arrollas al %s con el caballo: queda en el suelo. Deja botín (F).	You ride down the %s: it stays down. Loot dropped (F).
+Atacar	Attack
+Atas al %s y lo tomas prisionero; lo que llevaba queda en el suelo (F).	You tie up the %s and take them prisoner; what they carried stays on the ground (F).
+Bajar el arma	Lower the weapon
+Caes	You fall
+Caes de rodillas: es tu último aliento. Nadie remata a quien está así; respira...	You drop to your knees: this is your last breath. No one finishes off a fighter like this; breathe...
+Carga con escudo	Shield charge
+Caíste sin haber sanado de tu último aliento.	You fell before healing from your last breath.
+Con esta lluvia la flecha no prende.	The arrow won't light in this rain.
+Con un arma a distancia en las manos no puedes agarrar a nadie.	You can't grab anyone with a ranged weapon in your hands.
+Con un arma a distancia no hay parry.	No parry with a ranged weapon.
+Cubrirse	Guard
+De rodillas, recobras el aliento: te levantas en %d s.	On your knees, you catch your breath: you rise in %d s.
+Desvías el golpe del %s: ¡queda abierto!	You deflect the %s's blow: it's wide open!
+Disparar	Shoot
+Ejecutar al rehén	Execute the hostage
+Ejecutas al %s delante de los suyos.	You execute the %s in front of their own.
+El %s cae abatido: F lo toma prisionero; H lo remata.	The %s goes down: F takes them prisoner; H finishes them.
+El %s deja botín (F para recogerlo).	The %s drops loot (F to pick up).
+El %s despierta y huye a avisar a los suyos.	The %s wakes up and runs off to warn their own.
+El %s esquiva la lanza.	The %s dodges the lance.
+El %s para la lanza con el escudo.	The %s stops the lance with his shield.
+El %s para tu %s%s.	The %s blocks your %s%s.
+El %s se ahoga bajo el hielo.	The %s drowns under the ice.
+El %s se espanta ante las pieles de fiera y retrocede.	The %s is frightened by the beast pelts and backs off.
+El %s se zafa del agarre: ¡quedas expuesto!	The %s breaks the hold: you're exposed!
+El golpe del %s alcanza a tu montura.	The %s's blow hits your mount.
+El virote se clava en el pavés del %s.	The bolt sticks in the %s's pavise.
+Empujar al rehén	Shove the hostage
+Empujas al %s: cae de bruces.	You shove the %s: they fall flat on their face.
+Escudo contra escudo: los dos os tambaleáis.	Shield against shield: you both stagger.
+Flecha encendida: dispara antes de que se apague.	Arrow lit: shoot before it goes out.
+G agarra por la espalda (sin que te vean, o a uno aturdido). La mochila va con Mayús+G.	G grabs from behind (unseen, or a stunned foe). The backpack is Shift+G.
+G: lo agarras por el cuello y te cubres con él; los suyos no se acercan ni disparan.	G: grab them by the neck and shield yourself; their own won't come closer or shoot.
+G: lo sueltas.	G: let them go.
+Gancho	Hook
+Golpe	Strike
+Golpe de escudo	Shield bash
+Golpe pesado	Heavy strike
+H junto a un abatido: lo rematas (a la tribu no le es indiferente).	H next to a downed foe: you finish them (the tribe cares).
+H: golpe (encadena hasta tres). Mantener: golpe pesado.	H: strike (chains up to three). Hold: heavy strike.
+H: lo ejecutas delante de los suyos.	H: you execute them in front of their own.
+H: lo matas en silencio; solo lo oyen los que están a menos de 6 m.	H: a silent kill; only those within 6 m hear it.
+H: puñetazo (con el arma enfundada).	H: punch (with the weapon sheathed).
+H: tensa y suelta. Apunta al objetivo (o al más cercano delante).	H: draw and release. Aims at the target (or the nearest one ahead).
+J justo antes del golpe enemigo: desvías y queda abierto un segundo. A destiempo, quedas expuesto.	J just before the enemy's blow: deflect and leave them open for a second. Mistimed, you're exposed.
+J justo antes del golpe enemigo: enganchas su escudo y se lo arrancas. A destiempo, quedas expuesto.	J just before the enemy's blow: hook their shield and tear it away. Mistimed, you're exposed.
+J justo antes del golpe enemigo: llave y derribo, y lo desarmas. A destiempo, quedas expuesto.	J just before the enemy's blow: lock and take them down, disarming them. Mistimed, you're exposed.
+J justo antes del golpe enemigo: lo desvías con el escudo y lo aturdes con el canto. A destiempo, quedas expuesto.	J just before the enemy's blow: turn it aside with the shield and stun them with its rim. Mistimed, you're exposed.
+J mantener: la lanza en alto, apuntando (con objetivo, la caída se calcula sola); soltar: la arrojas. Queda donde cae: F la recoge.	J hold: raise the spear and aim (with a target, the drop is worked out for you); release: throw it. It stays where it lands: F picks it up.
+J: lo empujas y cae de bruces, aturdido.	J: shove them and leave them stunned on the ground.
+K mantener: el escudo en alto cubre el frente; cansa (cada golpe, según su fuerza) y sin aguante la guardia cae. Con H, golpe de escudo.	K hold: the raised shield covers your front; it tires you (each blow, by its force) and without stamina your guard drops. With H, shield bash.
+K mantener: paras con el arma; aguanta la mitad y cansa más que el escudo.	K hold: parry with your weapon; it stops half and tires you more than a shield.
+K: baja el arma (si llevas escudo, te cubre).	K: lower the weapon (with a shield, it covers you).
+L: bajas la lanza. Al galope, el primero que tengas delante recibe todo el peso de la carrera y casi siempre cae.	L: lower the lance. At a gallop, the first one ahead takes the full weight of the charge and almost always falls.
+L: carga con el escudo; empuja y tumba al primero que encuentra.	L: shield charge; shove and knock down the first one in the way.
+L: patada que empuja y desequilibra. Corriendo, patada a la carrera.	L: a kick that shoves and staggers. Running, a running kick.
+La %s se clava en el pavés del %s.	The %s sticks in the %s's pavise.
+La flecha encendida se apagó.	The fire arrow went out.
+La flecha ya arde: ¡dispara!	The arrow is burning: shoot!
+La lanza pesada solo sirve a caballo: monta (R) y ponla en ristre (K).	The heavy lance only works on horseback: mount (R) and couch it (K).
+La lanza se clava en el suelo: F para recogerla.	The spear sticks in the ground: F to pick it up.
+La lanza se hunde en el agua.	The spear sinks into the water.
+La lluvia apaga la flecha.	The rain puts out the arrow.
+La tribu no tiene sitio para más gente.	The tribe has no room for more people.
+Lanza en ristre	Couched lance
+Lanza en ristre: ¡al galope (Mayús)!	Lance couched: gallop (Shift)!
+Le agarras el brazo armado y lo desarmas con una llave: ¡el %s cae!	You seize the weapon arm and disarm with a lock: the %s falls!
+Le das al %s: %s.	You hit the %s: %s.
+Levantas a %s, pero sin hierbas sigue sangrando.	You lift %s, but without herbs the bleeding goes on.
+Levantas y vendas a %s.	You lift and bind %s.
+Matas al %s: deja botín (F para recogerlo).	You kill the %s: it leaves loot (F to pick it up).
+No hay heridas que vendar.	No wounds to bind.
+No llevas hierbas curativas (I: inventario).	You carry no healing herbs (I: inventory).
+No logras arrancarle el escudo al %s.	You fail to rip away the %s's shield.
+No te quedan %ss a mano (I: inventario).	No %ss left at hand (I: inventory).
+Objetivo: %s.	Target: %s.
+Parar con el arma	Parry with the weapon
+Paras con el arma el ataque del %s: aguanta la mitad.	You parry the %s's attack with your weapon: it stops half.
+Paras con el arma el golpe del %s: aguanta la mitad y cansa.	You parry the %s's blow with your weapon: it stops half and tires you.
+Paras el ataque del %s con el escudo.	You block the %s's attack with your shield.
+Paras el golpe del %s.	You block the %s's blow.
+Parry	Parry
+Parry a destiempo: ¡quedas expuesto!	Mistimed parry: you're exposed!
+Parry al aire: nadie te está golpeando. Quedas expuesto.	Parry at thin air: no one is striking you. You're exposed.
+Parry con escudo	Shield parry
+Patada	Kick
+Patada a la carrera	Running kick
+Por la espalda	From behind
+Por la espalda: H lo ejecuta en silencio · G lo toma de rehén	From behind: H kills silently · G takes a hostage
+Por la espalda: el %s cae sin un grito.	From behind: the %s falls without a cry.
+Por la espalda: el %s cae sin un grito... pero alguien lo oyó.	From behind: the %s falls without a cry... but someone heard it.
+Puñetazo	Punch
+Rehén: G lo suelta · H lo ejecuta · J lo empuja	Hostage: G lets go · H executes · J shoves
+Rematar	Finish off
+Rematas al %s de un flechazo. Deja botín (F).	You finish the %s with an arrow. It leaves loot (F).
+Rematas al %s de un lanzazo. Deja botín (F).	You finish the %s with a thrown spear. It leaves loot (F).
+Rematas al %s: deja botín (F). La tribu lo ve.	You finish the %s: it leaves loot (F). The tribe sees it.
+Se te cansa el brazo: bajas el arma y quedas sin guardia (recobra el aliento).	Your arm tires: you lower your weapon and lose your guard (catch your breath).
+Se te cansa el brazo: el escudo baja y quedas sin guardia (recobra el aliento).	Your arm tires: the shield drops and you lose your guard (catch your breath).
+Si vuelves a quedarte sin vida antes de sanar, caerás muerto.	If you run out of health again before healing, you will fall dead.
+Sin escudo no puedes hacer eso.	You can't do that without a shield.
+Solo las flechas y los virotes se encienden.	Only arrows and bolts can be lit.
+Soltar al rehén	Let the hostage go
+Sueltas al %s.	You let the %s go.
+Sueltas al rehén para montar.	You let the hostage go to mount.
+Sueltas el objetivo.	You release the target.
+Te ataca un %s: %s.	A %s attacks you: %s.
+Te hieren: %s.	You're wounded: %s.
+Te levantas con tu último aliento y %s te venda. Pegas más fuerte, pero vas más lento: sana antes de caer otra vez.	You rise on your last breath and %s bandages you. You hit harder, but you are slower: heal before you fall again.
+Te levantas con tu último aliento: pegas más fuerte, pero vas más lento y te cansas antes. Sana antes de caer otra vez.	You rise on your last breath: you hit harder, but you are slower and tire sooner. Heal before you fall again.
+Te levantas.	You get up.
+Te recuperas del último aliento: la vista se aclara.	You recover from your last breath: your sight clears.
+Te untas el ungüento: cierra las heridas y corta el veneno.	You apply the salve: it closes wounds and stops poison.
+Te vendas %d herida%s con hierbas curativas.	You bind %d wound%s with healing herbs.
+Te zafas del agarre del %s.	You break the %s's hold.
+Tu %s se traba en el golpe: pierdes el ritmo (el sable corta limpio).	Your %s snags on the blow: you lose your rhythm (the sabre cuts clean).
+Tu arma no tiene gancho (hacha, guja o alabarda).	Your weapon has no hook (axe, glaive or halberd).
+Tu golpe pesado rompe la guardia del %s.	Your heavy strike breaks the %s's guard.
+Un %s mata a un %s.	A %s kills a %s.
+Un %s tumba a un %s.	A %s knocks down a %s.
+Un virote alcanza a %s en %s.	A bolt hits %s in the %s.
+Una %s alcanza a %s en %s.	A %s hits %s in %s.
+Vendas las heridas de %s.	You bind %s's wounds.
+Ya no te quedan fuerzas: caes.	You have no strength left: you fall.
+golpe	strike
+la armadura para el golpe%s	the armor stops the blow%s
+patada con el escudo: pierde la guardia	kick with the shield: loses guard
+¡%s cae herido! Acércate y pulsa B para levantarlo.	%s is down! Get close and press B to lift them.
+¡Arqueros a caballo! Rodean y tiran; si te acercas, se alejan al galope.	Horse archers! They circle and shoot; if you close in, they gallop away.
+¡Arqueros! Busca cubrirte o acércate rápido.	Archers! Take cover or close in fast.
+¡Arrojas la lanza con todas tus fuerzas!	You hurl the spear with all your strength!
+¡Arrollas al %s con el caballo!	You ride down the %s!
+¡Asalto! Fanáticos del culto van hacia %s.	Raid! Cult fanatics are heading for %s.
+¡Asalto! Una banda va hacia %s.	Raid! A band is heading for %s.
+¡Bandidos! Vienen a por tu botín.	Bandits! They're after your loot.
+¡Carga con lanza! Alcanzas al %s.	Lance charge! You strike the %s.
+¡Carga con lanza! Atraviesas al %s. Deja botín (F).	Lance charge! You run the %s through. It leaves loot (F).
+¡Carga con lanza! El %s cae al suelo.	Lance charge! The %s goes down.
+¡Con el golpe se te escapa el rehén!	The blow makes you lose your hostage!
+¡Diana! El %s cae abatido (%s).	Bullseye! The %s goes down (%s).
+¡Diana! Matas al %s (%s).	Bullseye! You kill the %s (%s).
+¡Disparo parto! %s	Parthian shot! %s
+¡El %s te arranca el escudo! (1 a 9 para volver a empuñar)	The %s tears your shield away! (1 to 9 to wield again)
+¡El %s te desarma con una llave! (1 a 9 para volver a empuñar)	The %s disarms you with a lock! (1 to 9 to wield again)
+¡El carro de guerra arrolla a %s!	The war chariot runs %s down!
+¡El carro de guerra te arrolla!	The war chariot runs you down!
+¡El hielo se rompe bajo un %s! Forcejea en el agua helada.	The ice breaks under a %s! It struggles in the freezing water.
+¡Fanáticos del culto! Buscan prisioneros para el sacrificio.	Cult fanatics! They seek prisoners for sacrifice.
+¡Golpeaste el nido! Ahí vienen...	You hit the nest! Here they come...
+¡Jinetes bandidos al galope! Derríbalos del caballo.	Bandit riders galloping in! Knock them off their horses.
+¡La escolta de la caravana desenvaina!	The caravan's escort draws steel!
+¡La guardia del almacén imperial sale a tu encuentro!	The imperial storehouse guard comes out to meet you!
+¡La lanza pesada rompe la formación! Alcanzas a %d de una sola carga.	The heavy lance breaks the formation! You strike %d in a single charge.
+¡Lanza en ristre!	Lance couched!
+¡Los forajidos de la cueva salen a la boca!	The cave's outlaws come out of the mouth!
+¡Los guerreros de la tribu defienden su refugio!	The tribe's warriors defend their refuge!
+¡Parry! El %s queda abierto.	Parry! The %s is wide open.
+¡Te muerde un %s: veneno! Véndate con hierbas (B).	A %s bites you: poison! Bind it with herbs (B).
+¡Tu %s se quiebra en el golpe! El temple había salido mal.	Your %s shatters on the blow! The temper had gone wrong.
+¡Un %s derriba a %s! Acércate y pulsa B.	A %s knocks down %s! Get close and press B.
+¡Un virote te alcanza! %s.	A bolt hits you! %s.
+¡Una %s te alcanza! %s.	A %s hits you! %s.
+Último aliento	Last breath
+# --- src/game/death_game.c
+el campamento	the camp
+# --- src/game/dialog.c
+Esc	Esc
+volver	back
+# --- src/game/disasters_game.c
+%d estructura%s sin mantenimiento: la lluvia torrencial puede derrumbarla%s (faltan troncos o constructores).	%d structure%s unmaintained: heavy rain may bring %s down (need logs or builders).
+El fuego reduce a cenizas: %s.	Fire burns to ashes: %s.
+Escampó: la tribu vuelve a encender las fogatas.	The rain stops: the tribe relights the fires.
+Humo en el horizonte: ¡un incendio en la estepa seca!	Smoke on the horizon: a wildfire on the dry steppe!
+La flecha encendida prende fuego.	The fire arrow sets things alight.
+La lluvia apaga las fogatas del campamento.	The rain puts out the camp fires.
+La lluvia apaga tu antorcha.	The rain puts out your torch.
+La lluvia torrencial derrumba: %s (sin mantenimiento).	Heavy rain brings down: %s (unmaintained).
+La tribu repara %d estructura%s (troncos del acopio).	The tribe repairs %d structure%s (logs from the store).
+¡El fuego llega al campamento!	The fire reaches the camp!
+¡Te alcanza un rayo! Aléjate de lo alto durante la tormenta.	Lightning strikes you! Keep off high ground in storms.
+¡Te quemas! Sal del fuego.	You're burning! Get out of the fire.
+¡Un rayo cae sobre: %s!	Lightning strikes: %s!
+# --- src/game/fauna_game.c
+ (el fuego los espanta)	 (fire drives them off)
+ (no te cabe todo: %d se quedan)	 (not all fits: %d left behind)
+ Nacieron %d crías (informes del guardián).	 %d young were born (warden's reports).
+ ¡Corre, métete al agua o usa humo!	 Run, get in the water or use smoke!
+%s %s: +%d carne fresca, +%d pieles%s	%s %s: +%d fresh meat, +%d hides%s
+%s · velocidad %+d %% · aguante %+d %%	%s · speed %+d %% · stamina %+d %%
+Abatiste: %s. F para despiezarlo.	You brought down: %s. F to butcher it.
+Aparecen cerca: %s.	Nearby: %s.
+Cerca de ti, un cazador (%s) abate a su presa (%s).	Near you, a hunter (%s) takes its prey (%s).
+Colmena: enciende la antorcha (humo) antes de tomar la miel	Beehive: light your torch (smoke) before taking honey
+Cortas hierba alta: +%d forraje para los animales.	You cut tall grass: +%d fodder for the animals.
+Das de beber al %s.	You give the %s water.
+Das de comer al %s.	You feed the %s.
+Despiezas	You butcher
+El %s de la tribu tiene hambre: dale carne (F) o déjalo cazar.	The tribe's %s is hungry: give it meat (F) or let it hunt.
+El %s de la tribu tiene hambre: llévalo a pastar o dale forraje (F).	The tribe's %s is hungry: take it to graze or give it fodder (F).
+El %s de la tribu tiene sed: llévalo al agua o dale de beber (F, con agua).	The tribe's %s is thirsty: take it to water or give it a drink (F, with water).
+El %s está débil: ¡lánzale el lazo (menú) y dale carne!	The %s is weak: lasso it (menu) and feed it meat!
+El %s se ahogó bajo el hielo.	The %s drowned under the ice.
+El %s se fue: pasó demasiada hambre y vuelve a ser salvaje.	The %s left: it went hungry too long and turned wild again.
+El %s se fue: pasó demasiada sed y vuelve a ser salvaje.	The %s left: it was too thirsty and goes wild again.
+El %s tiene hambre: necesitas carne, o déjalo cazar.	The %s is hungry: you need meat, or let it hunt.
+El %s tiene hambre: necesitas forraje (corta hierba alta con F), o llévalo a pastar.	The %s is hungry: you need fodder (cut tall grass with F), or take it to graze.
+El hielo se rompe bajo un %s: forcejea en el agua.	The ice breaks under a %s: it struggles in the water.
+El humo calma a las abejas: tomas miel (+2).	Smoke calms the bees: you take honey (+2).
+Esta colmena ya no tiene miel hoy.	This hive has no more honey today.
+Este animal no da leche (Mayús+F: sacrificar).	This animal gives no milk (Shift+F: slaughter).
+F: dar carne al %s (tiene hambre)	F: give meat to the %s (hungry)
+F: dar de beber al %s (tiene sed)	F: give water to the %s (thirsty)
+F: dar de comer al %s atado (%.0f s)	F: feed the tied %s (%.0f s)
+F: dar forraje al %s (tiene hambre)	F: give fodder to the %s (hungry)
+F: despiezar (%s)	F: butcher (%s)
+F: ordeñar · Mayús+F: sacrificar (%s)	F: milk · Shift+F: slaughter (%s)
+F: tomar miel (el humo calma a las abejas)	F: take honey (the smoke calms the bees)
+Hieres al %s: %s.	You wound the %s: %s.
+La cría de %s ya es adulta.	The young %s is grown.
+La cría de %s ya es adulta: se puede ensillar.	The young %s is grown: it can be saddled.
+Le das carne al %s: ¡ahora es de la tribu y te defenderá!	You feed the %s: now it's the tribe's and will defend you!
+Los peces se escapan entre tus piernas.	The fish slip between your legs.
+Mayús+F: sacrificar (%s)	Shift+F: slaughter (%s)
+Nació una cría de %s (%s).	A young %s was born (%s).
+Nada picó esta vez: espera otro poco (con una lanza en la mano, pican más).	Nothing bit this time: wait a little longer (with a spear in hand, they bite more).
+Nada picó esta vez: espera otro poco.	Nothing bit this time: wait a little longer.
+Necesitas llevar carne para darle de comer al %s.	You need meat to feed the %s.
+No hay ningún animal con el que hacer algo aquí.	No animal to deal with here.
+No pica nada: aquí no hay peces. Prueba en otro lugar del lago, sobre lo más hondo.	Nothing bites: there are no fish here. Try another spot on the lake, over the deepest water.
+No te cabe más forraje.	No room for more fodder.
+Ordeñas la %s: +%d leche.	You milk the %s: +%d milk.
+Quedó preñada una hembra de %s: pare en %.0f días.	A %s female is with young: due in %.0f days.
+Rivales (%s) pelean por el territorio: el perdedor se retira.	Rivals (%s) fight for territory: the loser retreats.
+Sacrificas	You slaughter
+Se soltó del lazo sin comer: %s. ¡Cuidado!	Broke free of the lasso unfed: %s. Careful!
+Te pican: %s.%s	Stung by: %s.%s
+Tu %s caza: %s.	Your %s hunts: %s.
+Tu montura está agotada: no galopa hasta recobrar el aliento.	Your mount is spent: it won't gallop until it gets its wind back.
+Tu montura recobró el aliento.	Your mount got its wind back.
+Una es %s.	One is a %s.
+Ya ordeñaste hoy a este animal.	You already milked this animal today.
+hembra	female
+macho	male
+¡El %s de la tribu rompió el hielo y cayó al agua helada!	The tribe's %s broke through the ice and fell into the freezing water!
+¡La flecha atraviesa un pez! (+1 carne fresca)	Your arrow spears a fish! (+1 fresh meat)
+¡La lanza atraviesa un pez! (+1 carne fresca; la lanza se hunde)	Your spear runs through a fish! (+1 fresh meat; the spear sinks)
+¡Las abejas defienden la colmena! Hace falta humo (antorcha encendida).	The bees defend the hive! You need smoke (lit torch).
+¡Pescaste un pez! (+1 carne fresca)	You caught a fish! (+1 fresh meat)
+¡Pescaste un pez! Pero no te cabe: lo sueltas.	You caught a fish! But no room: you let it go.
+¡Sacaste un pez por el agujero! (+1 carne fresca)	You pulled a fish through the hole! (+1 fresh meat)
+¡Sacaste un pez por el agujero! Pero no te cabe: lo sueltas.	You pulled a fish through the hole! But you have no room: you let it go.
+¡Tu montura cayó! Sigues a pie.	Your mount fell! You go on foot.
+# --- src/game/forge_game.c
+Encuentras hierro de pantano en la orilla: lo marcas en tu mapa (M). F para sacarlo.	You find bog iron on the shore: you mark it on your map (M). F to dig it out.
+Encuentras una veta de hierro a cielo abierto: la marcas en tu mapa (M). F para picarla.	You find an open-air iron vein: you mark it on your map (M). F to mine it.
+F: picar la veta de hierro	F: mine the iron vein
+F: sacar el hierro de pantano	F: dig out the bog iron
+Picas la veta: %d de mineral de hierro%s. Se funde en el horno de acero.	You mine the vein: %d iron ore%s. It is smelted in the steel furnace.
+Sacas hierro de pantano: %d de mineral%s. Se funde en el horno de acero.	You dig out bog iron: %d ore%s. It is smelted in the steel furnace.
+# --- src/game/gems_game.c
+%s: %d x %s.	%s: %d x %s.
+%s: %s, pero no te cabe.	%s: %s, but it doesn't fit.
+Al cavar desentierras	Digging, you unearth
+Del arrecife sacas	From the reef you take
+En la criba queda	Left in the sieve
+La roca se agrieta (%d %%).	The rock cracks (%d %%).
+La roca se parte: solo piedras.	The rock splits: just stones.
+Solo arena y guijarros. Prueba otra vez.	Only sand and pebbles. Try again.
+Solo coral quebradizo, sin valor	Only brittle, worthless coral
+¡La roca se parte y brilla algo!	The rock splits and something gleams!
+# --- src/game/hazards_game.c
+ · barro	 · mud
+ · hielo	 · ice
+ · mojado	 · wet
+ · nadando	 · swimming
+ · sol fuerte	 · strong sun
+ · vadeando	 · wading
+%s %s te tiende la lanza.	%s %s holds out a spear to you.
+%s %s. La tribu está de luto (moral -6).	%s %s. The tribe mourns (morale -6).
+, pero se tragó 	, but it swallowed 
+; se hundió 	; sunk: 
+Escapaste de la arena%s%s.	You escaped the sand%s%s.
+La escolta vuelve al campamento.	The escort returns to camp.
+Las secuelas no se curan solas: un curandero o un druida del campamento.	A lasting injury won't heal by itself: see the camp's healer or druid.
+No hay nadie libre cerca para acompañarte.	Nobody free nearby to go with you.
+Noche helada: faltó leña (%d de %d). La tribu pasó frío (moral -4).	Freezing night: short of firewood (%d of %d). The tribe was cold (morale -4).
+Pulsa las teclas en orden  ·  errores %d/%d	Press the keys in order  ·  mistakes %d/%d
+Saliste a duras penas, helado%s%s.	You barely got out, frozen%s%s.
+Saliste del agua helada. Estás empapado: busca un fuego.	You're out of the icy water. Soaked: find a fire.
+Se te escapa %s de las manos. ¡Inténtalo otra vez (F)!	%s slips from your hands. Try again (F)!
+Tardaste en salir del socavón: el frío te caló.	You took too long in the sinkhole: the cold got to you.
+Te acompañan %s (Y: volver).	%s go with you (Y: send back).
+Te arrastraste fuera de la arena movediza.	You crawled out of the quicksand.
+Te desmayaste de frío; en la columna te abrigaron (moral -3).	You fainted from cold; the column wrapped you up (morale -3).
+Te desmayaste de frío; la tribu te llevó junto al fuego (moral -3).	You fainted from cold; the tribe carried you to the fire (morale -3).
+Te desmayaste por el calor; en la columna te dieron sombra (moral -3). Cúbrete del sol y bebe.	You fainted from the heat; the column gave you shade (morale -3). Cover up from the sun and drink.
+Te desmayaste por el calor; la tribu te llevó a la sombra (moral -3). Cúbrete del sol y bebe.	You fainted from the heat; the tribe carried you into the shade (morale -3). Cover up from the sun and drink.
+Tiras de %s: ¡no lo sueltes!	You pull %s: don't let go!
+Trepaste fuera del socavón.	You climbed out of the sinkhole.
+Un compañero	A companion
+Una aleta gris corta el agua a tu alrededor. ¡Vuelve hacia la orilla!	A grey fin cuts the water around you. Head back to shore!
+cayó al agua helada	fell into icy water
+cayó en un socavón	fell into a sinkhole
+desapareció en la arena	vanished in the sand
+lo que cargabas	what you carried
+lo que cargabas y tu arma	what you carried and your weapon
+murió de frío en el socavón	froze to death in the sinkhole
+se ahogó bajo el hielo	drowned under the ice
+se hunde en la arena	is sinking in the sand
+tu arma	your weapon
+tu compañero	your companion
+¡%s %s! Acércate y pulsa F.	%s %s! Get close and press F.
+¡%s está atrapado! Acércate y pulsa F (%d s)	%s is trapped! Get close and press F (%d s)
+¡Arena movediza!	Quicksand!
+¡Arena movediza! Te hundes.	Quicksand! You're sinking.
+¡Caíste en un socavón de nieve!	You fell into a snow sinkhole!
+¡El hielo se rompió bajo tus pies!	The ice broke under your feet!
+¡El hielo se rompió!	The ice broke!
+¡El tiburón te muerde! Despiertas en la playa, herido y con secuelas.	The shark bites you! You wake up on the beach, wounded and with a lasting injury.
+¡Saca a %s!	Pull %s out!
+¡Salvaste a %s! La tribu lo celebra (moral +3).	You saved %s! The tribe cheers (morale +3).
+¡Socavón de nieve!	Snow sinkhole!
+# --- src/game/hud_game.c
+Casilla %d: %s.	Slot %d: %s.
+Casilla %d: elige un arma, un objeto o una habilidad	Slot %d: choose a weapon, an item or a skill
+Casilla vacía	Empty slot
+Empuña primero el arma de la casilla %d para pasarla de mano.	Wield the weapon in slot %d first to switch its hand.
+Enter o un toque: asignar · Esc: cerrar	Enter or a tap: assign · Esc: close
+Esa habilidad ya no está activa.	That skill is no longer active.
+Escolta: atacar	Escort: attack
+Escolta: defender	Escort: defend
+Escolta: seguir	Escort: follow
+Flechas: elegir · Enter: asignar · Esc: cerrar	Arrows: choose · Enter: assign · Esc: close
+Manos libres	Empty hands
+Tecla %d: elegir un arma, un objeto o una habilidad.	Key %d: choose a weapon, an item or a skill.
+Tecla %d: empuñar o enfundar. Mayús+%d: a la otra mano. Alt+%d o clic derecho: cambiar.	Key %d: wield or sheathe. Shift+%d: to the other hand. Alt+%d or right click: change.
+Tecla %d: usar. Alt+%d o clic derecho: cambiar.	Key %d: use. Alt+%d or right click: change.
+Vaciar la casilla	Clear the slot
+Y+1: van a tu objetivo o al enemigo más cercano.	Y+1: they go for your target or the nearest enemy.
+Y+2: se quedan a tu lado y paran a quien se te acerque.	Y+2: they stay by your side and stop whoever comes close.
+Y+3: te siguen sin pelear.	Y+3: they follow you without fighting.
+agotado	exhausted
+cansado	tired
+con aliento	breathing hard
+descansado	rested
+montura agotada	mount spent
+montura cansada	mount tired
+montura con aliento	mount fresh
+montura con hambre	mount hungry
+montura con sed	mount thirsty
+# --- src/game/inventory_game.c
+ (lo demás no te cabe).	 (the rest won't fit).
+ y %d más	 and %d more
+ · escarmiento %d %%	 · dread %d %%
+ · estado %d %%	 · condition %d %%
+ · frena %d %%	 · slows %d %%
+ · lluvia %d %%	 · rain %d %%
+ · pídeselo a un druida	 · ask a druid
+ · sombra %d %%	 · shade %d %%
+ · tatuado	 · tattooed
+%.1f de %.0f kg · %d de %d huecos	%.1f of %.0f kg · %d of %d slots
+%.1f kg	%.1f kg
+%.1f kg (hasta %.0f sin frenarte)	%.1f kg (up to %.0f without slowing)
+%.1f kg: pesado, andas más lento (más de %.0f kg)	%.1f kg: heavy, you walk slower (over %.0f kg)
+%d · %.1f kg%s · Enter o clic: pasar (Mayús: todo)	%d · %.1f kg%s · Enter or click: move (Shift: all)
+%s no se usa desde la barra rápida.	%s can't be used from the quick bar.
+%s · Enter: cambiar · Supr o clic derecho: quitar	%s · Enter: change · Del or right-click: remove
+%s · Enter: cambiar · Supr: quitar	%s · Enter: change · Del: remove
+%s · Supr: quitar	%s · Del: remove
+%s · nivel %d%s	%s · level %d%s
+%s · vale %s de plata	%s · worth %s silver
+Acopio y armería del campamento	Camp store and armory
+Acopio y armería, cargados en la columna	Store and armory, loaded in the column
+Alforjas (%s)	Saddlebags (%s)
+Armadura	Armour
+Bolsillos	Pockets
+Cambias de mochila: ahora llevas la %s.	You switch backpacks: now carrying the %s.
+Cargas tu mochila en el lomo del %s.	You load your backpack on the %s's back.
+Cargas tu mochila en la carreta (Mayús+G junto a ella para recogerla).	You load your backpack onto the cart (Shift+G next to it to pick it up).
+Carreta de la tribu	Tribe wagon
+Casilla %d de la barra	Quick bar slot %d
+Con frío, pieles y abrigos; con sol y calor, sombrero, pañuelo y seda blanca. Las pieles de depredador espantan al enemigo.	In the cold, furs and coats; in sun and heat, a hat, a scarf and white silk. Predator pelts frighten the enemy.
+Contra el corte	Against cuts
+Contra el golpe	Against blows
+Contra flechas y puntas	Against arrows and points
+Cubre su zona	Covers its zone
+Dejas la mochila en el suelo: vas más ligero (Mayús+G para recogerla).	You drop the backpack: you move lighter (Shift+G to pick it up).
+Envenenado	Poisoned
+Flechas: elegir · Q/E: contenedor · Enter: pasar · 1-0: a la barra · U: cambiar de mochila · Mayús+G: dejarla o recogerla	Arrows: select · Q/E: container · Enter: move · 1-0: to the bar · U: switch backpack · Shift+G: drop or pick it up
+Hace falta: %s (cerca) o una forja móvil a mano.	Needs: %s (nearby) or a mobile forge at hand.
+Herida	Wound
+Inventario	Inventory
+Joyas	Jewels
+La armadura frena	Armor slows you
+Llevas encima	Carrying
+Lo que llevas no cabe en la %s: vacíala antes.	What you carry doesn't fit in the %s: empty it first.
+Los tatuajes los hace un druida: háblale (Enter).	Tattoos are made by a druid: talk to them (Enter).
+Mochila de %s	%s's backpack
+Nivel %d	Level %d
+No cabe en %s (peso, talla o huecos).	Won't fit in %s (weight, size or slots).
+No hay sitio donde dejar la pieza que llevas.	No room to put the piece you wear.
+No hay sitio donde guardar la joya.	There's no room to store the jewel.
+No hay sitio donde guardar la pieza.	No room to store the piece.
+No hay sitio donde guardar la prenda.	There is no room to keep the garment.
+No llevas mochila.	You have no backpack.
+No se puede reparar: %s	Can't repair: %s
+No te cabe nada del botín (I: inventario).	None of the loot fits (I: inventory).
+No tienes a mano otra pieza para %s.	No other piece at hand for %s.
+No tienes a mano ropa para: %s.	You have no clothing at hand for: %s.
+No tienes a mano una joya para: %s.	You have no jewel at hand for: %s.
+Q / E o clic: cambiar de contenedor	Q / E or click: change container
+Recoges el botín: %s%s%s	You pick up the loot: %s%s%s
+Reparas: %s (%d %% -> %d %%).	Repaired: %s (%d %% -> %d %%).
+Ropa	Clothing
+Sangre	Blood
+Se perdieron las alforjas de una montura.	A mount's saddlebags were lost.
+Sin encantar no hace nada: llévasela a un druida.	Unenchanted it does nothing: take it to a druid.
+Sin mochila a mano (Mayús+G para recogerla)	No backpack at hand (Shift+G to pick it up)
+Tatuajes	Tattoos
+Te cuelgas la %s.	You shoulder the %s.
+Te pones: %s (%d %%).	You put on: %s (%d %%).
+Te pones: %s (%s).	You put on: %s (%s).
+Te pones: %s.	You put on: %s.
+Te quitas: %s.	You take off: %s.
+Tu mochila (dejada aquí)	Your backpack (left here)
+Tu mochila quedó en el suelo, lejos de aquí.	Your backpack was left on the ground, far from here.
+Tu mochila va en la carreta: acércate a ella.	Your backpack is on the cart: go to it.
+Tu mochila va en un animal de carga: acércate a él.	Your backpack is on a pack animal: go to it.
+Un tatuaje es para siempre: la zona del cuerpo cambia a qué va el bonus. El tercer grado se bifurca: elegir una rama cierra la otra.	A tattoo is forever: the body zone changes what the bonus goes to. The third tier branches: choosing one branch closes the other.
+Un tatuaje no se puede quitar.	A tattoo can't be removed.
+Un toque (o su número) pone aquí lo elegido.	A tap (or its number) puts the selected item here.
+Untas con grasa: %s (%d %% -> %d %%).	Greased: %s (%d %% -> %d %%).
+Vida	Health
+abriga %+.0f°	warmth %+.0f°
+abrigo %+.0f°	warmth %+.0f°
+el ungüento corta el veneno (B)	salve stops the poison (B)
+escarmiento %d %%	dread %d %%
+lluvia %d %%	rain %d %%
+no sangras	not bleeding
+sangras: véndate (B)	bleeding: bind it (B)
+sin efecto	no effect
+sin tatuar	untattooed
+sombra %d %%	shade %d %%
+un %d %%	by %d %%
+vacío · Enter: ponerte ropa que tengas a mano	empty · Enter: put on clothing you have at hand
+vacío · Enter: ponerte una joya que tengas a mano	empty · Enter: wear a jewel you have at hand
+vacío · Enter: ponerte una pieza a mano	empty · Enter: wear a piece at hand
+vale %d de plata	worth %d silver
+# --- src/game/place_game.c
+Aquí vale (%d tramos): Enter o clic para colocar	Good spot (%d sections): Enter or click to place
+Aquí vale: Enter o clic para colocar	Good spot: Enter or click to place
+Cancelar	Cancel
+Cerca o muro: marca un extremo y después el otro · Mayús: rejilla · Esc: cancelar	Fence or wall: mark one end, then the other · Shift: grid · Esc: cancel
+Colocar	Place
+Demasiado empinado	Too steep
+Demasiado largo: %d tramos (caben %d)	Too long: %d sections (room for %d)
+En el agua	In the water
+Encima de %s	On top of %s
+Enter o clic sobre la obra	Enter or click on the building
+Fuera del campamento	Outside the camp
+Girar a la derecha	Turn right
+Girar a la izquierda	Turn left
+Lleva: %s	Takes: %s
+Marca el otro extremo · Esc: volver al primero	Mark the other end · Esc: back to the first
+Marca el primer extremo: Enter o clic	Mark the first end: Enter or click
+Mayús	Shift
+Obra cancelada: no se gastó nada.	Work cancelled: nothing was spent.
+Obra iniciada: %s (%d tramos). La cuadrilla va en camino.	Work started: %s (%d sections). The crew is on its way.
+Obra iniciada: %s. La cuadrilla va en camino.	Work started: %s. The crew is on its way.
+Puntero o WASD: mover · Q/E: girar · Mayús: rejilla · Enter o clic: colocar · Esc: cancelar	Pointer or WASD: move · Q/E: turn · Shift: grid · Enter or click: place · Esc: cancel
+Rejilla	Grid
+Ubicar: %s	Place: %s
+la fogata	the campfire
+otra obra (%s)	another work (%s)
+un árbol	a tree
+una yurta	a yurt
+# --- src/game/player.c
+caminando	walking
+corriendo	running
+en sigilo	sneaking
+# --- src/game/save_game.c
+Ese hueco está vacío.	That slot is empty.
+La partida es de otra versión del juego y no se puede cargar.	That save is from another game version and can't be loaded.
+La partida es de una versión más nueva del juego.	That save is from a newer version of the game.
+La partida está dañada (archivo incompleto).	The save is damaged (incomplete file).
+No se pudo escribir en %s.	Could not write to %s.
+No se pudo guardar la partida (disco lleno o sin permiso).	Could not save the game (disk full or no permission).
+Sin memoria para cargar la partida.	Out of memory loading the game.
+abr	Apr
+ago	Aug
+dic	Dec
+ene	Jan
+feb	Feb
+jul	Jul
+jun	Jun
+mar	Mar
+may	May
+nov	Nov
+oct	Oct
+sep	Sep
+# --- src/game/talents_game.c
+%d de metal, %d piedra(s) · potencia x%.1f	%d metal, %d gem(s) · power x%.1f
+%s (x%.2f): %s	%s (x%.2f): %s
+%s con %s. Pondré %d de metal y %d piedra(s).	%s with %s. I'll use %d metal and %d gem(s).
+%s con %s. ¿Qué despierto en ella? Cuesta: %s.	%s with %s. What shall I awaken in it? Cost: %s.
+%s cura tus secuelas con hierbas y miel: vuelve todo tu aguante.	%s heals your lasting injury with herbs and honey: your full stamina is back.
+%s despierta la joya: %s.	%s awakens the jewel: %s.
+%s en %s: %s. No se podrá quitar nunca. Tinta: %s.	%s on %s: %s. It can never be removed. Ink: %s.
+%s te entrega un %s con %s. Llévaselo a un druida para que despierte.	%s hands you a %s with %s. Take it to a druid to awaken it.
+%s te tatúa %s en %s. Ya es parte de ti.	%s tattoos %s on your %s. It is part of you now.
+%s · nivel %d	%s · level %d
+%s, druida	%s, druid
+%s, orfebre	%s, goldsmith
+%s: %s	%s: %s
+%s: espera %.0f s.	%s: wait %.0f s.
+%s: ¿dónde? La zona cambia a qué va el bonus y cuánto pesa.	%s: where? The zone changes what the bonus goes to and how much it weighs.
+Anillo, brazalete, collar, aretes o hebilla	Ring, bracelet, necklace, earrings or buckle
+Con metal y una piedra te hago una joya. Sin encantar no hace nada: eso es cosa del druida.	With metal and a gem I'll make you a jewel. Unenchanted it does nothing: that's the druid's craft.
+Curar mis secuelas	Heal my lasting injury
+De una vez: vuelve todo el aguante (dos hierbas y una miel)	All at once: your full stamina returns (two herbs and one honey)
+Efecto pasivo	Passive effect
+Encantar una joya	Enchant a jewel
+Falta metal o piedra.	Missing metal or gem.
+Falta tinta: carbón, hierbas (y miel en el tercer grado)	Missing ink: charcoal, herbs (and honey for the third tier)
+Faltan dos hierbas y una miel	You need two herbs and one honey
+Habilidad activa	Active ability
+Hacer una joya	Make a jewel
+Hazla	Make it
+Los espíritus de la estepa escuchan. ¿Quieres llevar un motivo en la piel, o que despierte una joya?	The spirits of the steppe are listening. Do you want a motif on your skin, or a jewel awakened?
+No llevas joyas con piedra sin encantar. Un orfebre las hace.	You carry no unenchanted jewels with a gem. A goldsmith makes them.
+Para siempre: elige motivo y zona del cuerpo	Forever: choose motif and body zone
+Pasivo o activo, según su piedra (hierbas y miel)	Passive or active, by its gem (herbs and honey)
+Tatuar, para siempre	Tattoo, forever
+Tatuarme	Tattoo me
+Va a tu mochila (o donde quepa)	Goes to your pack (or wherever it fits)
+Ya lo llevas	You already have it
+espera %.0f s	wait %.0f s
+tienes %d, hacen falta %d · %s o %s	you have %d, %d needed · %s or %s
+tienes %d, hacen falta %d · potencia x%.2f	you have %d, %d needed · power x%.2f
+¡Subes al nivel %d!	You reach level %d!
+¡Subes al nivel %d! Un druida puede tatuarte un grado nuevo.	You reach level %d! A druid can tattoo you a new tier.
+¿Con qué piedra? Decide qué podrá despertar el druida.	Which gem? It decides what the druid can awaken.
+¿En qué metal? El oro rinde más que la plata, y la plata más que el bronce.	Which metal? Gold yields more than silver, and silver more than bronze.
+¿Qué joya despierto? La piedra decide qué puede dar.	Which jewel shall I awaken? The gem decides what it can give.
+¿Qué motivo? Cada uno sube en tres grados; el tercero se bifurca. Tu nivel: %d.	Which motif? Each rises in three tiers; the third branches. Your level: %d.
+¿Qué pieza? Cada una va en su hueco y pesa distinto.	Which piece? Each goes in its own slot and weighs differently.
+# --- src/game/title_menu.c
+%s el hueco %d	%s slot %d
+1 a 9 y 0: la barra rápida. De serie, 1 la espada (otra vez: la enfundas), 2 el escudo (al brazo o a la espalda), 3 el odre y 5 la lanza; cada uno se guarda sin tocar al otro · Mayús+número: a la otra mano · Alt+número o vacía: elegir qué va · en el inventario (I), un número pone ahí lo elegido	1 to 9 and 0: the quick bar. By default, 1 is the sword (again: sheathe it), 2 the shield (arm or back), 3 the waterskin and 5 the spear; each is put away independently · Shift+number: to the other hand · Alt+number or empty: choose what goes there · in the inventory (I), a number assigns the selected item
+1 espada · 2 escudo · 3 odre	1 sword · 2 shield · 3 waterskin
+3, el odre de la barra rápida, bebe lo más seguro que tengas; en la orilla o junto a un pozo lo llena, y lleno, bebes de allí. Con calor da más sed; sin agua te desmayas.	3, the waterskin on the quick bar, drinks the safest thing you have; at the shore or by a well it fills the waterskin, and once it is full you drink from there. Heat makes you thirstier; without water you faint.
+A / D o flechas	A / D or arrows
+A caballo	On horseback
+A caballo: H golpe con más alcance y la inercia del galope; la lanza derriba; al galope arrollas. Un derribo te tira del caballo.	On horseback: H strikes with more reach and the gallop's momentum; the lance knocks down; at a gallop you trample. A knockdown throws you off the horse.
+A menos de 2 m por la espalda de uno que no te vio (o aturdido), una daga aparece sobre él:	Within 2 m behind someone who hasn't seen you (or is stunned), a dagger appears above them:
+A veces una banda asalta el campamento, más de noche: los que no pelean corren a esconderse en las yurtas y las tiendas.	Sometimes a band raids the camp, more often at night: those who don't fight run to hide in the yurts and tents.
+Abatido, tu escolta te levanta. Si mueres (desangrado o sin socorro), vuelves a tu último lugar de descanso (campamento o tienda) y tus huesos quedan donde caíste. Tus compañeros mueren para siempre.	When downed, your escort lifts you. If you die (bled out or with no help), you return to your last resting place (camp or tent) and your bones stay where you fell. Your companions die for good.
+Abejas: con la antorcha encendida, el humo las calma y F toma la miel.	Bees: with the torch lit, the smoke calms them and F takes the honey.
+Acompañados corren menos riesgo y rinden más, y también el que sabe el oficio (explorador, cazador, pastor, soldado o guardia): el número en la casilla dice cuántos lo saben.	In pairs, or knowing the trade (scout, hunter, herder, soldier, guard), they risk less and do better: the tile's number says how many know it.
+Adentro está oscuro: enciende la antorcha (la barra rápida). Afuera el mundo espera; el reloj y la sed siguen.	It's dark inside: light your torch (quick bar). Outside, the world waits; the clock and thirst go on.
+Al caer: pulsa la serie de teclas (J K L U I O) a tiempo.	When you fall: press the key sequence (J K L U I O) in time.
+Al volver cuentan qué pasó: en el registro y en la ventana (Informes).	On their return they report: in the log and in the window (Reports).
+Arco a caballo: la carrera abre el tiro, y más hacia atrás (el disparo parto, alejándote al galope). La monta lo corrige; con objetivo (O) apuntas solo.	Bow on horseback: speed spreads the shot, and more so backwards (the Parthian shot, galloping away). Riding skill corrects it; with a target (O) you aim on your own.
+Arco simple o arco compuesto reflejo: el reflejo tira más fuerte y, a caballo, como a pie (también el disparo parto).	Simple bow or reflex composite bow: the reflex bow shoots harder and, on horseback, as well as on foot (the Parthian shot too).
+Arco, ballesta u honda: mantén H (o el botón) para tensar y suelta para disparar. Con objetivo, la mira se calcula sola; sin él, la cámara alza la mira: la curva amarilla muestra dónde caerá. K baja el arma.	Bow, crossbow or sling: hold H (or the button) to draw and release to fire. With a target, aim is calculated automatically; without one, raise the camera to aim: the yellow curve shows where it will land. K lowers the weapon.
+Arcos, flechas y armaduras	Bows, arrows and armour
+Armas, aguante y heridas	Weapons, stamina and wounds
+Arqueros a caballo: rodean y tiran; si te acercas, se alejan al galope y vuelven. Persíguelos a caballo o devuélveles las flechas.	Horse archers: they circle and shoot; if you close in, they gallop away and come back. Chase them on horseback or shoot back.
+Atacar: van a tu objetivo (O) o al enemigo más cercano. Defender: se quedan a tu lado y paran a quien se te acerque. Seguir: no pelean.	Attack: they go for your target (O) or the nearest enemy. Defend: they stay by your side and stop whoever comes close. Follow: they don't fight.
+B venda heridas con hierbas (o ungüento); sin heridas, las hierbas bajan la fiebre del agua · P equipo y heridas · I inventario	B binds wounds with herbs (or ointment); with no wounds, the herbs bring down the water fever · P equipment and wounds · I inventory
+B vendar · Mayús+V encender	B bind · Shift+V light
+Beber de más emborracha: torpe con las armas, cansado y te tambaleas.	Drinking too much gets you drunk: clumsy with weapons, tired and staggering.
+Buscar reclutas, explorar y cazar son salidas: se van, no se los ve, y vuelven a los pocos minutos con su suerte. De noche es más peligroso.	Finding recruits, scouting and hunting are trips: they go out of sight and return a few minutes later, for better or worse. Night is riskier.
+C sigilo o cobertura · X agacharse	C sneak or cover · X crouch
+Cada día, los del campamento con oficio trabajan lo que sobra del acopio: el cazador curte pieles y talla puntas de hueso, el pastor hace fieltro, el constructor labra madera y hace adobe, el cocinero velas de sebo, el curandero ungüento y el orfebre peines.	Every day, camp folk with a trade work the store's surplus: the hunter tans hides and carves bone points, the herder makes felt, the builder dresses timber and makes adobe, the cook tallow candles, the healer salve and the goldsmith combs.
+Cada guarida tiene su cueva: de fieras, abandonada, de forajidos, de una tribu o un almacén del imperio. Junto a la boca, F la explora (se carga aparte); se sale caminando por la boca.	Every den has its cave: a beasts' cave, an abandoned one, an outlaws' hideout, a tribal refuge or an imperial storehouse. At the mouth, F explores it (it loads on its own); walk out through the mouth to leave.
+Cada partida nueva cambia los ríos, los lagos, las montañas y dónde están los pueblos y las guaridas.	Each new game changes the rivers, lakes, mountains and where villages and dens are.
+Cada región tiene su altura: la costa, la más baja; el altiplano, el más alto. Hace más frío cuanto más alto.	Each region has its own altitude: the coast is the lowest, the highland the highest. The higher, the colder.
+Cada región tiene su reino, sus aldeas y su capital amurallada, sus fieras y sus tribus nómadas: rivales, neutrales o amigas. Ruinas y estructuras quedan en el mapa al verlas.	Each region has its kingdom, its villages and walled capital, its beasts and its nomad tribes: rival, neutral or friendly. Ruins and structures go on the map once you see them.
+Cada reino tiene su capital amurallada y sus aldeas. Viven de sus campos: la cosecha, en otoño; en invierno, el granero. En paz y bien comidas, crecen.	Each kingdom has its walled capital and its villages. They live off their fields: the harvest in autumn; in winter, the granary. At peace and well fed, they grow.
+Cada zona del cuerpo recibe distinto daño: cabeza y cuello son letales.	Each body zone takes different damage: head and neck are lethal.
+Camina cerca del ganado para llevarlo (pastoreo).	Walk near livestock to drive them (herding).
+Cargar	Load
+Cargar partida	Load game
+Cazar: carne, pieles, huesos, tendones y grasa, según la región y la estación (en invierno escasea; en otoño hay más grasa).	Hunting: meat, hides, bones, sinew and fat, by region and season (scarce in winter, fatter in autumn).
+Cercas y muros: marca un extremo y después el otro. Se levantan por tramos de 4 m, uno tras otro.	Fences and walls: mark one end, then the other. They go up in 4 m sections, one after another.
+Cerrar el juego	Close the game
+Ciudades y reinos	Cities and kingdoms
+Clima y peligros	Weather and hazards
+Combate cuerpo a cuerpo	Melee combat
+Con eso se fabrica (Tab, Fabricar): sillas, bridas, alforjas, aljabas, armadura laminar de cuero y el arco compuesto. Y se construye más duradero: casa de adobe, cabaña de troncos, choza de fieltro.	With that you craft (Tab, Craft): saddles, bridles, saddlebags, quivers, leather lamellar armor and the composite bow. And build to last: adobe house, log cabin, felt hut.
+Con la relación con el kanato en -40 (o mucho rencor en una ciudad) sale una expedición de castigo contra tu campamento, si su tesoro la paga.	With your relation to the khanate at -40 (or deep grudge in a city), a punitive expedition marches on your camp, if its treasury can pay for it.
+Construyen los del campamento que no tienen tarea; el que sabe el oficio trabaja el doble.	The camp's idle people do the building; whoever knows the trade works twice as fast.
+Continuar	Continue
+Contra el frío, pieles y abrigos: oso, reno, lobo, tigre, cabra. Contra el sol, sombrero, pañuelo del desierto, túnica de seda blanca y manto blanco.	Against the cold, furs and coats: bear, reindeer, wolf, tiger, goat. Against the sun, a hat, a desert scarf, a white silk tunic and a white mantle.
+Controles	Controls
+Controles y reglas del juego	Controls and game rules
+Correr, saltar y golpear gastan aguante (la barra de abajo a la derecha): agotado, no corres hasta recobrar el aliento.	Running, jumping and striking spend stamina (the lowest bar on the right): exhausted, you can't run until you catch your breath.
+Cría: una hembra y un macho de la tribu, bien comidos, en el campamento. A los 3 días nace la cría, que hereda la velocidad y el aguante de sus padres; a los 4 es adulta. La mula no se cría.	Breeding: a well-fed female and male of the tribe in camp. In 3 days the young is born, inheriting its parents' speed and stamina; in 4 more it is grown. Mules don't breed.
+Cuatro botones (teclas o las casillas de abajo a la derecha): H ataque, J parry, K bloqueo, L carga o patada. Lo que hacen depende de lo que tengas fuera: la espada, la lanza, el escudo o el arma y el escudo.	Four buttons (keys or the tiles at bottom right): H attack, J parry, K block, L charge or kick. Their actions depend on what you have drawn: sword, spear, shield, or a weapon and the shield.
+Daga de anillo: en la mano torpe pega como en la buena; llaves más firmes, el rehén no se te suelta con cualquier golpe y la ejecución apenas se oye.	Ring-pommel dagger: in the off hand it strikes like the good one; firmer holds, a hostage doesn't slip away at every blow, and executions are barely heard.
+Dejar la partida (lo no guardado se pierde)	Leave the game (unsaved progress is lost)
+Día %d · %s · tribu de %d	Day %d · %s · tribe of %d
+Ejército y asedio	Army and siege
+El agua	Water
+El agua que corre por los suelos puede traer espíritus malditos: al rato, fiebre (más lento, más sed). B, sin heridas que vendar: hierbas.	Water running on the ground may carry cursed spirits: after a while, fever (slower, thirstier). B, with no wounds to bind: herbs.
+El borde: los fiordos dan al mar, el desierto termina en un cañón y un muro de estratos, el altiplano en un muro de hielo y el bosque en un canal sinuoso del que salen ríos.	The edge: the fjords open onto the sea, the desert ends in a canyon and a layered rock wall, the highland in a wall of ice, and the forest in a winding canal that feeds rivers.
+El caballo se cansa al galope: su barra reemplaza a la tuya. Agotado no galopa hasta recobrar el aliento; con hambre o sed se cansa antes y corre menos.	The horse tires at a gallop: its bar replaces yours. Spent, it won't gallop until it gets its wind back; hungry or thirsty, it tires sooner and runs slower.
+El desierto quema de día y hiela de noche. Con calor te sofocas: busca sombra (las yurtas) o el agua; con golpe de calor te desmayas.	The desert burns by day and freezes by night. Heat overwhelms you: seek shade (the yurts) or water; with heatstroke you faint.
+El frío baja tu calor: busca el fuego y las yurtas; la ropa mojada enfría.	Cold drains your warmth: seek fire and yurts; wet clothes chill you.
+El mundo	The world
+El odre lleno en la orilla trae agua cruda (3 tragos por odre); el del pozo, limpia. Fabricar: agua con vino, airag y cerveza de pan.	A waterskin filled at the shore holds raw water (3 sips per waterskin); one filled at a well, clean water. Craft: watered wine, airag and bread beer.
+El pasto sigue a las estaciones: la estepa en primavera y otoño, las montañas en verano, el desierto en invierno. Sin pasto, el ganado pasa hambre.	Grass follows the seasons: steppe in spring and autumn, mountains in summer, desert in winter. Without it, the herd goes hungry.
+El pavés para casi todas las flechas de frente: flanquéalos. Con la mitad de sus filas caídas, la formación se rompe.	The pavise stops almost every arrow from the front: flank them. With half its ranks down, the formation breaks.
+El reflejo se hace en tres etapas (Tab, Fabricar): el alma de madera; el asta y el tendón con cola de hueso, que secan dos días colgados en el acopio; y la cola que lo termina.	The reflex bow takes three stages (Tab, Craft): the wooden core; horn and sinew with bone glue, which dry for two days hanging in the store; and the glue that finishes it.
+El tributo al Kanato de Hierro se paga en su capital, una vez por estación. Si una estación pasa sin pagarlo, la relación baja.	The tribute to the Iron Khanate is paid in its capital, once a season. If a season passes unpaid, your standing drops.
+En guerra, la ciudad cierra sus puertas y su guarnición sale a pelear. Se entra trepando (la trepa, L), por una escala (F la apoya) o quemando una puerta: flechas encendidas o la antorcha (F).	At war, the city shuts its gates and its garrison sallies out to fight. Get in by climbing (the grappling hook, L), by a ladder (F sets it) or by burning a gate: fire arrows or the torch (F).
+En la capital, el palacio y, alrededor, la fundición, el cuartel y la carpintería. Afuera, los campos y los corrales.	In the capital, the palace and, around it, the foundry, the barracks and the carpentry. Outside, the fields and the corrals.
+En uno de los tres huecos, con una foto de este momento	In one of the three slots, with a picture of this moment
+En verano el pasto seco arde: los incendios corren con el viento.	In summer dry grass burns: wildfires run with the wind.
+Enter junto al guardián: obras, escolta, pobladores (sus tareas), capacitar en un oficio, estado, migrar y disolver el campamento.	Enter next to the keeper: builds, escort, villagers (their tasks), training a trade, status, migrating and dissolving the camp.
+Enter, un clic sobre la obra o la casilla de aceptar la coloca y paga el acopio; Esc cancela sin gastar nada.	Enter, a click on the building or the accept tile places it and pays from the stores; Esc cancels without spending anything.
+Esa partida es de otra versión del juego.	That save is from another game version.
+Esc, Atrás o Ctrl+P: menú (guardar, cargar) · F1 o Ctrl+H: controles en el juego	Esc, Back or Ctrl+P: menu (save, load) · F1 or Ctrl+H: in-game controls
+Esc/Atrás/Ctrl+P menú	Esc/Back/Ctrl+P menu
+Ese hueco tiene una partida: Enter otra vez para sobrescribirla.	That slot has a save: Enter again to overwrite it.
+Espacio saltar (o levantarse) · Q/E o arrastrar con el clic derecho: girar la cámara · N: la cámara cerca, a media distancia o lejos (la rueda acerca y aleja) · M marcar el mapa	Space jump (or stand up) · Q/E or right-click drag: turn the camera · N: the camera close, at mid distance or far (the wheel zooms in and out) · M mark the map
+Espacio saltar · Q/E cámara	Space jump · Q/E camera
+Explorar: marcan en tu mapa (M) agua, pastos junto a los ríos, campamentos rivales y ciudadelas, y aprenden el camino para que los despaches allí (Mayús+Y).	Scouting: they mark water, riverside pastures, rival camps and citadels on your map (M) and learn the way there (Shift+Y dispatches).
+F despieza un cadáver, ordeña la cabra · Mayús+F sacrifica el ganado.	F butchers a carcass, milks the goat · Shift+F slaughters livestock.
+F en un campo: lo saqueas (sacos de grano, que la tribu come) y sale su guardia. Les queda rencor: con mucho, no comercian contigo.	F in a field: you plunder it (sacks of grain, which the tribe eats) and its guard marches out. They hold a grudge: a big one, and they won't trade.
+F junto a una tribu amiga o neutral, una aldea, una capital, un caravasar o una caravana: vende lo que llevas (encima, en las alforjas, en la carreta) y compra lo suyo. Lo que abunda en la región vale menos; lo que escasea, más.	F by a friendly or neutral tribe, a village, a capital, a caravanserai or a caravan: sell what you carry (on you, in the saddlebags, in the cart) and buy their goods. What abounds in the region is cheaper; what is scarce, dearer.
+F junto a una veta: picas el mineral (2 cada vez; en el pantano, 1). El herrero lo funde en el horno de acero, con carbón.	F by a vein: you mine ore (2 each time; 1 at a bog). The smith smelts it in the steel furnace, with charcoal.
+F junto al guardián, Pobladores: la gente del campamento con su oficio, salud, ánimo y lo que hace. Elige a uno o dos y «Dar una tarea».	F next to the keeper, Villagers: the camp's people with trade, health, morale and task. Pick one or two and «Give a task».
+F tomar/animales · Enter hablar	F take/animals · Enter talk
+F, con las cosas: tomar y recoger botín, el pozo y el horno, rescatar y atender a los animales · Enter, con la gente: hablar y comerciar	F, with things: take and pick up loot, the well and the oven, rescue and tend the animals · Enter, with people: talk and trade
+F1/Ctrl+H cerrar esta ayuda	F1/Ctrl+H close this help
+F2, F3, F4 (o Ctrl+1, 2, 3): habilidades activas · P equipo: armadura, joyas y tatuajes (Q/E)	F2, F3, F4 (or Ctrl+1, 2, 3): active abilities · P equipment: armor, jewelry and tattoos (Q/E)
+F5 o Ctrl+M: vista orbital del mundo entero (flechas para girar e inclinar). El sol, la luna y las estrellas cruzan el cielo; el viento lleva las nubes y las cumbres altas quedan entre ellas.	F5 or Ctrl+M: orbital view of the whole world (arrows to turn and tilt). The sun, moon and stars cross the sky; the wind carries the clouds, and the high peaks stand among them.
+F5/Ctrl+M vista orbital	F5/Ctrl+M orbital view
+F: tomar lo que hay (cofres, ánforas, armas, botín, vetas, huesos, nidos), encender antorchas y fogatas con la tuya y mirar las pinturas.	F: take what's there (chests, amphorae, weapons, hoards, veins, bones, nests), light torches and fires with yours and look at the paintings.
+Fabricar a mano: flechas (leña, plumas, pedernal), cuerda (tendones), ungüento (hierbas y miel), coraza y botas (pieles). Lo forjado pide herrero y horno.	Craft by hand: arrows (wood, feathers, flint), rope (sinew), ointment (herbs and honey), cuirass and boots (hides). Forged goods need a smith and a furnace.
+Fauna y caza	Wildlife and hunting
+Forja móvil (se hace en el horno de acero): a mano en la mochila, las alforjas, la carreta o el acopio, también en la marcha. Repara el metal y hace puntas de flecha de hierro, cuchillos y sables con una hoja de acero.	Mobile forge (made at the steel furnace): at hand in the backpack, saddlebags, cart or store, also on the march. It repairs metal and makes iron arrowheads, knives and sabres from a steel blade.
+G agarrar · Mayús+G mochila	G grab · Shift+G backpack
+G lo agarra de rehén: te cubres con él, los suyos no se acercan ni disparan si los tapa (y si disparan, fallan más). Vas lento y con una sola mano. G lo suelta, H lo ejecuta, J lo empuja y cae aturdido; un golpe fuerte te lo quita.	G takes them hostage: use them as cover; their allies will not approach or shoot if blocked (and miss more if they do). You move slowly with one hand. G releases them, H executes them, J shoves them down stunned; a heavy blow can make you let go.
+Golpea hacia el agua o tira una flecha para pescar.	Strike at the water or shoot an arrow to fish.
+Guardar en	Save to
+Guardar partida	Save game
+Guardia: un turno haciendo la ronda del campamento, como los soldados.	Guard: a shift patrolling the camp, like the soldiers.
+Guías una tropa nómada por la estepa: caza, construye, pelea y sobrevive a las estaciones. Un día dura 30 minutos; en invierno las noches son largas.	You lead a nomad band across the steppe: hunt, build, fight and survive the seasons. A day lasts 30 minutes; winter nights are long.
+H golpe (mantén: pesado)	H strike (hold: heavy)
+H golpea con más alcance y la inercia del galope; al galope arrollas a quien tengas delante.	H strikes with more reach and the gallop's momentum; at a gallop you ride down whoever is ahead.
+H lo mata en silencio: solo lo oyen los que están a menos de 6 m.	H kills silently: only those within 6 m hear it.
+H: golpe; tres seguidos: combo · mantener: golpe pesado (rompe guardias)	H: strike; three in a row: combo · hold: heavy strike (breaks guards)
+Heridos, se retiran detrás de ti; abatidos, B los levanta. Los soldados pegan más fuerte.	Wounded, they fall back behind you; downed, B gets them up. Soldiers hit harder.
+Hervirla los echa (Tab, Hervir agua, junto a un fuego). El alcohol también: cerveza, vino, airag y agua con vino son seguros.	Boiling drives them out (Tab, Boil water, by a fire). So does alcohol: beer, wine, airag and watered wine are safe.
+Hierro: vetas a cielo abierto en el altiplano y hierro de pantano en las orillas de los lagos del bosque y de los fiordos. Al pasar cerca quedan en tu mapa (M); los exploradores también las marcan.	Iron: open-air veins in the highlands and bog iron on the shores of the forest and fjord lakes. Walk close and they go on your map (M); scouts mark them too.
+I inventario · P equipo	I inventory · P equipment
+I inventario · Y+1-3 escolta	I inventory · Y+1-3 escort
+Idioma	Language
+Instructivo	Guide
+J con la lanza: mantener la pone en alto, sobre el hombro, y apunta (con objetivo, la caída se calcula sola); soltar la arroja. Queda clavada donde cae y F la recoge; en el agua honda se hunde.	J with the spear: hold to raise it over your shoulder and aim (with a target, the drop is worked out for you); release to throw it. It sticks where it lands and F picks it up; in deep water it sinks.
+J justo antes del golpe enemigo (el rombo dorado destella): hacha o guja le arrancan el escudo; manos o daga, llave y derribo; las demás desvían; solo con el escudo (la espada enfundada) lo desvías y lo aturdes con el canto. A destiempo quedas expuesto.	J just before the enemy's blow (the golden diamond flashes): an axe or glaive tears away their shield; bare hands or a dagger lock and take them down; other weapons deflect; with only the shield (sword sheathed), deflect and stun them with its rim. Mistimed, you're exposed.
+J parry · K bloqueo	J parry · K block
+Joyas (cambiables): el orfebre (F) hace anillos (dos por mano), brazaletes, collar, aretes y hebilla con metal y una piedra; el druida las encanta con un efecto pasivo o activo.	Jewels (swappable): the goldsmith (F) makes rings (two per hand), bracelets, necklace, earrings and buckle from metal and a gem; the druid enchants them with a passive or active effect.
+Junto a un abatido: F lo toma prisionero (lo que lleva queda en el suelo); H lo remata. A la tribu le importa: los compasivos y los devotos lo reprueban, los sanguinarios lo celebran.	Next to a downed foe: F takes them prisoner (what they carry stays on the ground); H finishes them. The tribe cares: the merciful and the devout disapprove, the bloodthirsty cheer.
+K mantener: el escudo en alto cubre el frente (K + H: golpe de escudo); sin escudo paras con el arma (aguanta la mitad). Cansa, más con cada golpe: sin aguante la guardia cae hasta recobrar el aliento.	K hold: the raised shield covers your front (K + H: shield bash); without one, parry with your weapon (it stops half). It tires you, more with each blow: without stamina your guard drops until you catch your breath.
+K mantenida: el escudo en alto, delante del pecho. Cansa, y cada golpe parado más, según su fuerza: sin aguante la guardia cae y K queda en gris hasta recobrar el aliento.	K held: the shield up, in front of your chest. It tires you, and each blocked blow more, by its force: without stamina the guard drops and K stays grey until you catch your breath.
+L carga o patada · Ctrl objetivo	L charge or kick · Ctrl target
+L: con el escudo en el brazo, carga que empuja; sin él, patada (corriendo, con inercia: tumba aun con escudo)	L: with a shield on your arm, charge and shove; without one, kick (running momentum can knock down even a shielded foe)
+La armadura va por piezas (casco, gorjal, coraza, hombreras, brazales, guantes, faldar, grebas, botas). Cada material para distinto el corte, el golpe y la flecha, y se gasta con los impactos.	Armour comes in pieces (helmet, gorget, cuirass, pauldrons, bracers, gauntlets, skirt, greaves, boots). Each material stops cuts, blows and arrows differently, and wears with hits.
+La bajada a la Cisterna Magna es empinada y no se sube: se sale por las recámaras del anillo.	The slope down to the Great Cistern is too steep to climb back: leave through the ring of chambers.
+La escolta y la guardia	The escort and the guard
+La espalda, rehenes y abatidos	Backstabs, hostages and the downed
+La estepa	The steppe
+La forja	The forge
+La guardia, la lanza y el último aliento	The guard, the spear and the last breath
+La lanza ligera va aparte del escudo (5 la lanza, 2 el escudo). H con ella: estocadas de punta, que perforan la armadura.	The light spear is separate from the shield (5 the spear, 2 the shield). H with it: point-first thrusts that pierce armor.
+La lluvia apaga todo fuego: antorchas, fogatas, hornos y flechas.	Rain puts out every fire: torches, campfires, furnaces and arrows.
+La moral y la lealtad deciden si la tribu se rebela.	Morale and loyalty decide whether the tribe rebels.
+La tribu bebe del acopio o del río cercano (hervida si hay leña). Los animales beben junto al agua; F con agua les da de beber.	The tribe drinks from the store or a nearby river (boiled if there is firewood). Animals drink by the water; F with water gives them a drink.
+La tribu come carne fresca y leche antes que la seca; con hambre baja la moral.	The tribe eats fresh meat and milk before dried food; hunger lowers morale.
+La tribu se cambia sola según el tiempo con la ropa de su mochila y del acopio; sin ropa adecuada pasa frío o calor y baja la moral.	The tribe changes clothes on its own with the weather, from their packs and the stockpile; without suitable clothing they suffer cold or heat and morale drops.
+La tribu y el campamento	The tribe and the camp
+Lanza en ristre: con una lanza, K la baja. Al galope, el primero que tengas delante recibe todo el peso de la carrera y casi siempre cae.	Couched lance: with a lance, K lowers it. At a gallop, the first one ahead takes the full weight of the charge and almost always falls.
+Lanza ligera, a pie y a caballo. Lanza pesada: solo a caballo; en ristre (K) derriba y rompe la formación.	Light lance, on foot and on horseback. Heavy lance: on horseback only; couched (K) it knocks riders down and breaks the formation.
+Las armas de la estepa	Steppe weapons
+Las caravanas traen acero wootz; la capital vende hojas de sable de acero.	Caravans bring wootz steel; the capital sells steel sabre blades.
+Las caravanas van y vuelven entre cada caravasar y la capital más cercana. Si la asaltas, su escolta pelea; vencida, la carga queda en el suelo, y el reino se entera.	Caravans go back and forth between each caravanserai and the nearest capital. Raid one and its escort fights; once beaten, the cargo is left on the ground, and the kingdom hears of it.
+Las cuevas	Caves
+Las estructuras se desgastan: la tribu las repara con troncos cada día. Sin mantenimiento, la lluvia torrencial las derrumba.	Structures wear out: the tribe repairs them with logs every day. Without upkeep, torrential rain brings them down.
+Las forja el herrero en los hornos de bronce y de acero; las tribus las venden.	The smith forges them in the bronze and steel furnaces; the tribes sell them.
+Las habitadas tienen guardias: salen a la boca una vez por día y, mientras sigan en pie, no te dejan entrar.	Inhabited caves have guards: they come out to the mouth once a day and, while they stand, won't let you in.
+Las mazas, las patadas y los escudos tumban sin matar, y también una herida que no es mortal: el enemigo queda abatido en el suelo. A los 30-90 s despierta, herido, y huye a avisar a los suyos.	Maces, kicks and shields knock down without killing, and so does a wound that isn't mortal: the enemy lies downed. After 30-90 s they wake up, wounded, and run off to warn their own.
+Las obras	Building works
+Las partidas guardadas, con su foto y su fecha	Saved games, with their picture and date
+Las pieles de depredador (lobo, oso, tigre, puma, hiena) dan escarmiento: el enemigo se espanta o huye antes.	Predator pelts (wolf, bear, tiger, puma, hyena) give dread: the enemy is frightened or flees sooner.
+Lobos, perros, tigres, pumas, halcones y cuervos: debilítalos peleando, échales el lazo y dales carne (F) para domarlos.	Wolves, dogs, tigers, pumas, hawks and ravens: weaken them by fighting, lasso them and give them meat (F) to tame them.
+Los animales de la tribu comen: los herbívoros pastan solos si hay pasto; con nieve, forraje (F corta hierba alta). Los carnívoros, carne o cazan. F les da de comer; los pastores lo hacen en el campamento.	The tribe's animals eat: herbivores graze on their own if there is pasture; with snow, fodder (F cuts tall grass). Carnivores eat meat or hunt. F feeds them; herders do it at the camp.
+Los clics izquierdo y derecho cambian de objetivo. A cubierto (C), H te asoma: disparas y vuelves.	Left and right clicks change target. From cover (C), H leans out, shoots and returns.
+Los enemigos abatidos dejan una bolsa de botín: F la recoge (lo que no cabe se queda).	Fallen enemies drop a loot bag: F picks it up (what doesn't fit stays).
+Los escribas cobran impuestos para el tesoro, que paga a los soldados. Con plata de sobra contratan mercenarios; sin paga, se van.	The scribes collect taxes for the treasury, which pays the soldiers. With silver to spare they hire mercenaries; unpaid, they leave.
+Los lagos helados se cruzan, pero el hielo puede romperse.	Frozen lakes can be crossed, but the ice may break.
+Los menús son iconos: pasa el ratón (o elige con las flechas) y su nombre aparece abajo; clic o Enter para usarlos.	Menus are icons: hover with the mouse (or pick with the arrows) and the name shows below; click or Enter to use them.
+Los pobladores y sus tareas	Villagers and their tasks
+Los prisioneros: Enter habla con ellos. Liberados, se unen a la tribu con su oficio, o te traicionan: te golpean, te roban y huyen.	Prisoners: Enter talks to them. Freed, they join the tribe with their trade, or betray you: they strike you, rob you and flee.
+Los rayos caen sobre lo alto durante las tormentas.	Lightning strikes high ground during storms.
+Los reinos tienen ejército: infantes pesados con pavés en formación cerrada, soldados, arqueros, ballesteros y carros de guerra, rápidos en el llano y lentos en la cuesta o en el agua.	The kingdoms have armies: heavy infantry with pavises in close formation, soldiers, archers, crossbowmen and war chariots, fast on flat ground and slow on slopes or in water.
+Los soldados que se quedan en el campamento hacen la guardia: rondan un anillo a 40-60 m, salen al encuentro de quien lo cruce y vuelven si alguien entra. De noche llevan antorcha. El guardián (Enter) capacita soldados.	Soldiers who stay at the camp keep watch: they patrol a ring 40-60 m out, go out to meet whoever crosses it and come back if someone gets in. At night they carry torches. The keeper (Enter) trains soldiers.
+M mapa · N cámara · U ficha	M map · N camera · U card
+Mayús+G deja la mochila en el suelo, en la carreta o en un animal de carga (más ligero para pelear) y la recoge · U en el inventario: cambiar de mochila	Shift+G drops the backpack on the ground, the cart or a pack animal (lighter for fighting) and picks it up · U in the inventory: switch backpack
+Mayús+V junto a un fuego enciende la flecha: quema y prende lo que toca.	Shift+V near a fire lights the arrow: it burns and ignites what it touches.
+Mientras dura pegas un 35 por ciento más fuerte, pero vas más lento, te cansas antes y ves como por un túnel. Se pasa al sanar: con el 70 por ciento de la vida y de la sangre.	While it lasts you hit 35 percent harder, but you are slower, tire sooner and see as if through a tunnel. It passes when you heal: at 70 percent of your health and blood.
+Migrar: cargan yurtas, tiendas, chozas y el acopio, y te siguen con el rebaño; Enter junto al guardián lo planta donde quieras.	Migrate: yurts, tents, huts and the store are loaded and follow you with the herd; Enter next to the keeper pitches it anywhere.
+Monturas (caballo, mula, burro, buey, camello, elefante): lazo y silla; R monta y desmonta.	Mounts (horse, mule, donkey, ox, camel, elephant): lasso and saddle; R mounts and dismounts.
+Mueve la obra con el puntero, el dedo o WASD; Q/E la giran; Mayús (o la casilla) la alinea a una rejilla de 2 m.	Move the building with the pointer, your finger or WASD; Q/E turn it; Shift (or the tile) snaps it to a 2 m grid.
+Nueva partida	New game
+O: el objetivo siguiente (Mayús+O, el anterior); clic izquierdo/derecho recorren como Ctrl+Q/Ctrl+E; Ctrl inicia o suelta la selección.	O: next target (Shift+O, previous); left/right click cycle like Ctrl+Q/Ctrl+E; Ctrl starts or releases targeting.
+Oficios y comercio	Crafts and commerce
+Osos, hienas, coyotes y jabalíes: siempre hostiles.	Bears, hyenas, coyotes and boars: always hostile.
+P equipo, pestaña Ropa: cabeza, cuello y cara, cuerpo, capa o abrigo y pies. Cada prenda abriga, da sombra o frena la lluvia.	P equipment, Clothing tab: head, neck and face, body, cloak or coat, and feet. Each garment gives warmth, shade or keeps the rain off.
+Partida de otra versión del juego	Save from another game version
+Pastorear: sacan el ganado a comer y a beber cerca del campamento y vuelven con leche. Con dos pastores se pierden menos animales ante las fieras.	Herding: they take the livestock to eat and drink near the camp and come back with milk. With two herders fewer animals are lost to beasts.
+Pausa	Pause
+Piedras: rompe rocas a golpes, F en los corales del lago, cava trincheras o criba en la orilla (Tab).	Gems: break rocks with blows, F at lake corals, dig trenches or pan on the shore (Tab).
+Por detrás solo te oyen: en sigilo o agachado te acercas sin que te noten; caminando o corriendo, te oyen antes.	From behind they can only hear you: sneaking or crouching you get close unnoticed; walking or running, they hear you sooner.
+Página anterior	Previous page
+Página siguiente	Next page
+R monta y desmonta; Mayús galopa. El caballo va hacia donde lo llevas, y tú puedes girarte en la montura.	R mounts and dismounts; Shift gallops. The horse goes where you steer it, and you can turn in the saddle.
+R montar · T lanzar · Y escolta	R mount · T throw · Y escort
+Reclutar, liberar o ejecutar prisioneros cambia la relación con el reino.	Recruiting, freeing or executing prisoners changes your standing with the kingdom.
+Reparar: el cuero y el fieltro con pieles (sin pieles, se untan con grasa); el bronce y el hierro, herrero, horno (o la forja móvil) y metal.	Repair: leather and felt with hides (without hides, grease them); bronze and iron need a smith, a furnace (or the mobile forge) and metal.
+Ropa y calor	Clothing and heat
+Sable de la estepa: a caballo corta limpio y suma la carrera; el hacha, la espada y la maza se traban al galope. La akinakes, la espada corta de los escitas, es rápida.	Steppe sabre: on horseback it cuts clean and adds the charge; axes, swords and maces snag at the gallop. The akinakes, the Scythian short sword, is fast.
+Sagaris: el de pico perfora la armadura, el de martillo aturde; los dos enganchan el escudo. La maza abate más de lo que mata, y el casco la para la mitad.	Sagaris: the pick pierces armor, the hammer stuns; both hook the shield. The mace knocks out more than it kills, and a helmet stops only half of it.
+Salir	Quit
+Salir al título	Back to title
+Salir del juego	Quit game
+Se fabrican a mano (Tab, Fabricar) con las pieles del despiece, la lana de las cabras y las ovejas (los pastores las esquilan) y la seda del botín.	Made by hand (Tab, Craft) from butchered pelts, wool from goats and sheep (herders shear them) and looted silk.
+Serpientes, escorpiones, arañas y avispas envenenan: véndate (B).	Snakes, scorpions, spiders and wasps are venomous: bandage yourself (B).
+Si vuelves a caer antes de sanar, mueres: vuelves donde descansabas y tus huesos quedan donde caíste.	If you fall again before healing, you die: you return where you last rested and your bones stay where you fell.
+Sin soldados, sin grano o en revuelta, exígele la rendición (F en la puerta o en el palacio): te paga tributo y su fundición es tu taller.	Without soldiers, without grain or in revolt, demand its surrender (F at the gate or the palace): it pays you tribute and its foundry is your workshop.
+Socavones de nieve y arena movediza aparecen cada día en otro lugar.	Snow sinkholes and quicksand appear somewhere new every day.
+Sonido	Sound
+Su mercado (F): con el granero vacío, la comida vale más; con la armería llena, las armas, menos. Su tesoro paga lo que vendes. «La ciudad» dice cómo está.	Its market (F): with an empty granary, food costs more; with a full armory, weapons cost less. Its treasury pays for what you sell. 'The city' tells how it fares.
+Subes de nivel peleando, cazando, fabricando, construyendo y domando.	You level up by fighting, hunting, crafting, building and taming.
+Tab acciones/fabricar	Tab actions/crafting
+Tab, Obras (o el guardián, Enter) elige una obra: la cámara sube sobre el campamento.	Tab, Works (or the keeper, Enter) picks a building: the camera rises above the camp.
+Tab: acciones, obras, fabricar y reparar (Q/E cambia de pestaña) · I: inventario	Tab: actions, works, crafting and repairs (Q/E changes tab) · I: inventory
+Taller del herrero (Tab, Obras): solo en un campamento grande, de 8 personas o más, y con herrero. Forja el sable wootz y la lanza de punta de acero, y templa.	Smith's workshop (Tab, Works): only in a large camp, 8 people or more, and with a smith. It forges the wootz sabre and the steel-tipped lance, and tempers.
+Tatuajes (para siempre): habla (F) con el druida, elige motivo y zona. Lobo, ciervo, grifo, tamga y olas suben en tres grados; el tercero se bifurca y elegir una rama cierra la otra. La zona del cuerpo cambia a qué va el bonus.	Tattoos (forever): talk (F) to the druid, choose motif and zone. Wolf, deer, griffin, tamga and waves rise in three tiers; the third branches and choosing one closes the other. The body zone changes what the bonus goes to.
+Tatuajes y joyas	Tattoos and jewels
+Templar: filo duro y lomo flexible, el arma pega más. Si sale mal, queda frágil y se quiebra en un golpe (más si te lo paran). Sale mejor con más herreros (hasta dos) y la destreza del clan.	Tempering: hard edge and flexible spine, the weapon hits harder. If it goes wrong, it turns brittle and shatters on a blow (more so when parried). More smiths (up to two) and the clan's craft make it go better.
+Todo vale plata: el guardián (Estado) y el inventario dicen cuánto vale el acopio.	Everything is worth silver: the warden (Status) and the inventory tell what the store is worth.
+Un campamento de la tribu cerca la deja sin grano; las flechas encendidas que caen adentro queman su granero.	A tribe camp nearby cuts off its grain; fire arrows that land inside burn its granary.
+Un campamento rival cuyos guerreros ya salieron a tu encuentro se saquea con F, si no queda nadie en pie alrededor.	A rival camp whose warriors already rode out against you can be plundered with F, if no one is left standing around.
+Un enemigo tarda en reconocerte: 5 s de día, 7 de noche, 3 si llevas la antorcha (de cerca, menos); mientras, un «?» sobre él. C junto a un tronco, una roca o una ruina te cubre: desde el otro lado no te ve.	An enemy takes time to recognize you: 5 s by day, 7 at night, 3 if you carry the torch (less up close); meanwhile, a «?» above him. C next to a trunk, a rock or a ruin gives you cover: he can't see you from the other side.
+Una gran tierra casi redonda con cinco regiones: la estepa en el centro, rodeada de ríos que serpentean; el bosque al noroeste, el desierto al noreste, el altiplano al sureste y los fiordos al suroeste.	A vast, nearly round land with five regions: the steppe at the center, ringed by winding rivers; the forest to the northwest, the desert to the northeast, the highland to the southeast and the fjords to the southwest.
+Una tienda o un refugio lejos de los demás campamentos funda uno nuevo: nombra guardián a alguien de tu escolta.	A tent or shelter far from other camps founds a new one: name someone from your escort its keeper.
+Una tribu nueva en la estepa	A new tribe on the steppe
+Vacío: no hay partida	Empty: no save
+Verde: el sitio vale. Rojo: fuera del campamento, en el agua, demasiado empinado o encima de algo (abajo dice qué).	Green: the spot is good. Red: outside the camp, in the water, too steep or on top of something (the bottom line says what).
+Volver a una partida guardada	Return to a saved game
+Volver al juego (Esc)	Back to the game (Esc)
+WASD mover · Shift correr	WASD move · Shift run
+WASD mover · Shift correr · C sigilo o cobertura · X agacharse (tras rocas, matas o hierba alta te ocultas)	WASD move · Shift run · C sneak or cover · X crouch (you hide behind rocks, bushes or tall grass)
+Y llama a dos integrantes de escolta (Y otra vez: vuelven al campamento). Pelean a tu lado con las mismas reglas que tú.	Y calls two members as an escort (Y again: back to camp). They fight by your side by the same rules as you.
+Y: dos integrantes te escoltan · Mayús+Y: despachar o mandar un mensajero · U: ficha del gran guerrero	Y: two members escort you · Shift+Y: dispatch or send a messenger · U: great warrior card
+en silencio	muted
+Órdenes (Y+1, Y+2, Y+3, o las casillas sobre la barra rápida): atacar, defender o seguir.	Orders (Y+1, Y+2, Y+3, or the tiles above the quick bar): attack, defend or follow.
+Último aliento: la primera vez que te quedas sin vida caes de rodillas; nadie te remata y la vista se oscurece en los bordes. A los 10 s te levantas con un tercio de la vida y las heridas sin sangrar (si la escolta está cerca, te venda).	Last breath: the first time you run out of health you drop to your knees; no one finishes you off and your sight darkens at the edges. After 10 s you rise with a third of your health and your wounds no longer bleeding (if your escort is near, they bandage you).
+# --- src/game/trade_game.c
+ · aquí abunda	 · plentiful here
+ · aquí escasea	 · scarce here
+%d de plata cada uno · llevas %d%s	%d silver each · you carry %d%s
+%d de plata%s	%d silver%s
+Asaltar la caravana	Raid the caravan
+Aún quedan guerreros de los %s en pie: no puedes saquear.	Warriors of the %s are still standing: you can't plunder.
+Cae la escolta: la carga queda en el suelo (%d de plata y más). F: tomarla.	The escort falls: the cargo lies on the ground (%d silver and more). F: take it.
+Comprar	Buy
+Compras %d × %s por %d de plata.	You buy %d × %s for %d silver.
+Con pocos soldados, sin grano o en revuelta, se rinde: es de la tribu, te paga tributo y su fundición es tu taller.	With few soldiers, no grain or in revolt, it surrenders: it becomes the tribe's, pays you tribute, and its foundry is your workshop.
+El caravasar	The caravanserai
+El tesoro de la ciudad no tiene plata para pagarte.	The city's treasury has no silver to pay you.
+Enter: comerciar con la caravana (o asaltarla)	Enter: trade with the caravan (or raid it)
+Enter: comerciar con los %s	Enter: trade with the %s
+Enter: comerciar en %s	Enter: trade in %s
+Enter: comerciar en el caravasar	Enter: trade at the caravanserai
+Enter: hablar con la guardia de %s	Enter: talk to the guards of %s
+Es de la tribu: te recibe como a su señor.	It belongs to the tribe: it greets you as its lord.
+Exigir la rendición	Demand surrender
+F: saquear el campamento de los %s	F: plunder the camp of the %s
+F: saquear los campos de %s	F: plunder the fields of %s
+La ciudad	The city
+La relación con el kan sube (+%d). Si una estación pasa sin tributo, baja.	Your standing with the khan rises (+%d). If a season passes without tribute, it drops.
+Llevas %d de plata. Enter o clic: compras uno; con Mayús, cinco.	You carry %d silver. Enter or click: buy one; with Shift, five.
+Llevas %d de plata. Enter o clic: vendes uno; con Mayús, todos.	You carry %d silver. Enter or click: sell one; with Shift, all.
+Llevas %d de plata; lo que cargas vale %d aquí.\nEn las tierras del %s, lo que abunda vale menos y lo que escasea, más. %s	You carry %d silver; your goods are worth %d here.\nIn the lands of the %s, what abounds is cheaper and what is scarce, dearer. %s
+Lo que llevas encima, en las alforjas, la carreta o las mochilas de la escolta: te pagan en plata.	What you carry on you, in the saddlebags, the cart or your escort's packs: they pay in silver.
+Lo suyo, a pagar en plata.	Their goods, paid in silver.
+Los %s	The %s
+Los campos de %s ya están arrasados: no queda nada que llevarse.	The fields of %s are already ravaged: nothing left to take.
+Más (%d/%d)	More (%d/%d)
+No comercian con quien les arrasó los campos.	They don't trade with whoever ravaged their fields.
+No comercian con quien no paga el tributo al kan.	They don't trade with whoever withholds tribute from the khan.
+No te alcanza: cuesta %d de plata y llevas %d.	Not enough: it costs %d silver and you carry %d.
+No te alcanza: el tributo es de %d de plata y llevas %d.	Not enough: the tribute is %d silver and you carry %d.
+No te alcanza: la paz cuesta %d de plata y llevas %d.	Not enough: peace costs %d silver and you carry %d.
+Pagar el tributo (%d de plata)	Pay the tribute (%d silver)
+Pagar la paz (%d de plata)	Pay for peace (%d silver)
+Pagas el tributo al %s: %d de plata. La relación sube (+%d).	You pay the tribute to the %s: %d silver. Your standing rises (+%d).
+Pagas la paz: %d de plata. %s vuelve a abrir sus puertas.	You pay for peace: %d silver. %s opens its gates again.
+Saqueas a los %s: %d de plata y más, a tus pies (F).	You plunder the %s: %d silver and more, at your feet (F).
+Seda, especias y vino de tierras lejanas; la escolta no les quita el ojo a los camellos.	Silk, spices and wine from distant lands; the escort never takes its eyes off the camels.
+Su escolta pelea; vencida, la carga es tuya. El reino se enterará.	Its escort fights; once beaten, the cargo is yours. The kingdom will hear of it.
+Su gente, el granero, el tesoro y la guarnición.	Its people, granary, treasury and garrison.
+Su tesoro tiene %d de plata para pagarte.	Its treasury holds %d silver to pay you.
+Te alejas: la caravana sigue su camino.	You ride off: the caravan goes on its way.
+Te hablan desde lo alto de la puerta: están en guerra contigo.	They speak to you from atop the gate: they are at war with you.
+Te perdonan: vuelven a abrir sus puertas y a comerciar contigo.	They forgive you: they open their gates and trade with you again.
+Una caravana	A caravan
+Vender	Sell
+Vendes %d × %s por %d de plata.	You sell %d × %s for %d silver.
+Ya pagaste el de esta estación.	You already paid this season's.
+¡Asaltas la caravana! El %s se enterará (-%d).	You raid the caravan! The %s will hear of it (-%d).
+¡Campos de %s arrasados: %d sacos de grano (F)! Nadie los defiende.	Fields of %s ravaged: %d sacks of grain (F)! No one defends them.
+¡Campos de %s arrasados: %d sacos de grano (F)! Salen %d soldados.	Fields of %s ravaged: %d sacks of grain (F)! %d soldiers march out.
+# --- src/game/travel_game.c
+%.0f m · ida y vuelta ~%.0f s · %d libres allí	%.0f m · round trip ~%.0f s · %d free there
+%.0f m · ~%.0f s · lo conocen %d de %d · riesgo %d%%	%.0f m · ~%.0f s · %d of %d know it · risk %d%%
+%d elegidos	%d chosen
+%d parten hacia %s y se pierden en el horizonte.	%d set out for %s and vanish over the horizon.
+%d refuerzos	%d reinforcements
+%s parte con el mensaje hacia %s: volverá con %d más.	%s leaves with the message for %s: will return with %d more.
+A un campamento o a un sitio marcado en el mapa	To a camp or a site marked on the map
+A un campamento: vuelve con refuerzos (ida y vuelta)	To a camp: returns with reinforcements (round trip)
+Cerrar	Close
+Despachar	Dispatch
+Elegir destino	Choose destination
+En %s te enteras: llegaron %d de %d (%d heridos).	At %s you learn: %d of %d arrived (%d wounded).
+En %s: los %d despachados llegaron bien.	At %s: the %d dispatched arrived safely.
+Llegan los refuerzos: %d (%d heridos); %d se quedaron en el camino.	Reinforcements arrive: %d (%d wounded); %d fell along the way.
+Mandar un mensajero	Send a messenger
+Nadie volvió con los refuerzos: el camino se los llevó.	No one came back with the reinforcements: the road took them.
+No hay campamentos ni sitios marcados (M marca un sitio en el mapa).	There are no camps or marked sites (M marks a site on the map).
+Sitio de peligro %d	Danger site %d
+Sitio marcado %d	Marked site %d
+Te siguen %d. Hay %d partidas de camino. Despacha a quien conozca el destino: si nadie lo conoce, se pierden.	%d follow you. %d parties are on the road. Dispatch someone who knows the destination: if nobody does, they get lost.
+Tu mensajero a %s no vuelve. Algo le pasó en el camino.	Your messenger to %s does not return. Something happened on the road.
+Ya hay demasiadas partidas de camino.	Too many parties are already on the road.
+ninguno de ellos ha estado allí	none of them has been there
+no conoce ese campamento	doesn't know that camp
+se queda · clic: va	stays · click: goes
+va · clic: se queda	goes · click: stays
+¿A qué campamento va? El guardián mandará a los que estén libres.	Which camp? The guardian will send whoever is free.
+¿Adónde? Solo se puede ir donde alguno haya estado. Cuantos más lo conozcan, menos riesgo.	Where to? Only places someone has been. The more who know it, the less risk.
+¿Cuántos refuerzos pides?	How many reinforcements do you ask for?
+¿Quién lleva el mensaje? Tiene que conocer el campamento.	Who carries the message? They must know the camp.
+¿Quiénes van? Marca a los que salen y luego elige el destino.	Who goes? Mark those leaving, then choose the destination.
+Órdenes a la escolta	Escort orders
+# --- src/game/water_game.c
+ · fiebre	 · fever
+Bebes del agua que corre por el suelo. Puede traer espíritus malditos...	You drink the water running on the ground. It may carry cursed spirits...
+Bebes del pozo: agua honda y limpia.	You drink from the well: deep, clean water.
+Bebes: %s.	You drink: %s.
+Bebes: %s. El agua cruda puede traer espíritus malditos: mejor hervida.	You drink: %s. Raw water may carry cursed spirits: better boiled.
+Bebes: %s. Estás %s: torpe con las armas y te cansas antes.	You drink: %s. You are %s: clumsy with weapons and you tire sooner.
+Estás %s: bebe con el odre (%s).	You are %s: drink from the waterskin (%s).
+Estás %s: pon el odre en la barra rápida para beber.	You are %s: put the waterskin on the quick bar to drink.
+Fiebre y retortijones: espíritus malditos del agua. Toma hierbas (B), descansa y bebe agua hervida.	Fever and cramps: cursed spirits from the water. Take herbs (B), rest and drink boiled water.
+Las hierbas alivian la fiebre.	The herbs ease the fever.
+Las hierbas echan a los espíritus malditos.	The herbs drive out the cursed spirits.
+Llenas el odre de lo que hay a mano: +%d agua hervida, +%d cruda (hiérvela antes de beberla).	You fill the waterskin from what is at hand: +%d boiled water, +%d raw (boil it before drinking).
+Llenas el odre de lo que hay a mano: +%d agua hervida.	You fill the waterskin from what is at hand: +%d boiled water.
+No tienes hierbas para echar a los espíritus. Descansa y bebe agua hervida.	You have no herbs to drive out the spirits. Rest and drink boiled water.
+No tienes nada que beber: llena el odre en la orilla o en un pozo (%s, mirando al agua).	You have nothing to drink: fill the waterskin at the shore or at a well (%s, facing the water).
+No tienes nada que beber: pon el odre en la barra rápida y llénalo en la orilla o en un pozo.	You have nothing to drink: put the waterskin on the quick bar and fill it at the shore or at a well.
+No tienes sed.	You are not thirsty.
+Te desmayaste de sed; en la columna te dieron de beber (moral -3).	You fainted from thirst; the column gave you water (morale -3).
+Te desmayaste de sed; la tribu te llevó al campamento y te dio de beber (moral -3).	You fainted from thirst; the tribe carried you to camp and gave you water (morale -3).
+# --- src/game/world_game.c
+El campamento de los %s (tribu %s): te observan, sin buscar pelea.	The camp of the %s (%s tribe): they watch you, without seeking a fight.
+Encuentras %s, de otros tiempos: queda en el mapa.	You find %s from other times: it is now on the map.
+Encuentras %s: agua limpia (L: llenar el odre · N: beber). Queda en el mapa.	You find %s: clean water (L: fill the waterskin · N: drink). It is now on the map.
+Encuentras %s: queda en el mapa.	You find %s: it is now on the map.
+Entras en: %s (tierras del %s).	Entering: %s (lands of the %s).
+Llegas a %s, aldea del %s.	You reach %s, a village of the %s.
+Llegas a %s, capital del %s.	You reach %s, capital of the %s.
+Los %s, tribu amiga, te reciben junto a su fuego.	The %s, a friendly tribe, welcome you by their fire.
+Los %s, tribu amiga, te reciben y te señalan %s en el mapa.	The %s, a friendly tribe, welcome you and point out %s on the map.
+Una cueva (%s): marcada como peligro. Junto a la boca, F la explora.	A cave (%s): marked as danger. At the mouth, F explores it.
+Una cueva abandonada (huellas de %s): marcada como peligro.	An abandoned cave (%s tracks): marked as danger.
+Una guarida (%s): queda marcada como peligro en el mapa.	A den (%s): marked as danger on the map.
+amiga	friendly
+neutral	neutral
+rival	rival
+¡Los %s, tribu rival, te salen al paso!	The %s, a rival tribe, come out to block your way!
+# --- src/main.c
+%s: no tiene	%s: none
+Arma: %s	Weapon: %s
+Assets cargados: %d · fallidos: %d	Assets loaded: %d · failed: %d
+Capturaste a un gran guerrero: %s, %s.	You captured a great warrior: %s, %s.
+Cautivo	Captive
+Conecta un teclado para jugar	Connect a keyboard to play
+Ctrl+D: cerrar	Ctrl+D: close
+Cámara: %s (N cambia).	Camera: %s (N switches).
+Del otro lado del gran canal se alza un muro de roca: no hay vado.	Beyond the great canal rises a wall of rock: there is no ford.
+Desterraste a un integrante.	You banished a member.
+Dia %d: %d desertores, %d grandes guerreros.	Day %d: %d deserters, %d great warriors.
+Dia %d: %d desertores.	Day %d: %d deserters.
+Dia %d: REBELION encabezada por %s!	Day %d: REBELLION led by %s!
+Diagnóstico · OpenGL %s · %dx%d · %d fps	Diagnostics · OpenGL %s · %dx%d · %d fps
+Dones: 	Gifts: 
+Día %d · %s · %s (%d min)	Day %d · %s · %s (%d min)
+Ejecutaste a un prisionero.	You executed a prisoner.
+Ejecutaste a uno de los tuyos.	You executed one of your own.
+El gran muro del cañón cierra el desierto: no hay paso.	The great canyon wall closes the desert: there is no way through.
+El muro de hielo del glaciar cierra el altiplano: no hay paso.	The glacier's ice wall closes off the highland: there is no way through.
+Explorador enemigo	Enemy scout
+F1 o Ctrl+H: controles · Esc o Ctrl+P: menú	F1 or Ctrl+H: controls · Esc or Ctrl+P: menu
+Flechas: girar e inclinar · F5 o Esc: volver	Arrows: rotate and tilt · F5 or Esc: back
+Formaciones del paisaje · cuatro variantes de cada una	Landscape formations · four variants of each
+Galeria: %d objetos (%d con modelo).	Gallery: %d objects (%d with model).
+Kit de edificios: %s · cuatro ruinas, una por sitio	Building kit: %s · four ruins, one per site
+Kit de edificios: %s · las obras de la tribu sin modelo: 0 y 1, las chicas; 2 y 3, las grandes	Building kit: %s · the tribe's works without a model: 0 and 1, the small ones; 2 and 3, the big ones
+Kit de edificios: %s · variantes 0 y 1, chicas (aldeas y tribus); 2 y 3, grandes (capitales)	Building kit: %s · variants 0 and 1, small (villages and tribes); 2 and 3, large (capitals)
+Liberaste a un prisionero.	You freed a prisoner.
+Marcaste este lugar en el mapa.	You marked this place on the map.
+Más allá solo hay mar abierto: la tropa no se aventura.	Beyond lies only open sea: the troop will not venture out.
+Partida cargada (hueco %d).	Game loaded (slot %d).
+Partida cargada (hueco %d): donde estabas ahora hay agua y apareces en la orilla.	Game loaded (slot %d): there is water where you stood now, so you appear on the shore.
+Partida guardada en el hueco %d.	Game saved in slot %d.
+Puntería x%.2f  Monta x%.2f	Aim x%.2f  Riding x%.2f
+Puntería x%.2f  Monta x%.2f  Sanación %.0f%%	Aim x%.2f  Riding x%.2f  Healing %.0f%%
+Quitaste la marca.	You removed the mark.
+Reclutaste un nuevo guerrero.	You recruited a new warrior.
+Repartiste el botin.	You shared out the loot.
+Riesgo de rebelión %d%%	Rebellion risk %d%%
+Rojo: guaridas y cuevas · pardo: ruinas · gris: estructuras · torres: pueblos	Red: dens and caves · brown: ruins · grey: structures · towers: towns
+Scavengers Thrive se juega con teclado físico (ratón o mando opcionales).	Scavengers Thrive is played with a physical keyboard (mouse or gamepad optional).
+Si ya tienes uno, pulsa una tecla o toca la pantalla para jugar igual.	If you already have one, press a key or tap the screen to play anyway.
+Talla x%.2f  Rapidez x%.2f  Fuerza x%.2f  Aguante x%.2f	Size x%.2f  Speed x%.2f  Strength x%.2f  Stamina x%.2f
+Teclado: %s · última tecla: %d	Keyboard: %s · last key: %d
+Tomaste un prisionero.	You took a prisoner.
+Tropa %d	Band %d
+Tu tropa acampa en la estepa (mundo %u).	Your troop camps on the steppe (world %u).
+Un gran guerrero se une: %s, %s.	A great warrior joins: %s, %s.
+Vista orbital · mundo %u · estás en: %s	Orbital view · world %u · you are in: %s
+la creta blanca	the white chalk
+las atalayas	the watchtowers
+las carpinterías	the carpentry shops
+las carretas-casa	the house-wagons
+las casas	the houses
+las cenizas y las yurtas quemadas	the ashes and the burnt yurts
+las ciudades enterradas	the buried cities
+las empalizadas	the palisades
+las fortalezas derruidas	the ruined fortresses
+las fundiciones	the smelters
+las murallas	the city walls
+las puertas acodadas	the bent gates
+las tiendas y las chozas de fieltro	the tents and the felt huts
+las torres	the towers
+los arcos de arenisca	the sandstone arches
+los asentamientos antiguos	the ancient settlements
+los basaltos	the basalt columns
+los bloques de hielo del glaciar	the glacier ice blocks
+los cantos rodados	the river boulders
+los corrales	the corrals
+los cuarteles	the barracks
+los escombros y los muros en ruinas	the rubble and the ruined walls
+los farallones de arenisca	the sandstone buttes
+los farallones del mar	the sea stacks
+los graneros	the granaries
+los hongos de arenisca	the sandstone mushroom rocks
+los hornos de cocina	the cooking ovens
+los hornos de fundición	the smelting furnaces
+los muros de piedra seca	the dry-stone walls
+los palacios	the palaces
+los refugios	the shelters
+los talleres del herrero	the smithies
+los templos del fuego	the fire temples
+los témpanos de los lagos	the lake icebergs
+los témpanos del mar	the sea ice floes
+no	no
+sí	yes
+· %d cautivo%s	· %d captive%s
+# --- src/sim/actions.c
+Abrir un agujero en el hielo	Cut a hole in the ice
+Arrojar el objeto que se lleva en la mano.	Throw the object in your hand.
+Atrapar un animal salvaje: una montura queda domada; un depredador debilitado queda atado hasta que le des carne (F).	Catch a wild animal: a mount is tamed; a weakened predator stays tied until you give it meat (F).
+Cabaña de troncos	Log cabin
+Cambiar empuñadura	Change grip
+Casa de adobe	Adobe house
+Cavar trinchera	Dig trench
+Choza de fieltro	Felt hut
+Cobertura contra flechas y cargas. Requiere pala.	Cover against arrows and charges. Needs a shovel.
+Corral	Corral
+Cribar en el agua	Pan in the water
+En la orilla de un río o un lago: piedras preciosas rodadas, plata y oro.	On the shore of a river or lake: worn gems, silver and gold.
+En la orilla: agua cruda (puede traer espíritus malditos: hiérvela). Junto a un pozo: agua limpia.	On the shore: raw water (it may carry cursed spirits: boil it). Next to a well: clean water.
+Encender antorcha	Light torch
+Enfundar / desenfundar	Sheathe / draw
+Ensillar un animal para montarlo.	Saddle an animal to ride it.
+Gancho con cuerda para escalar muros en un asedio.	Hook and rope to scale walls in a siege.
+Guardar las armas libera las manos.	Putting weapons away frees your hands.
+Hervir agua	Boil water
+Hoguera	Bonfire
+Horno de cocina	Cooking oven
+Horno de fundición (acero)	Smelting furnace (steel)
+Horno de fundición (bronce)	Smelting furnace (bronze)
+Instalar fogata	Set campfire
+Instalar montura	Fit saddle
+Instalar tienda	Pitch tent
+Junto a un agujero en el hielo: los peces de cerca acuden. Con una lanza en la mano, pican más.	Next to a hole in the ice: nearby fish come to it. With a spear in hand, they bite more.
+Junto a un fuego encendido: el agua hervida es segura. Gasta una leña.	By a lit fire: boiled water is safe. Uses one firewood.
+Junto a una veta de hierro del altiplano o al hierro de pantano: mineral, que se funde en el horno de acero.	By a highland iron vein or bog iron: ore, which is smelted in the steel furnace.
+Lanzar	Throw
+Lanzar lazo	Throw lasso
+Lanzar trepa	Throw grapple
+Llenar el odre	Fill the waterskin
+Luz en la noche; ahuyenta fieras.	Light at night; keeps beasts away.
+Muro de empalizada	Palisade wall
+Muro de piedra	Stone wall
+Pescar en el agujero	Fish through the hole
+Picar la veta	Mine the vein
+Recoger un objeto del suelo. Hace falta una mano libre.	Pick an object up from the ground. Needs a free hand.
+Refugio	Shelter
+Sobre el hielo de un lago o un río hondo, con el picahielo: un agujero para pescar. Se hiela de nuevo durante la noche, y quien lo pisa cae al agua.	On the ice of a deep lake or river, with the ice pick: a hole to fish through. It freezes over again during the night, and whoever steps in it falls into the water.
+Taller del herrero	Smith's workshop
+Tienda ligera de viaje.	Light travel tent.
+Tomar	Take
+Torre de vigilancia	Watchtower
+Tótem de protección	Protective totem
+Una en cada mano, a dos manos, arma y escudo...	One in each hand, two-handed, weapon and shield...
+Una fogata pequeña para una persona o dos.	A small campfire for one or two people.
+a dos manos	two-handed
+a una mano	one-handed
+agujero en el hielo	hole in the ice
+animal salvaje	wild animal
+arma y escudo	weapon and shield
+desarmado	unarmed
+falta un %s en la tribu	the tribe lacks a %s
+faltan manos (mínimo %d)	not enough hands (at least %d)
+fuego	fire
+hielo	ice
+lista	ready
+montura	mount
+muro	wall
+objeto cercano	nearby object
+solo escudo	shield only
+una en cada mano	one in each hand
+veta de hierro	iron vein
+# --- src/sim/animals.c
+Antílope saiga	Saiga antelope
+Araña	Spider
+Becerro	Calf
+Buey	Ox
+Burro	Donkey
+Caballo estepario	Steppe horse
+Cabra	Goat
+Camello bactriano	Bactrian camel
+Ciervo	Deer
+Cocodrilo	Crocodile
+Coyote	Coyote
+Cuervo	Crow
+Elefante	Elephant
+Escorpión	Scorpion
+Gacela	Gazelle
+Halcón	Falcon
+Hiena	Hyena
+Jabalí	Boar
+Liebre	Hare
+Lobo	Wolf
+Mula	Mule
+Oso pardo	Brown bear
+Oveja	Sheep
+Perro asilvestrado	Feral dog
+Puma	Puma
+Reno salvaje	Wild reindeer
+Tigre	Tiger
+Tortuga marina	Sea turtle
+Víbora	Viper
+Águila real	Golden eagle
+Íbice	Ibex
+# --- src/sim/apparel.c
+a gusto	comfortable
+acalorado	warm
+agotado por el calor	heat exhaustion
+cabeza	head
+capa o abrigo	cloak or coat
+cuello y cara	neck and face
+cuerpo	body
+golpe de calor	heatstroke
+pies	feet
+sofocado	overheated
+# --- src/sim/armor.c
+acero	steel
+botas	boots
+brazales	bracers
+bronce	bronze
+casco	helmet
+coraza	cuirass
+cuero laminar	lamellar leather
+faldar	skirt
+fieltro	felt
+gorjal	gorget
+grebas	greaves
+guanteletes	gauntlets
+hierro	iron
+hombreras	pauldrons
+oro	gold
+# --- src/sim/ballistics.c
+Bala	Ball
+Flecha	Arrow
+Lanza	Spear
+Piedra	Stone
+Virote	Bolt
+# --- src/sim/buildkit.c
+casa de adobe	mud-brick house
+casa de piedra y adobe	stone and mud-brick house
+casa de postes con techo de paja	post house with a thatched roof
+casa larga de turba	turf longhouse
+el corral	the corral
+el cuartel	the barracks
+el granero de adobe y sus silos	the mud-brick granary and its silos
+el granero sobre postes	the granary on posts
+el horno de cocina	the cooking oven
+el horno de fundición: el del bronce y el del acero	the smelting furnace: for bronze and for steel
+el muro de piedra seca	the dry-stone wall
+el refugio de ramas y pieles	the shelter of branches and hides
+el taller del herrero	the smithy
+el templo del fuego	the fire temple
+la atalaya	the watchtower
+la carpintería	the carpentry shop
+la carreta-casa	the house-wagon
+la ciudad enterrada	the buried city
+la empalizada	the palisade
+la fortaleza derruida	the ruined fortress
+la fundición: el horno de cuba	the smelter: the shaft furnace
+la muralla	the city wall
+la orda del kan	the khan's horde
+la puerta acodada	the bent gate
+la sala de columnas	the columned hall
+la sala larga	the long hall
+la tienda ligera y la choza de fieltro	the light tent and the felt hut
+la torre de la muralla	the wall tower
+las cenizas y la yurta quemada	the ashes and the burnt yurt
+los escombros y el muro en ruinas	the rubble and the ruined wall
+los vestigios de un asentamiento antiguo	the remains of an ancient settlement
+yurta	yurt
+# --- src/sim/camview.c
+a media distancia	at mid distance
+cerca, sobre el hombro	close, over the shoulder
+lejos	far
+# --- src/sim/caves.c
+almacén del imperio	imperial storehouse
+cazador	hunter
+cueva abandonada	abandoned cave
+cueva de fieras	beasts' cave
+forajido	outlaw
+herrero	smith
+pastor	herder
+refugio de forajidos	outlaws' hideout
+refugio de una tribu	tribal refuge
+# --- src/sim/champion.c
+Acero Rizado	Rippled Steel
+Arco de Cuerno	Horn Bow
+Cabeza de Tigre	Tiger Head
+Crin Negra	Black Mane
+Desertó del ejército imperial	Deserted the imperial army
+Doble Punta	Double Point
+Escapó de una columna de prisioneros destinados al sacrificio	Escaped a column of prisoners bound for sacrifice
+Fue desterrado por matar a un recaudador de tributos	Was banished for killing a tax collector
+Hacha de los Muertos	Axe of the Dead
+Hoja Ancha	Broad Blade
+Huyó tras negarse a servir al culto	Fled after refusing to serve the cult
+La sequía y las malas cosechas se llevaron a su familia	Drought and bad harvests took their family
+Lazo de Plomo	Lead Lasso
+Lluvia de Virotes	Bolt Rain
+Mano de Hierro	Iron Hand
+Manos que Curan	Healing Hands
+Nació %s. %s. Hoy %s, y sueña con %s.	Born %s. %s. Now %s, and dreams of %s.
+Ojo de Halcón	Hawk Eye
+Piel de Roca	Rock Skin
+Pies de Viento	Wind Feet
+Sombra Alta	Tall Shadow
+Su clan fue arrasado en la masacre de la estepa	Their clan was wiped out in the steppe massacre
+Su propio clan le dio la espalda tras una derrota	Their own clan turned its back after a defeat
+Una deuda de sangre le obligó a huir	A blood debt forced them to flee
+aguante	stamina
+arco compuesto de cuerno	horn composite bow
+arma especial	special weapon
+asalta los convoyes del imperio	raids the empire's convoys
+ballesta de repetición	repeating crossbow
+cura a los heridos de los caminos a cambio de comida	heals the wounded on the roads for food
+doma caballos salvajes en las praderas	breaks wild horses on the grasslands
+en un campamento de esclavos del imperio	in an imperial slave camp
+en un clan aliado de la antigua confederación	in an allied clan of the old confederation
+en un clan de pescadores de la costa de fiordos	in a fishing clan on the fjord coast
+en una caravana que cruzaba el desierto	in a caravan crossing the desert
+en una familia campesina de la ciudad amurallada	to a peasant family in the walled city
+en una yurta de pastores de la estepa central	in a herders' yurt on the central steppe
+encontrar un lugar donde envejecer en paz	finding a place to grow old in peace
+entre los cazadores del bosque de coníferas	among the hunters of the conifer forest
+entre los herreros de un pueblo de montaña	among the smiths of a mountain village
+fuerza	strength
+gran talla	great size
+guja de hoja ancha	broad-bladed glaive
+hacha ceremonial	ceremonial axe
+lanza de caballería de doble punta	double-pointed cavalry lance
+lazo con plomadas	weighted lasso
+liberar a un ser querido prisionero	freeing a loved one held prisoner
+maza de bronce con cabeza de tigre	tiger-headed bronze mace
+monta	riding
+pagar una deuda de honor	paying a debt of honour
+protege caravanas en las rutas del desierto	guards caravans on the desert roads
+puntería	aim
+que su nombre viva en los cantos de la estepa	their name living on in the songs of the steppe
+rapidez	speed
+recuperar las tierras de su familia	winning back their family's lands
+reunir un clan propio	gathering a clan of their own
+sable de acero damasquinado	damascened steel sabre
+sanación	healing
+sobrevive con lo que encuentra entre las ruinas	survives on what they find among ruins
+vaga de campamento en campamento	drifts from camp to camp
+vende su espada a quien pague	sells their sword to whoever pays
+vengar a los suyos	avenging their people
+ver arder el altar del culto	seeing the cult's altar burn
+vive de cazar en soledad	lives by hunting alone
+# --- src/sim/climate.c
+despejado	clear
+lluvia	rain
+nevada	snowfall
+nublado	cloudy
+tormenta	storm
+ventisca	blizzard
+# --- src/sim/clock.c
+alba	dawn
+día	day
+invierno	winter
+noche	night
+ocaso	dusk
+otoño	autumn
+primavera	spring
+verano	summer
+# --- src/sim/combat.c
+Arquero a caballo	Horse archer
+Arquero bandido	Bandit archer
+Arquero del reino	Kingdom archer
+Ballestero	Crossbowman
+Bandido	Bandit
+Captor del culto	Cult captor
+Carro de guerra	War chariot
+Fanático del culto	Cult fanatic
+Infante pesado	Heavy infantryman
+Jinete bandido	Bandit rider
+Soldado del reino	Kingdom soldier
+# --- src/sim/economy.c
+Abrigo de lana de cabra	Goat wool coat
+Abrigo de piel de oso	Bear fur coat
+Abrigo de piel de reno	Reindeer fur coat
+Abrigo de piel de tigre	Tiger fur coat
+Agua con vino (3)	Watered wine (3)
+Airag (leche de yegua fermentada)	Airag (fermented mare's milk)
+Akinakes de bronce	Bronze akinakes
+Alforjas	Saddlebags
+Aljaba de cuero	Leather quiver
+Alma de arco (madera)	Bow core (wood)
+Antorchas (2)	Torches (2)
+Arco compuesto reflejo (cola de hueso)	Reflex composite bow (bone glue)
+Arco encolado (asta y tendón)	Glued bow (horn and sinew)
+Arco simple	Simple bow
+Botas de fieltro	Felt boots
+Botas de piel de reno	Reindeer fur boots
+Brazales laminares de cuero	Leather lamellar bracers
+Brida y riendas	Bridle and reins
+Bufanda de piel de zorro	Fox fur scarf
+Capa de lana	Wool cloak
+Capa de piel de hiena	Hyena fur cloak
+Capa de piel de lobo	Wolf fur cloak
+Capa de piel de puma	Puma fur cloak
+Casco de bronce	Bronze helmet
+Casco laminar de cuero	Leather lamellar helmet
+Cerveza de pan (2)	Bread beer (2)
+Cola de hueso (2)	Bone glue (2)
+Coraza de escamas de acero	Steel scale cuirass
+Coraza laminar de cuero	Lamellar leather cuirass
+Cuchillo de hierro	Iron knife
+Cuerda de tendones	Sinew rope
+Cuero (curtir pieles)	Leather (tan hides)
+Daga de anillo	Ring-pommel dagger
+Deel de invierno con piel	Fur winter deel
+Escala de asedio	Siege ladder
+Escudo de láminas de hierro	Iron-plated shield
+Fieltro	Felt
+Flechas (5)	Arrows (5)
+Flechas con punta de hueso (5)	Bone-tipped arrows (5)
+Flechas de punta de hierro (8)	Iron-tipped arrows (8)
+Forja móvil (fuelle y hogar)	Mobile forge (bellows and hearth)
+Gorro de cabeza de lobo	Wolf head hat
+Gorro de fieltro de punta	Pointed felt hat
+Gorro de piel	Fur hat
+Grebas laminares de cuero	Leather lamellar greaves
+Hierro (fundir el mineral)	Iron (smelt the ore)
+Ladrillos de adobe (2)	Adobe bricks (2)
+Lanza de punta de acero	Steel-tipped lance
+Lanza de punta de bronce	Bronze-tipped spear
+Lanza pesada	Heavy lance
+Lingote de bronce	Bronze ingot
+Madera labrada	Dressed timber
+Manto blanco del desierto	White desert mantle
+Maza de bronce	Bronze mace
+Pañuelo del desierto	Desert scarf
+Peine de hueso	Bone comb
+Piedras de honda (8)	Sling stones (8)
+Piezas de arco (asta y tendón)	Bow parts (horn and sinew)
+Puntas de flecha de hierro (6)	Iron arrowheads (6)
+Puntas de hueso (4)	Bone points (4)
+Queso seco	Dried cheese
+Sable de acero	Steel sabre
+Sable de acero (con una hoja)	Steel sabre (from a blade)
+Sable de acero wootz	Wootz steel sabre
+Sable de bronce	Bronze sabre
+Sagaris de martillo	Hammer sagaris
+Sagaris de pico	Pick sagaris
+Sandalias de cuero	Leather sandals
+Silla de montar	Saddle
+Sombrero de ala ancha	Wide-brimmed hat
+Templar un sable de acero	Temper a steel sabre
+Templar un sable wootz	Temper a wootz sabre
+Templar una daga de anillo	Temper a ring-pommel dagger
+Túnica de lana	Wool tunic
+Túnica de seda blanca	White silk tunic
+Ungüento de hierbas y miel	Herb and honey ointment
+Velas de sebo (3)	Tallow candles (3)
+Virotes (4)	Bolts (4)
+# --- src/sim/hazards.c
+abrigado	warm
+arena movediza	quicksand
+fresco	cool
+frío	cold
+helado	freezing
+hipotermia	hypothermia
+socavón de nieve	snow sinkhole
+# --- src/sim/health.c
+%s en %s (%s%s%s)	%s on %s (%s%s%s)
+, entablillada	, splinted
+, sangra	, bleeding
+, vendada	, bandaged
+Congelación	Frostbite
+Corte	Cut
+Fractura	Fracture
+Mordida	Bite
+Quemadura	Burn
+abatido	downed
+el abdomen	the abdomen
+el anca derecha	the right haunch
+el anca izquierda	the left haunch
+el antebrazo derecho	the right forearm
+el antebrazo izquierdo	the left forearm
+el brazo derecho	the right arm
+el brazo izquierdo	the left arm
+el cuello	the neck
+el muslo derecho	the right thigh
+el muslo izquierdo	the left thigh
+el pecho	the chest
+el tórax	the thorax
+el vientre	the belly
+envenenado	poisoned
+grave	severe
+herido	wounded
+la cabeza	the head
+la grupa	the rump
+la paleta derecha	the right shoulder
+la paleta izquierda	the left shoulder
+la pata delantera derecha	the right foreleg
+la pata delantera izquierda	the left foreleg
+la pata trasera derecha	the right hind leg
+la pata trasera izquierda	the left hind leg
+la pelvis	the pelvis
+la pierna derecha	the right leg
+la pierna izquierda	the left leg
+leve	light
+moderada	moderate
+muerto	dead
+sano	healthy
+# --- src/sim/jewelry.c
+%s%s (activa, x%.2f)	%s%s (active, x%.2f)
+, sin encantar	, unenchanted
+anillo	ring
+anillo, mano derecha	ring, right hand
+anillo, mano izquierda	ring, left hand
+aretes	earrings
+brazalete	bracelet
+brazalete derecho	right bracelet
+brazalete izquierdo	left bracelet
+collar	necklace
+coral	coral
+cornalina	carnelian
+granate	garnet
+hebilla	buckle
+hebilla del cinturón	belt buckle
+jade	jade
+lapislázuli	lapis lazuli
+perla	pearl
+sin piedra	no gem
+turquesa	turquoise
+ámbar	amber
+# --- src/sim/keymap.c
+Espacio	Space
+Mayús+	Shift+
+# --- src/sim/loadout.c
+agarre	grapple
+carga	carry
+carisma	charisma
+cuerpo a cuerpo	melee
+oficio	craft
+sigilo	stealth
+velocidad	speed
+vida	health
+vista	sight
+# --- src/sim/melee.c
+Desvío	Deflect
+Gancho al escudo	Shield hook
+# --- src/sim/storage.c
+Acopio del campamento	Camp store
+Carreta	Cart
+Mochila	Backpack
+mochila grande	large backpack
+mochila mediana	medium backpack
+mochila pequeña	small backpack
+sin mochila	no backpack
+# --- src/sim/swarms.c
+Avispas	Wasps
+Banco de peces	School of fish
+Enjambre de abejas	Bee swarm
+Moscas	Flies
+Mosquitos	Mosquitoes
+# --- src/sim/talents.c
+Agua del río	River Water
+Astas del ciervo	Deer Antlers
+Aullido	Howl
+Cada flecha va donde miras.	Every arrow goes where you look.
+Calor del ámbar	Amber Warmth
+Cargas más sin frenarte.	You carry more without slowing down.
+Carrera larga	Long Run
+Casi nadie te ve un rato.	Almost no one sees you for a while.
+Corres como el ciervo, a pie o a caballo.	You run like the deer, on foot or mounted.
+Corres más y te cansas menos.	You run more and tire less.
+Corriente	Current
+Devuelve el calor del cuerpo, aun en la nevada.	Restores body heat, even in a snowfall.
+Esa zona ya está tatuada (para siempre).	That zone is already tattooed (forever).
+Fabricas y reparas más rápido.	You craft and repair faster.
+Galope	Gallop
+Galope del ciervo	Deer's Gallop
+Garra del grifo	Griffin's Claw
+Golpeas y aguantas como la crecida.	You strike and endure like the flood.
+Grifo	Griffin
+Grito del clan	Clan Cry
+Habilidad activa: la escolta pelea a tu lado con más fuerza.	Active ability: your escort fights harder at your side.
+Habilidad activa: la furia de la manada.	Active ability: the fury of the pack.
+Habilidad activa: recuperas de golpe parte de la vida.	Active ability: you instantly recover some health.
+Habilidad activa: una carrera que nadie alcanza.	Active ability: a run no one can catch.
+Habilidad activa: vista de águila y tiro certero.	Active ability: eagle sight and true aim.
+Huella del lobo	Wolf's Track
+La furia de la manada: más daño cuerpo a cuerpo y agarre.	The fury of the pack: more melee damage and grapple.
+La tribu te escucha.	The tribe listens to you.
+Las heridas dejan de sangrar.	Wounds stop bleeding.
+Mandas y cargas como un jefe.	You command and carry like a chief.
+Manos del clan	Clan Hands
+Marea	Tide
+Marea que sana	Healing Tide
+Más vida y más aguante.	More health and stamina.
+Más vida.	More health.
+Ninguna	None
+Ojo del grifo	Griffin's Eye
+Olas	Waves
+Paso de la manada	Pack Stride
+Piel de río	River Skin
+Pisas sin ruido.	You tread silently.
+Pluma certera	True Feather
+Primero el grado anterior de ese motivo.	First the previous tier of that motif.
+Recuperas de golpe parte de la vida.	You instantly recover some health.
+Rondas como el lobo: sigilo y paso.	You prowl like the wolf: stealth and stride.
+Sangre de granate	Garnet Blood
+Sangre de la tierra	Blood of the Earth
+Se puede.	Possible.
+Sello del clan	Clan Seal
+Señor de la estepa	Lord of the Steppe
+Sombra	Shadow
+Sombra de la estepa	Steppe Shadow
+Tamga	Tamga
+Te falta nivel.	Your level is too low.
+Te pierdes en la hierba.	You vanish into the grass.
+Te repones antes.	You recover sooner.
+Tu escolta y tú peleáis con más fuerza.	You and your escort fight harder.
+Tu tiro se afina.	Your aim sharpens.
+Ves de lejos y tu tiro no falla.	You see far and never miss.
+Ves más lejos.	You see farther.
+Vuelo del grifo	Griffin's Flight
+Ya elegiste la otra rama de ese motivo.	You already chose the other branch of that motif.
+Ya llevas ese tatuaje.	You already have that tattoo.
+brazo derecho	right arm
+brazo izquierdo	left arm
+cuello	neck
+espalda	back
+manos	hands
+pecho	chest
+piernas	legs
+# --- src/sim/troop.c
+Dinastía de Jade	Jade Dynasty
+Kanato de Hierro	Iron Khanate
+cocinero	cook
+constructor	builder
+curandero	healer
+druida	druid
+explorador	scout
+guardia	guard
+lugarteniente	lieutenant
+orfebre	goldsmith
+sin función	no role
+soldado	soldier
+# --- src/sim/water.c
+alegre	merry
+borracho	drunk
+con sed	thirsty
+deshidratado	dehydrated
+ebrio perdido	blind drunk
+reseco	parched
+sin sed	not thirsty
+sobrio	sober
+# --- src/sim/world.c
+Jarlazgo de la Costa Helada	Jarldom of the Frozen Coast
+Principado de los Pinos Negros	Principality of the Black Pines
+Reino de los Oasis	Kingdom of the Oases
+Señorío del Glaciar	Lordship of the Glacier
+altiplano glaciar	glacial highland
+bosque de coníferas	conifer forest
+costa de fiordos	fjord coast
+desierto	desert
+este	east
+estepa	steppe
+noreste	northeast
+noroeste	northwest
+norte	north
+oeste	west
+rocas grabadas	carved rocks
+sur	south
+sureste	southeast
+suroeste	southwest
+un caravasar	a caravanserai
+un embarcadero	a jetty
+un kurgán	a kurgan
+un ovoo	an ovoo
+un pozo	a well
+una ciudad enterrada en la arena	a city buried in the sand
+una fortaleza en ruinas	a ruined fortress
+una hilera de balbales	a row of balbals
+una piedra de ciervos	a deer stone
+una torre de vigía	a watchtower
+# --- src/world/gallery.c
+GALERIA  %d objetos  |  %d con modelo  |  %d pendientes	GALLERY  %d objects  |  %d with model  |  %d pending
+modelo cargado	model loaded
+# --- src/world/worldview.c
+Mundo %u	World %u
+agua: lagos, ríos, canal y mar	water: lakes, rivers, canal and sea
+campamento	camp
+capital · aldea	capital · village
+guarida de fieras	beast den
+ruina · estructura en uso	ruin · structure in use
+tribu rival · neutral · amiga	rival · neutral · friendly tribe

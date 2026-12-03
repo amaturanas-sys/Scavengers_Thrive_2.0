@@ -1,0 +1,200 @@
+Versión @VERSION@ de **SCAVENGERS THRIVE — THEY COME FROM THE STEPPES**: la tribu acampa en la estepa central de un mundo de cinco regiones que cambia en cada partida nueva.
+
+## Novedades: las 67 personas de la estepa
+
+- **Cada uno, una persona:** la tropa y los enemigos ya no comparten un cuerpo de maniquí. Cada uno es una de 67 personas distintas, con su cara, su ropa y su tocado, elegida por su oficio, si es hombre o mujer y la región de donde sale: la gente del desierto lleva turbantes y velos, y la de los glaciares, pieles y gorros de piel. Los comerciantes quedan para las caravanas, y los legendarios con piel de oso o de lobo, para más adelante. Cada uno lleva siempre la misma, con sus colores.
+- **Pintadas por partes:** la ropa se ve de frente como en su imagen, pixelada y como pinceladas, y de espaldas como en las hojas de espaldas del usuario. Lo que no se ve en ninguna lleva el color de esa misma prenda.
+- **Nada encima:** las personas no llevan casco, coraza, botas ni aljaba; solo el arma y el escudo en las manos al pelear. El equipo por partes es del jugador.
+- **Lo que cuelga sigue al cuerpo:** los mantos, los caftanes y las túnicas se mueven con la cadera y las piernas al pelear, lanzar o derribar, sin hilos sueltos ni ruedos que salgan volando.
+
+## De la v0.17.5: la montura que anda, las ovejas y la liebre
+
+- **La montura anda:** antes se deslizaba por el terreno con la animación de quieta. Ahora camina, trota o galopa según su velocidad, y la animación se acelera con ella para que los cascos no patinen. Con sigilo trota, con `W` galopa y corriendo va al galope tendido. El jinete sube y baja con el lomo, y los bandidos a caballo, igual.
+- **Las ovejas:** el rebaño del campamento, junto a las cabras. Se esquilan (dan lana), se ordeñan y dan carne. Hay dos cuerpos, con cuernos y sin ellos.
+- **Cada animal, su pelaje:** en el rebaño hay ovejas crema, crema claras, grises, pardas y negras. La liebre es parda en verano y blanca cuando hay nieve.
+- **La liebre salta:** quieta, se sienta en cuclillas, con las patas traseras dobladas y el pie entero en el suelo. Para moverse empuja, vuela, cae sobre las manos y se vuelve a sentar; si va despacio, se queda más tiempo sentada entre un salto y otro. Al huir galopa a saltos largos.
+
+## De la v0.17.4: los arreglos del combate
+
+- **El odre:** con su casilla (la 3) bebes, y frente al agua, a un pozo o a un recipiente con agua a mano (el acopio, la carreta, las alforjas) lo llenas. `F` sobre un odre en el suelo lo guarda en la mochila; antes quedaba en la mano, para lanzarlo.
+- **La guardia (`K`):** mientras la mantienes, el personaje sostiene el escudo en alto delante del pecho y para los golpes de frente; sin escudo, para con el arma. Cansa: sostenerla gasta aguante, y cada golpe parado más, según su fuerza. Sin aguante el brazo cede y la guardia cae hasta que recobras el aliento.
+- **La lanza ligera, aparte del escudo:** cada arma va en su mano. La lanza tiene su casilla (la 5) y el escudo la suya (la 2). Con la lanza, `H` da estocadas de punta que perforan la armadura y `J` la arroja: mantener la levanta sobre el hombro para apuntar y soltar la lanza. Queda clavada donde cae y `F` la recoge.
+- **El último aliento:** la primera vez que te quedas sin vida caes de rodillas, y a los 10 s te levantas: pegas más fuerte, pero vas más lento, te cansas antes y ves en túnel hasta sanar.
+- **La muerte:** si vuelves a caer antes de sanar, mueres. Vuelves donde descansabas, y tus huesos quedan donde caíste.
+- **Las poses de las armas:** la lanza apunta adelante y el escudo mira al frente en todos los cuerpos (antes se torcían hasta 30 grados). Una página nueva del instructivo lo explica.
+
+## De la v0.17.3: los animales nuevos y el jinete en la silla
+
+- **Diecisiete animales nuevos:** los caballos, los burros, los camellos, el elefante, el buey, la vaca, el perro pastor, el lobo, el oso, la hiena, el zorro y la gacela tienen cuerpos nuevos, con el esqueleto y las animaciones de un caballo y de una hiena animados a mano.
+- **Pastan como deben:** bajan el cuello hasta que la boca toca el pasto, sin abrir las patas de adelante.
+- **La silla de montar:** cada montura lleva una silla de cuero con estribos, donde va en un caballo de verdad: detrás de la cruz, en el medio del lomo. En el camello bactriano, entre las dos gibas.
+- **El jinete, sentado:** ya no flota sobre la montura. Va sentado en la silla, con los pies en los estribos y las manos en las riendas, y sube y baja con el lomo del animal al paso, al trote y al galope. La cámara sigue su altura, también sobre el elefante.
+- **Los bandidos a caballo,** también: montan caballos de verdad, ensillados, y van sentados como tú.
+
+## De la v0.17.2: los cascos, donde los puso el usuario
+
+- **Cada casco en su lugar:** siete de los ocho cascos van exactamente donde el usuario los colocó a mano sobre el cuerpo: derechos, apoyados en la cabeza y con el borde unos milímetros sobre las cejas. El gorro de fieltro ya no flota: queda ceñido, con las orejeras sobre las orejas.
+- **El casco del culto,** que no tenía referencia, se calza con la regla que sale de los otros siete.
+- **En todos los cuerpos:** hombres, mujeres, gigantes y el protagonista llevan cada casco con el mismo apoyo, sin que la cabeza lo atraviese.
+- **El detalle justo:** cada casco tiene los triángulos que necesita para no perder su forma ni sus detalles (de 1.400 a 3.400).
+
+## De la v0.17.1: el equipo de los humanoides
+
+- **Cada uno con su equipo:** el jugador, la tropa y los enemigos llevan puesto lo suyo: la coraza y las botas, que se mueven con el cuerpo; el casco en la cabeza, y las armas, el escudo, la aljaba y la antorcha guardados (el escudo, la aljaba y el arco a la espalda; el sable y la daga al costado) o en la mano.
+- **Los cascos, bien puestos:** apoyados en la cabeza (ya no flotan ni se inclinan hacia atrás), con el borde justo sobre las cejas, sin que la cabeza los atraviese y a la medida de cada uno: hombres, mujeres, gigantes y el protagonista. Y con más detalle: la banda de la frente, los remaches, el águila del casco del padre y el rollo de piel del gorro de fieltro.
+- **La luz:** las personas, los animales y su equipo toman la luz del cielo, del suelo y del sol de cada momento.
+- **Más detalle:** los cuerpos tienen el doble de triángulos y el equipo los suyos, sin agujeros ni manchas claras.
+
+## De la v0.17.0: el mar y las transiciones
+
+- **El mar llega a donde tiene que llegar:** todo lo que queda bajo el nivel del mar y se alcanza desde mar abierto es mar; una hondonada que el relieve cierra queda seca. Donde el canal del bosque entra a la costa de los fiordos ya no queda una zanja seca con pinos bajo el nivel del mar: el canal llega al mar sin escalón.
+- **El arrecife:** junto a las playas de los fiordos el agua es clara y deja ver praderas de pasto marino y bosques de algas que se mecen con la resaca.
+- **El mar hondo:** más allá del arrecife, el mar se oscurece como una niebla y no deja ver el fondo.
+- **Bajo el nivel del mar, nada de tierra:** ni árboles, ni rocas, ni animales que no naden.
+- **Hacia el desierto, todo seco:** pasto y hierbas pajizos, sin flores, y árboles secos o muertos; los oasis siguen verdes.
+- **Hacia el bosque, en manchas:** bosquecillos y claros, en vez de árboles sueltos parejos.
+
+## De la v0.16.0: el sonido de la estepa
+
+- **El ambiente natural, sin música:** el viento corre por la estepa y el altiplano y se calma en el bosque; el bosque suena de día y de noche; la lluvia, la tormenta y la ventisca se oyen cuando llegan.
+- **Los lugares suenan:** el río que corre (y no el seco ni el helado), la cascada desde lejos, el mar en la costa, la fogata y las antorchas de cerca, y adentro de una cueva, solo la cueva. El río, la cascada y el mar suenan del lado en que están.
+- **Lo que pasa:** los pasos según lo que pisas (tierra, piedra, agua o la madera de un puente), más suaves en sigilo; las brazadas al nadar; pájaros, grajillas y cuervos de día; los golpes, el parry, el arco y la flecha que se clava, más bajos cuanto más lejos.
+- **El volumen,** con el ícono del altavoz en el menú del título y en el de pausa: 0, 25, 50, 75 o 100 %.
+
+## De la v0.15.11: animaciones nuevas y las mujeres de la tribu
+
+- **Las mujeres de la tribu** tienen su propio cuerpo: Borte, Temulun, Altani y las que se sumen (Khulan, Yesui, Tsetseg...) ya no llevan el de los hombres.
+- **Animaciones nuevas** para lo que antes se hacía con otra: llevar una carga con los brazos delante, lanzar por encima del hombro (también el lazo y el gancho de la trepa), la estocada de lanza (antes era un puñetazo), el remate del combo, martillar en la forja, construir, encender y curar de rodillas, ensillar, cocinar y gesticular al hablar.
+- **Los cuerpos pesan un cuarto menos**, con las mismas animaciones.
+
+## De la v0.15.10: los caballos, los lobos y los animales que faltaban
+
+- **Doce animales más con su cuerpo y sus animaciones:** el caballo estepario (y dos variantes), el caballo de guerra, el lobo (y una variante), la vaca, el coyote, el jabalí, el oso polar, el perro salvaje y el tigre. Antes eran cápsulas.
+- **Sus patas:** cuatro, que se doblan al caminar, trotar y galopar. En algunos modelos, las de atrás salían duplicadas o las de un lado pegadas a las del otro.
+- **Al pastar,** todos los animales bajan la cabeza casi vertical; la del caballo y la de la mula ya no se doblan hacia el pecho, la giba del camello no se estira y el lomo de la cabra tampoco.
+
+## De la v0.15.9: los golpes sin astillas
+
+- **Brazos y manos enteros en los golpes:** al atacar, al dar una estocada o al patear, el antebrazo y la mano se deshacían en astillas sueltas, y las pantorrillas también. El cuerpo vuelve a estar cerrado, sin agujeros, en el jugador, la tropa, la gente y los grandes guerreros.
+
+## De la v0.15.8: el cuerpo humano riggeado
+
+- **Un cuerpo nuevo** para el jugador, la tropa, la gente sin modelo propio y los grandes guerreros, con los pesos de su propio esqueleto (antes se calculaban solos): la piel sigue a los huesos como se modeló.
+- **Un paso, una carrera y un reposo nuevos**, los que trae el modelo; pelear, montar, nadar y lo demás, como siempre.
+
+## De la v0.15.7: los animales, con su cuerpo y sus animaciones
+
+- **Veinte animales con su modelo:** el leopardo de las nieves, el íbice, la hiena, el puma, el ciervo y la cierva, el camello bactriano, el dromedario, el yak, la cabra, el buey, la gacela, la mula, el zorro, el reno, el elefante de guerra, el oso y el perro pastor. Antes eran cápsulas.
+- **Con su color y sus animaciones:** caminan, trotan, galopan, pastan, acechan, atacan y mueren con su propio cuerpo; el ataque se ve entero y el que muere cae y queda en el suelo.
+- **Variantes:** la mitad de los íbices y de los camellos bactrianos tiene otro modelo.
+
+## De la v0.15.6: las animaciones de las personas, revisadas
+
+- **Hacia donde va:** el jugador, la tropa y la gente caminaban mirando a su costado derecho; ahora miran hacia donde avanzan.
+- **A su ritmo:** las animaciones iban a la mitad de su velocidad.
+- **Los golpes completos:** un ataque, una patada, un golpe o una carga con escudo se ven de principio a fin, y quien muere queda en el suelo.
+- **La patada**, por fin una patada (antes era un puñetazo); el jinete va sentado a horcajadas y la caída tiene su pose.
+
+## De la v0.15.5: el cuerpo gigante y las cuevas y ruinas en el mapa
+
+- **El mapa (F5 o Ctrl+M):** ahora muestra las cuevas y guaridas (en rojo), las ruinas (en pardo) y las estructuras en uso (en gris), con una leyenda. Antes las ruinas no aparecían y las cuevas casi no se veían.
+- **Los grandes guerreros** de la tropa (los de más de 2 m) llevan el mismo cuerpo animado que los demás, a su medida: caminan, pelean y se mueven con las mismas animaciones.
+
+## De la v0.15.4: el cuerpo humano estándar
+
+- **Un cuerpo con esqueleto y animaciones** para el jugador, la tropa y la gente sin modelo propio: camina, corre, se agacha, nada, trepa, pelea, bloquea, cae y se levanta con sus propias animaciones.
+- **El arma y el escudo**, en sus manos: el arma en la derecha y el escudo en el antebrazo izquierdo.
+- **La tropa y los enemigos** llevan el mismo cuerpo, del color de su oficio o de su bando.
+
+## De la v0.15.3: las transiciones entre regiones, el suelo del bosque y el árbol viejo derecho
+
+- **Las hierbas, los pastos y las matas** se atraviesan caminando, también la hierba alta del campamento y el arbusto seco.
+- **Las transiciones entre regiones:** el suelo, la vegetación y las rocas pasan de la estepa al bosque, al desierto, al altiplano o a los fiordos poco a poco, en unos 500 m, con lenguas de una región que entran en la otra.
+- **El suelo del bosque:** más hongos (en corros), ramas caídas y raíces al pie de los árboles.
+- **El árbol viejo:** su tronco tortuoso sube derecho, perpendicular al suelo.
+
+## De la v0.15.2: las rocas de cada región, la estepa de pasto y el campamento que choca
+
+- **Las rocas:** cada región tiene las suyas. En la estepa, piedra gris con liquen seco; en el bosque, gris oscura con musgo; en el altiplano, gris fría con nieve; en los fiordos, pizarra oscura con liquen; en el desierto, arenisca ocre con vetas.
+- **El árbol viejo:** ya no está invertido; ahora tiene las raíces gruesas abajo, metidas en el suelo.
+- **La estepa:** predominan las hierbas y los pastos, con un tercio de los árboles de antes y pocas rocas, salvo cerca de los ríos y los lagos.
+- **El campamento:** sus pinos, sus yurtas, el fogón y sus cosas ya no se atraviesan.
+
+## De la v0.15.1: las rocas que se trepan y la vegetación por suelo
+
+- **Las rocas** de OpenGameArt ya no muestran su lado hueco: están cerradas, llevan bloques de vóxeles y toman el tono de la región donde están.
+- **Trepar:** un escalón de hasta 50 cm se sube andando; una roca más alta, solo saltando, si al saltar alcanzas el borde.
+- **La estepa:** predominan el pasto, las hierbas y los arbustos chicos; los árboles aumentan hacia el bosque y las colinas de los fiordos.
+- **El desierto:** en el suelo de arcilla hay algunos árboles y arbustos secos y pasto seco; en la arena, muy pocos.
+- **Los árboles:** el gran árbol seco está de pie, los sauces conservan la hoja en invierno, y los pinos y los demás árboles chocan.
+
+## De la v0.15.0: el decorado, las cuencas, los puentes y las colisiones
+
+- **El decorado:** 41 modelos de OpenGameArt (*FREE Remastered Meadows*, CC0) con el color y la escala del juego, puestos con normas: crestas de roca en el altiplano y los fiordos; rocas, colinas, acantilados, árboles y arbustos según la región; hongos, ramas y raíces al pie de los árboles del bosque; cercas, carros, bancos y barriles en las afueras de los pueblos; un corral junto a los campamentos; restos alrededor de las ruinas, y muelles en la orilla de lagos y del mar.
+- **Los lagos:** cada cuenca contiene su agua, con una orilla que sale del agua y un fondo de grava como el de los ríos. El agua ya no cuelga sobre el suelo ni deja huecos en el borde.
+- **Los puentes:** cruzan el arroyo de orilla alta a orilla alta, con las dos puntas en tierra y el tablero de 1,8 a 8 m sobre el agua. Se caminan: sobre el puente y los muelles no se nada.
+- **Las colisiones:** los troncos, las rocas, el decorado, los edificios, las ruinas y las formaciones ya no se atraviesan; contra una pared, el jugador se desliza.
+- **La tropa** vuelve a verse con su cuerpo animado, y el niño tiene la medida de su cuerpo.
+
+## De la v0.14.7: la estepa más tupida y más ruinas
+
+- **La estepa:** más pasto, stipa, hierbas y flores (casi un 40 % más), y el pasto se ve más lejos: hasta 48 m en el PC y 24 m en Android (eran 39 y 18). Los arbustos crecen en manchas, tupidas en unas zonas y ralas entre ellas, y en la llanura hay bosquecillos de pinos.
+- **Las ruinas:** en cada mundo hay 26 fortalezas derruidas, repartidas en todas las regiones (eran 14), y 6 ciudades enterradas en el desierto (eran 2).
+
+## De la v0.14.6: lo lejano en Android
+
+En muchos teléfonos Android (con GPU Mali o PowerVR), lo que estaba lejos del campamento se deformaba o no se veía: las personas, el decorado de las bocas de las cuevas, las llamas y el terreno; en la orilla del mundo, ni el jugador. Las cuentas de cada vértice iban con una precisión de 16 bits; ahora van con la completa, también las del agua.
+
+## De la v0.14.5: las bocas de las cuevas como sus referencias
+
+Cada boca de cueva se puso junto a cuatro imágenes de referencia y se cambió lo que no se parecía:
+
+- **En todas:** la roca es un montículo de peñascos de distinto tono, con grietas oscuras entre uno y otro, liquen y pasto encima. Las antorchas arden con llamas como las de los fogones.
+- **La guarida de fieras:** cráneos con cuernos, huesos y piedras sueltas.
+- **La cueva abandonada:** el arco de dovelas de la fachada (con una caída), musgo y las losas rotas del frente.
+- **El refugio de forajidos:** estacadas de palos aguzados a los dos lados, cajas, un tonel y un camino de tierra.
+- **El refugio de una tribu:** la roca ocre, el sol rojo con sus rayos, la tela colgada en el arco, vasijas y un camino de piedras.
+- **El almacén del imperio:** un pórtico con su arco y un balcón con columnas y baranda, escalones, una plaza de losas y los estandartes en sus mástiles.
+
+Sigue lo de la v0.14.4 (cada cueva por dentro como sus referencias), la v0.14.3 (las cuevas por dentro según su tipo), la v0.14.2 (los bordes del mundo), la v0.14.1 (los árboles de voxeles, más hierbas y pasto, los carros a escala) y la v0.14.0 (la cámara cerca con `N`, `F` para las cosas y `Enter` para la gente, los asentamientos antiguos, las estructuras de voxeles, las cuevas grandes y los controles de combate).
+
+Las partidas de antes cargan igual: lo que ya estaba en el mundo queda en su lugar, y la casilla de la lanza con escudo pasa a ser la de la lanza sola. El rebaño de ovejas aparece en las partidas nuevas, y en las viejas cada integrante de la tropa toma su persona solo. El detalle, en el [README](https://github.com/amaturanas-sys/Scavenger/blob/v@VERSION@/README.md#controles) (en «Controles», los apartados de la v0.18.0, la v0.17.5 y la v0.17.4).
+
+## Android
+
+1. Descarga **`scavengers-thrive-@VERSION@.apk`** en el dispositivo.
+2. Ábrelo. Si Android lo pide, permite «Instalar apps desconocidas» para el navegador o el gestor de archivos.
+3. **Conecta un teclado físico** (USB o Bluetooth). Sin teclado, el juego se pausa con un aviso. El ratón y el mando son opcionales.
+4. Abre **Scavengers Thrive**. En el menú de entrada, elige **Nueva partida**.
+
+Requisitos y notas:
+- Android 7.0 o superior, de 64 bits (arm64-v8a).
+- Las partidas se guardan en el almacenamiento interno de la app.
+- Las siguientes versiones se instalan encima, sin perder las partidas, porque van firmadas con la misma clave.
+
+Desde un PC: `adb install -r scavengers-thrive-@VERSION@.apk`.
+
+## Windows
+
+Descomprime **`scavengers-thrive-@VERSION@-windows.zip`** y ejecuta `ScavengersThrive/estepa.exe`. Deja la carpeta `assets` junto al ejecutable.
+
+## Controles básicos
+
+| Acción | Tecla |
+|---|---|
+| Moverse / correr / saltar | WASD · Shift · Espacio |
+| Sigilo; junto a un obstáculo, cubrirse | C |
+| Cámara | Q / E, clic derecho + arrastrar, rueda · N: cerca, media o lejos |
+| Combate | H ataque · J parry (con la lanza, arrojarla) · K guardia, mantenida · L carga o patada |
+| Objetivo | O · un clic corto · Ctrl sola: elegir o soltar |
+| Acciones, obras, fabricar | Tab |
+| Inventario | I |
+| Tomar, recoger botín, el pozo, el horno; explorar una cueva desde su boca | F |
+| Hablar y comerciar | Enter |
+| Montar | R |
+| Beber o llenar el odre | 3 (la casilla del odre) |
+| Vista orbital del mundo | F5 |
+| Controles en pantalla | F1 |
+| Pausa, guardar y cargar | Esc |
+
+El **instructivo** del menú explica el resto.

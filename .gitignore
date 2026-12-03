@@ -1,0 +1,37 @@
+# Compilacion
+build/
+build-*/
+out/
+*.o
+*.obj
+*.exe
+*.apk
+*.aab
+
+# Herramientas / editores
+.vscode/
+.idea/
+.DS_Store
+*.swp
+# Claude Code: los ajustes locales de cada sesión (el hook de rtk lo escribe el script del entorno)
+.claude/settings.local.json
+
+# Kiln: estado local del workspace de assets
+tools/assets/.kiln/
+__pycache__/
+
+# text-to-cad (cadgen): entorno local y fotos de revision
+.venv-cad
+build/cad/
+
+# Pruebas de partidas (quedan solo si fallan)
+tests/partidas/*.obtenido.txt
+tests/partidas/*.tmp
+
+# Tuberia de modelos: las fuentes de alta resolucion (TRELLIS.2, escaneos) no van a git; su
+# procedencia (url y sha256) queda en arte/modelos/models_manifest.json
+arte/modelos/fuentes/
+build/modelos/
+
+# El entorno de Python del Codespace (.devcontainer/setup.sh)
+.venv/

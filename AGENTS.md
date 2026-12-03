@@ -27,3 +27,51 @@
 ## 4. Git, CI/CD & Verification Workflow
 - **Branching:** Never push directly to `main`. Create a dedicated feature branch (`feat/<milestone-name>`) for each task and open a Pull Request.
 - **Definition of Done:** Before completing any task, compile cleanly with CMake/Ninja, run `./build/sim_tests` (0 failures), and verify visual output via headless screenshot (`xvfb-run -a ./build/estepa --frames 60 --screenshot shot.png`).
+
+## 5. Consolidated Legacy Engineering Rules
+
+Migrated from the retired `.clinerules` / `.github/copilot-instructions.md` (two byte-identical copies of the same
+block, now folded here). They describe how the code was kept working through v0.18.0 and they still hold.
+
+- **No parallel systems.** Extend the module that already does the job (`src/sim/`, `src/game/`, `src/world/`,
+  `src/ui/`); never write a second implementation of the same rule. A new `.c` is declared in `CMakeLists.txt`
+  (`tools/ci/guardas.py` fails the build otherwise).
+- **Tests only grow.** `tests/test_main.c` never loses a test or a check: a test is retired only through
+  `tests/retiradas.txt` with its reason. Every new simulation rule ships with its checks, and `sim_tests` stays at
+  0 failures (2,342,820 checks at the time of this migration).
+- **Generated files are never hand-edited.** `docs/INVENTARIO.md`, `docs/ANIMACIONES.md`,
+  `src/game/save_schema.inc` and the icon atlas are produced by `tools/` (`inventario.py doc`,
+  `animaciones.py doc`, `tools/save/esquema.py`, `iconos.py`). Change the tool or the source of truth
+  (`assets/inventario.tsv`, `assets/animaciones.tsv`) and regenerate.
+- **Enums are append-only.** A new value goes at the end of its enum (or just before the `_COUNT`). Saved games
+  store the numbers, so reordering or removing a value breaks old `.sav` files; `guardas.py` enforces it against the
+  base commit.
+- **C11 portability.** No VLAs, no GNU extensions, no `<unistd.h>`, no `<dirent.h>`, no `M_PI`. The same sources
+  build on Linux, Windows (MSVC) and Android (NDK), and the build is `-Wall -Wextra -Wpedantic` with **zero
+  warnings**.
+- **Raylib contracts.** `LoadMaterialDefault()` is called once and its material reused.
+  `LoadShaderFromMemory(vs, fs)` takes the vertex source first and the fragment source second. Assets load through
+  `platform_asset_path()` / `platform_asset_exists()` so they also resolve inside the APK, and shaders prefer the
+  files in `assets/shaders/` with the in-memory copy as fallback.
+- **World layering.** The relief belongs to the simulation (`src/sim/world.c`, `src/sim/hydro.c`): vegetation,
+  decoration and props follow it and can never change it. `src/sim/` stays free of raylib.
+- **`src/entities/` (VAT) is upcoming work, not legacy code.** The old `character.c` / `equipment.c` scaffold was
+  deliberately excluded from this migration; Kaelen's bone rig and the VAT + `DrawMeshInstanced` path described in
+  §2 are a future milestone and will be written from scratch.
+- **3D assets are authored by hand.** Meshes and textures come from Canva AI and Hunyuan 3D (Higgsfield) and are
+  dropped straight into the canonical `assets/<categoria>/<sub>/<id>.glb` path. No external scraping or fetching
+  pipeline was migrated (`fetch_pipeline_asset.py`, `fetch_perchance_ref.py`, TRELLIS/Perchance/GRAIL skills).
+- **Verification without CMake/Ninja.** Where `cmake`/`ninja` are absent (a plain sandbox), verify with direct
+  `gcc`: compile `src/sim/*.c` + `tests/test_main.c` with `-DESTEPA_SOURCE_DIR='"<repo>"'` and run `./sim_tests`
+  (0 failures); `gcc -fsyntax-only` the game/world/ui units against the raylib 5.5 headers (0 warnings); and run the
+  Python validators (`inventario.py check`, `animaciones.py check`, `iconos.py check`, `i18n.py check`,
+  `guardas.py`, `modelos.py check`). CMake/Ninja plus the Xvfb screenshot remain the reference Definition of Done in
+  CI.
+
+## 6. References
+
+- Architecture and module map: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)
+- Model pipeline and canonical asset paths: [assets/models/README.md](assets/models/README.md)
+- Water, world and gameplay design: [docs/AGUA.md](docs/AGUA.md), [docs/MUNDO.md](docs/MUNDO.md),
+  [docs/GDD.md](docs/GDD.md), [docs/PLAN_TACTICO_Y_CUEVAS.md](docs/PLAN_TACTICO_Y_CUEVAS.md)
+- Save format: [docs/PARTIDAS.md](docs/PARTIDAS.md)

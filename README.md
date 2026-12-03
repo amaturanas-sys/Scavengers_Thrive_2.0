@@ -1,0 +1,939 @@
+# SCAVENGERS THRIVE - THEY COME FROM THE STEPPES
+
+*(nombre interno del proyecto: `estepa`)*
+
+RPG de mundo abierto en 3D low-res, inspirado en las tribus nómadas de la estepa (hunos, mongoles), con elementos de *Outward* y *Freedom Fighters*. Lideras una tropa guerrillera: acampas, reclutas, delegas, juzgas, y cada decisión pesa en la moral de los tuyos y en tu relación con el reino al que rindes tributo.
+
+**Plataformas:** Windows y Android · **Tecnología:** C11 + [raylib](https://www.raylib.com) 5.5
+
+- Diseño: [docs/GDD.md](docs/GDD.md) · mundo: [docs/MUNDO.md](docs/MUNDO.md) · agua: [docs/AGUA.md](docs/AGUA.md)
+- Roadmap: [docs/ROADMAP.md](docs/ROADMAP.md) · arquitectura: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)
+- Estilo visual: [docs/ESTILO_VISUAL.md](docs/ESTILO_VISUAL.md) · tamaños: [docs/TAMANOS.md](docs/TAMANOS.md) · sistema táctico y cuevas: [docs/PLAN_TACTICO_Y_CUEVAS.md](docs/PLAN_TACTICO_Y_CUEVAS.md)
+- Partidas guardadas: [docs/PARTIDAS.md](docs/PARTIDAS.md) · reglas de ingeniería: [AGENTS.md](AGENTS.md)
+- Inventario de assets: [docs/INVENTARIO.md](docs/INVENTARIO.md) · animaciones: [docs/ANIMACIONES.md](docs/ANIMACIONES.md) · iconos: [assets/ui/iconos.png](assets/ui/iconos.png) (ver [ESTILO_VISUAL.md](docs/ESTILO_VISUAL.md#iconos)) · cómo importar modelos: [assets/models/README.md](assets/models/README.md)
+
+## Compilar y jugar
+
+Requisitos: CMake ≥ 3.20 y un compilador C (GCC, Clang o MSVC). raylib se descarga solo.
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build      # tests del nucleo
+./build/estepa              # Windows: build\Release\estepa.exe
+```
+
+*Este repositorio es la version 2.0: las rutas `arte/`, `IMPORTED/`, `.devcontainer/`, `.clinerules` y
+`docs/GUIA_IA.md` que aparecen en las notas de versiones anteriores son del repositorio viejo y no se migraron.*
+
+En Linux hacen falta las cabeceras de X11/OpenGL:
+`sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev`
+
+### Compilar en un entorno sin CMake/Ninja
+
+Si el entorno no trae `cmake` ni `ninja` (un sandbox pelado), el nucleo se verifica igual con `gcc` y los validadores
+de Python; el detalle esta en [AGENTS.md](AGENTS.md) §5 ("Verification without CMake/Ninja"). CMake/Ninja y la captura
+con Xvfb siguen siendo la referencia del CI.
+
+## Idioma / Language
+
+Toda la interfaz está en **español o inglés**. Se cambia con el botón del globo (Idioma / Language) en el menú de entrada o en la pausa, y se recuerda entre partidas (`saves/ajustes.txt`).
+
+*The whole interface is available in **Spanish or English**: use the globe button (Idioma / Language) on the title or pause menu. The choice is remembered.*
+
+- En el código, cada texto visible se escribe en español dentro de `T("...")` (o `N_("...")` en tablas que se traducen al mostrarse): [src/sim/lang.h](src/sim/lang.h).
+- Las traducciones están en [assets/i18n/en.tsv](assets/i18n/en.tsv): español, tabulador, inglés. Los nombres de los objetos salen del inventario.
+- Flujo de trabajo:
+  ```bash
+  python3 tools/assets/i18n.py extraer   # añade los textos nuevos (sin traducir) y quita los que ya no se usan
+  python3 tools/assets/i18n.py faltan    # lista lo que falta traducir
+  python3 tools/assets/i18n.py check     # el CI falla si falta una traduccion o si un %d/%s no coincide
+  ```
+
+## Menú y partidas
+
+Al abrir el juego aparece el **menú de entrada**: nueva partida, cargar partida, instructivo y salir. `Esc` (o el botón **Atrás**, o `Ctrl+P`) en la partida la pausa: continuar, guardar, cargar, instructivo, volver al título. Hay tres huecos de guardado, cada uno con su minifoto, la fecha en que se guardó, el día de juego y la tribu. `F1` (o `Ctrl+H`) muestra los controles sin salir de la partida.
+
+Las partidas se guardan en `saves/` junto al ejecutable (en Android, en el almacenamiento interno de la app). Pruebas: `--menu`, `--instructivo`, `--huecos` abren el menú; `--autoguardar N` guarda en el hueco N al terminar una captura; `--cargar N` carga el hueco N al empezar; `--inventario` y `--equipo` abren esos menús.
+
+Las versiones nuevas del juego cargan las partidas de las anteriores: cada bloque de la partida lleva el esquema de sus campos ([docs/PARTIDAS.md](docs/PARTIDAS.md)). `--probar-partidas tests/partidas` carga las partidas de referencia y verifica que den el estado esperado (CI). `--convertir-partida a.sav b.sav` reescribe una partida en el formato de hoy.
+
+## Controles
+
+| Acción | Teclado | Mando |
+|---|---|---|
+| Moverse | WASD / flechas | Stick izquierdo |
+| Correr | Shift | LB |
+| Sigilo; junto a un tronco, una roca o un muro, a cubierto | C (moverte o C otra vez te saca) | Click stick derecho |
+| Agacharse (más bajo y lento) | X | — |
+| Saltar | Espacio | A |
+| Cámara | Q / E, clic derecho + arrastrar, rueda; N: cerca (de serie, sobre el hombro), a media distancia o lejos (Mayús+N, la anterior) | — |
+| Marcar sitio de interés / de peligro | M / Shift+M | — |
+| Menú de acciones, obras, fabricar y reparar | Tab (flechas + Enter; Q/E cambia de pestaña) | — |
+| Empuñar / enfundar (barra rápida) | 1 a 9 y 0: cada casilla saca o guarda lo suyo (de serie, 1 la espada, 2 el escudo, 3 el odre); Mayús+número: a la otra mano; Alt+número: elegir qué va | — |
+| Interactuar con las cosas: tomar, botín, pozo, horno, rescatar, animales, saquear; junto a la boca de una cueva, explorarla | F (Mayús+F: todo lo cercano, o sacrificar junto al ganado) | — |
+| Hablar y comerciar: el guardián, el druida, el orfebre, los prisioneros, una tribu, una aldea, una capital, una caravana | Enter (la pista lo dice cuando hay alguien al alcance) | — |
+| Lanzar lo que llevas en brazos | T | — |
+| Agarrar por la espalda (rehén) | G | — |
+| Escolta: llamar o despedir / órdenes | Y / Y+1 atacar, Y+2 defender, Y+3 seguir (o las casillas sobre la barra rápida) | — |
+| Mochila (dejarla o recogerla) | Mayús+G | — |
+| Ficha del gran guerrero | U | — |
+| Montar / desmontar | R | — |
+| Inventario (bolsillos, mochila, alforjas, carreta, campamento) | I (con algo elegido, un número, o un toque en la fila de abajo, lo pone en esa casilla de la barra) | — |
+| Objetivo siguiente / anterior | O / Mayús+O; un clic corto, derecho / izquierdo (o un toque); Ctrl+E / Ctrl+Q; Ctrl sola: elegir o soltar | — |
+| Entrar en una cueva | F junto a la boca: se carga aparte (adentro, F toma y enciende, y Enter habla con los prisioneros; se sale caminando por la boca) | — |
+| Esconderse | agachado (X) tras rocas o matas; con sigilo (C) o agachado, en la hierba alta | — |
+| Beber / llenar el odre | la casilla del odre en la barra rápida (3 de serie): si a tus odres les queda lugar, los llena mirando al agua, junto a un pozo o de un recipiente con agua a mano (el acopio, la carreta, las alforjas); si no, bebe | — |
+| Tomar hierbas contra los espíritus del agua | B, sin heridas que vendar | — |
+| Vista orbital del mundo | F5 o Ctrl+M (flechas: girar e inclinar) | — |
+| Pausa / controles | Esc, Atrás o Ctrl+P / F1 o Ctrl+H | — |
+| Diagnóstico (OpenGL, teclado, assets) | Ctrl+D | — |
+
+Teclas de prueba de la política del campamento: `1` reclutar · `2` tomar prisionero · `3` ejecutar prisionero · `4` ejecutar integrante · `5` desterrar · `6` repartir botín · `7` liberar prisionero · `8` encontrar un gran guerrero · `U` ficha del último gran guerrero · `Enter` saltar al día siguiente · `Ctrl+N` adelantar dos minutos.
+
+La escolta y la guardia:
+- **La escolta** (`Y`): dos integrantes te acompañan y pelean con las mismas reglas que tú. Órdenes: `Y+1` atacar (van a tu objetivo o al enemigo más cercano), `Y+2` defender (se quedan a tu lado y paran a quien se te acerque), `Y+3` seguir sin pelear; también con las tres casillas que aparecen sobre la barra rápida. Heridos, se retiran detrás de ti. Los soldados pegan más fuerte.
+- **La guardia:** los soldados que se quedan en el campamento rondan un anillo a 40-60 m (puntos que rotan), salen al encuentro de quien lo cruza y vuelven si alguien entra. De noche llevan antorcha.
+- **Asaltos:** con el jugador cerca de un campamento, a veces una banda de bandidos o del culto va hacia él (más de noche). Los enemigos atacan a cualquiera de la tribu que vean; los que no pelean corren a esconderse en las yurtas, las tiendas y los refugios.
+
+Pruebas: `--escolta [atacar|defender|seguir]`, `--guardias` (dos soldados de guardia), `--asalto`.
+
+La tribu (`Enter` junto al guardián → **Pobladores**): la gente del campamento con su oficio, salud, ánimo y tarea. Elige a uno o dos y dales una tarea:
+- **Salidas** (se van y no se los ve hasta que vuelven): buscar reclutas, explorar recursos (marcan en el mapa agua, pastos, campamentos rivales y ciudadelas) y cazar (carne, pieles, huesos, tendones y grasa, según la región y la estación).
+- **En el campamento:** pastorear (el ganado come y bebe y da leche; con dos pastores se pierden menos animales) y guardia (un turno haciendo la ronda).
+- Acompañados, y si saben el oficio, corren menos riesgo y rinden más. Al volver cuentan qué pasó: en el registro y en la ventana («Informes»).
+
+Pruebas: `--pobladores` (la ventana abierta), `--tareas` (dos a cazar, uno a explorar, uno a pastorear y uno de guardia).
+
+Peligros: `Y` escolta (dos integrantes te acompañan) · `F` junto a un compañero atrapado para rescatarlo · `J K L U I O` en el minijuego de rescate.
+
+Menús: son **iconos**. Pasa el ratón por encima (o elige con las flechas) y su nombre aparece en la leyenda de la base de la pantalla; un clic elige y otro clic (o Enter) lo usa. En el inventario, `Q`/`E` cambia de contenedor y por el borde de la cuadrícula se pasa a la otra columna. En el equipo, el clic derecho (o `Supr`) quita la pieza.
+
+Combate de cuatro botones, como en las hojas del sistema táctico (v0.12.0, [docs/PLAN_TACTICO_Y_CUEVAS.md](docs/PLAN_TACTICO_Y_CUEVAS.md)): las teclas o las cuatro casillas de abajo a la derecha, que se tocan en tableta. Lo que hace cada una depende de lo que tengas fuera: la espada (`1`), el escudo (`2`) o los dos; cada uno se guarda sin tocar al otro.
+
+| En la mano | `H` | `J` | `K` | `L` |
+|---|---|---|---|---|
+| La espada sola | golpe | parry | parar con el arma | patada |
+| El escudo solo (la espada enfundada) | puñetazo | parry con el escudo | cubrirse con el escudo | carga con escudo |
+| La espada y el escudo | golpe | parry con la espada | cubrirse con el escudo | carga con escudo |
+| La lanza ligera (con o sin el escudo) | estocada | arrojar la lanza | cubrirse con el escudo (sin él, parar con la lanza) | carga con escudo (sin él, patada) |
+
+- **`H`, ataque:** golpe; tres seguidos, combo; mantener, golpe pesado. Con la lanza, de punta: el golpe y el pesado son estocadas (perforan la armadura). Con arco, ballesta u honda: mantener para tensar y soltar para disparar; con objetivo, la mira calcula sola la caída; sin él, la cámara alza la mira. Elegir el arco guarda solos la espada y el escudo.
+- **`J`, parry:** justo antes del golpe enemigo, desvía o engancha el ataque en la ventana justa. **Con la lanza ligera en la mano, `J` la arroja:** mantener la pone en alto sobre el hombro y apunta (con objetivo, la caída se calcula sola); soltar la arroja, como una flecha. La mano queda vacía y la lanza queda clavada donde cae (`F` la recoge); en el agua honda se hunde.
+- **`K`, bloqueo (mantener):** mientras lo mantienes, sostienes el escudo en alto, delante del pecho, y cubre el frente (`K`+`H`: golpe de escudo); sin él paras con el arma, que aguanta la mitad del golpe y cansa más. La guardia no dura para siempre: sostenerla gasta aguante y cada golpe parado gasta más, según su fuerza. Sin aguante el brazo cede: la guardia cae, quedas un momento sin ella y no vuelve hasta recobrar el aliento. Con arma a distancia, `K` la baja.
+- **`L`, carga o patada:** con el escudo en el brazo, carga que empuja y tumba al primero que encuentra; sin él, patada (corriendo, con inercia).
+- **Objetivo:** `O` pasa al enemigo siguiente (`Mayús+O`, al anterior; también `Ctrl+E` y `Ctrl+Q`); también se elige con un clic o un toque. Un anillo dorado lo marca y su barra se resalta; los golpes van a él y las flechas lo buscan. Se pierde a 25 m o si muere.
+- **La espalda:** por detrás los enemigos solo te oyen (en sigilo o agachado casi nada). A menos de 2 m de la espalda de uno que no te vio (o aturdido) aparece una daga sobre él: `H` lo mata en silencio (solo lo oyen los que están a menos de 6 m) y `G` lo toma de rehén.
+- **Rehén:** te cubres con él; los suyos no se acercan y no disparan si los tapa (si disparan, fallan más). Vas lento y con una sola mano. `G` lo toma o lo suelta, `H` lo ejecuta y `J` lo empuja; un golpe fuerte te lo quita.
+- **Último aliento:** la primera vez que te quedas sin vida (por un golpe o por la sangre) caes de rodillas: nadie remata a quien está así, la vista se oscurece en los bordes y a los 10 s te levantas con un tercio de la vida, las heridas sin sangrar y, si la escolta está cerca, vendado. Mientras dura pegas un 35 % más fuerte, pero vas más lento, te cansas antes y ves como por un túnel. Se pasa al sanar (70 % de vida y de sangre). Si vuelves a quedarte sin vida antes de sanar, caes muerto: vuelves donde descansabas (el campamento o una vivienda de la tribu), tus huesos quedan donde caíste y la tribu pierde moral.
+- **Abatidos:** las mazas, las patadas, los escudos y las heridas que no son mortales tumban sin matar. El abatido despierta a los 30-90 s, herido, y huye a avisar a los suyos. Junto a él, `F` lo toma prisionero y `H` lo remata (a la tribu le importa: los compasivos y los devotos lo reprueban, los sanguinarios lo celebran).
+- **Además:** `B` vendar (a ti o a un compañero cercano) · `Mayús+V` encender la flecha junto a un fuego · `P` equipo · `I` inventario · `Tab` menú de acciones · `9` enemigos de prueba (`Shift+9` lobos, `Ctrl+9` culto, `Alt+9` arqueros, `Ctrl+Shift+9` jinetes).
+
+Pruebas: `--tecla k 30 200 --giro-camara 270 --vista cerca` (la guardia, de lado), `--aguante 0.01 --tecla k 21 400` (la guardia que se cansa y cae, hacia el cuadro 60), `--usar-casilla 5 20 --tecla j 40 60` (la lanza en alto y arrojada; con `--enemigos bandidos --objetivo`, a un bandido), `--usar-casilla 5 20 --tecla h 60 2` (la estocada) y `--ultimo-aliento rodillas|en_pie|muerte`.
+
+Combate montado: a caballo se golpea con el arma (`H`; mantener: pesado), con +0.9 m de alcance y la inercia del galope (hasta ×1.8); con lanza por encima de 6 m/s el golpe suele derribar; al galope arrollas a quien tengas delante. Los golpes enemigos a veces dan a tu montura y un derribo te tira del caballo. Los jinetes bandidos derribados pierden el caballo, que queda suelto para echarle el lazo.
+
+A caballo (v0.7.1):
+- **El rumbo:** el caballo va hacia donde lo llevas; el jinete puede girarse en la montura para apuntar.
+- **Lanza en ristre (`L` con una lanza):** al galope (desde 5 m/s), el primero que tengas delante recibe la carrera entera: hasta ×2,5 de daño, y casi siempre cae (un escudo que la para la frena). Un golpe por carga.
+- **Arco a caballo:** la carrera abre el tiro, y hacia atrás más: el **disparo parto**, alejándote al galope del que te persigue (con objetivo, `O`, apuntas solo; el aviso «¡Disparo parto!» sale si acierta). La monta (amuleto del caballo, tatuajes, joyas) y la puntería lo corrigen.
+- **El cansancio:** el galope gasta el aguante del caballo (unos 45 s); al paso y quieto se repone. Su barra reemplaza a la tuya bajo el minimapa. Agotado no galopa hasta recobrar el 35 %. Con hambre o sed se cansa antes y corre menos.
+- **Lo heredado:** cada caballo tiene su velocidad y su aguante (±25 %); al montar se ven («macho · velocidad +8 % · aguante +2 %»).
+- **Cría:** una hembra y un macho adultos de la tribu, bien comidos, en el campamento: la hembra queda preñada y a los 3 días nace la cría, que hereda el promedio de sus padres con algo de azar. A los 4 días es adulta (antes no se ensilla, ni da leche). La mula y el elefante no se crían. Los informes del guardián lo cuentan.
+- **Arqueros a caballo:** rodean a unos 24 m y tiran al galope; si te acercas a menos de 11 m, se alejan (tirando hacia atrás) y vuelven. Salen de las tribus rivales, con los jinetes y en la escolta de las caravanas.
+
+Pruebas: `--montado lanza|pesada|parto|agotado|trote|galope` (sigue derecho; `--montado quieto`, sin moverse, y con `--giro-camara 90` la cámara de lado, para ver la silla, al jinete y las patas del caballo), `--cria` (con `--minuto 29.9`: nace una cría al amanecer), `--enemigos arqueros_caballo`.
+
+Las armas de la estepa (v0.8.0):
+- **Arco simple y arco compuesto reflejo:** el simple es el de siempre (el del equipo inicial). El reflejo tira más fuerte y es corto: a caballo tira como a pie, también el disparo parto. La empuñadura del arco toma el reflejo si lo tienes.
+- **El arco reflejo, en tres etapas (L, Fabricar):** el alma de madera; el asta y el tendón, pegados con cola de hueso (huesos hervidos), que se cuelgan a secar 2 días en el acopio del campamento (el guardián avisa cuando están secos); y la cola de hueso y un tendón que lo terminan.
+- **Sable de la estepa:** a caballo corta limpio, suma toda la carrera y nunca se traba. Las demás armas aprovechan la mitad, y al galope el hacha, la espada, la daga o la maza a veces se traban: el próximo golpe tarda más. La **akinakes**, la espada corta de los escitas, es rápida en los combos.
+- **Lanza ligera y lanza pesada:** la ligera, a pie y a caballo. La pesada (4 m, a dos manos) solo sirve a caballo: en ristre (`L`) derriba casi siempre y rompe la formación, porque sigue en los que vienen detrás en la línea de la carga.
+- **Sagaris:** el de pico perfora la armadura (la para como a una flecha); el de martillo aturde. Los dos enganchan el escudo en el golpe y en el parry.
+- **Maza:** abate más de lo que mata, y en la cabeza el casco para la mitad.
+- **Daga de anillo:** en la mano torpe pega como en la buena. Con ella en la mano, las llaves son más firmes, el rehén no se te suelta con cualquier golpe y la ejecución silenciosa solo se oye a 3 m.
+- **Dónde se consiguen:**
+  - las forja el herrero: akinakes, sagaris, maza y lanza pesada en el horno de bronce; la daga de anillo, en el de acero;
+  - las venden las tribus (arco reflejo, sagaris, akinakes, daga de anillo y lanza pesada) y las aldeas (arco simple y maza);
+  - del botín: los arqueros dejan el arco simple, y los arqueros a caballo, el arco reflejo y la daga de anillo.
+
+La forja (v0.8.1):
+- **El hierro:** vetas a cielo abierto en el altiplano (rocas herrumbradas) y hierro de pantano en las orillas de los lagos del bosque y de los fiordos (barro rojizo). Al pasar a unos 20 m quedan marcadas en el mapa (`M`), y los exploradores también las marcan. `F` junto a una veta pica el mineral: 2 cada vez (1 en el pantano), a lo que llevas o al acopio. El herrero lo funde en el horno de acero: 3 de mineral y 2 de carbón dan un hierro.
+- **La forja móvil (fuelle y hogar):** la hace el herrero en el horno de acero (cuero, hierro y piedra). Sirve si está a mano: en los bolsillos, la mochila, las alforjas o la carreta cercanas, o en el acopio del campamento (en la migración, en la columna). Con ella, en cualquier sitio: puntas de flecha de hierro (6 por tanda; con leña y plumas, 8 flechas), cuchillos de hierro y sables de acero con una hoja comprada. Repara el metal como un horno (sigue haciendo falta un herrero y el metal).
+- **El taller del herrero (`L` → Obras):** solo en un campamento grande, de 8 personas o más, y con herrero; el menú dice cuántos viven allí. En el taller se forjan el sable de acero wootz y la lanza de punta de acero, y se templa.
+- **El temple:** del sable de acero, el sable wootz o la daga de anillo, con carbón. Si sale bien, filo duro y lomo flexible: pega un 15 % más. Si sale mal, el arma queda frágil: pega un 10 % más, pero puede quebrarse en el golpe (5 %; 12 % si te lo paran) y se pierde. Con un herrero en la tribu sale bien el 65 % de las veces, con dos el 80 %, y la destreza del clan suma (hasta el 95 %). La empuñadura del sable nunca toma uno frágil.
+- **El comercio:** las caravanas traen acero wootz y la capital vende hojas de sable de acero.
+
+Pruebas: `--ir veta|pantano`, `--ubicar taller` y `--forja`: la mochila grande con la forja móvil, hierro, carbón y un sable frágil empuñado. Pica la veta si estás junto a una (con `--ir veta`) y empieza las puntas de hierro; con `--enemigos`, el sable puede quebrarse.
+
+Ciudades y reinos (v0.9.0):
+- **Las ciudades crecen desde el centro:** en la capital, el palacio del rey o gran jefe (con su guardia y un escriba) y, alrededor, la fundición, el cuartel y la carpintería; después, los anillos de casas. Afuera, los campos con sus surcos y los corrales. El palacio y los barrios tienen el estilo de su región. Las aldeas tienen casas, campos y un corral. Con más gente aparecen más casas y más campos.
+- **Los campos siguen la estación:** brotes en primavera, verdes en verano, trigo dorado y después rastrojo con gavillas en otoño, tierra desnuda en invierno. De día, los labradores carpen entre los surcos. Los campos arrasados se ven negros hasta que los resiembran.
+- **Su economía, día a día:** cada asentamiento tiene gente, granero, tesoro, armería, soldados y mercenarios.
+  - Los campos dan según la estación (la cosecha, en otoño), la región y la suerte del año. Cada alma come una ración por día.
+  - Bien comidos y en paz, crecen; con hambre, la gente se va y crece el descontento.
+  - Los escribas cobran impuestos para el tesoro (la capital tiene más: cobra más). El tesoro paga los talleres de armas y a los soldados.
+  - Si sobra plata, contratan mercenarios, que acampan en tiendas junto a la puerta; si falta, se van.
+- **El mercado (`F`):** con el granero vacío, la comida vale más (hasta ×1,6); con la armería llena, las armas valen menos. Su tesoro paga lo que le vendes: una aldea pobre no te compra mucho. El grano que les vendes va a su granero. «La ciudad» muestra cómo está: gente, granero, cosecha, tesoro, escribas, armería y guarnición.
+- **Saquear sus campos (`F` en un campo):** te llevas el grano de las eras en sacos (12 en otoño; menos en las demás estaciones), y la tribu los come: un saco, diez raciones. La cosecha queda arrasada, sube su descontento y sale su guardia, de 2 a 6 soldados del reino con lanza, escudo de láminas y escamas. Los que caen se descuentan de su guarnición.
+  - Les queda rencor, que se olvida despacio. Con mucho rencor, no comercian contigo.
+  - Arrasados, sus campos no se pueden saquear de nuevo hasta la otra estación.
+  - Si la ciudad es del kanato, el kan se entera.
+- **El tributo:** la tribu rinde tributo al Kanato de Hierro. En su capital (la de la estepa), «Pagar el tributo» cuesta 4 de plata más 4 por cada integrante, una vez por estación, y sube la relación (+10). Si una estación pasa sin pagarlo, baja (−6), y lo cuenta el guardián del campamento inicial. Con la relación por el suelo, el kanato no comercia contigo.
+
+Pruebas: `--ir kanato|campos`, `--comerciar ciudad|campos` (con `--ir kanato`: la página de la ciudad o el saqueo de sus campos) y `--dron <m>`, la cámara lejos para ver una ciudad entera.
+
+Ejército y asedio (v0.9.1):
+- **El ejército de los reinos:** infantes pesados con pavés, lanza y escamas de hierro, en formación cerrada que marcha junta; soldados, arqueros y ballesteros detrás; carros de guerra por los flancos. Lo que sale depende de la guarnición y del tesoro, que paga la campaña: una ciudad pobre manda poco, y sin plata no manda nadie.
+  - **El pavés** para casi todas las flechas de frente: hay que flanquearlos. Con la mitad de sus filas caídas, la formación se rompe y cada uno pelea por su cuenta.
+  - **El carro de guerra** (dos caballos, conductor y arquero) vuela en el llano y se arrastra en la cuesta y en el agua. Hace pasadas: su arquero tira al acercarse y arrolla a quien se le cruza. Derribado, vuelca y sus caballos quedan sueltos.
+- **Las expediciones de castigo:** con la relación con el kanato en −40 (o con mucho rencor en una ciudad), sale un ejército contra tu campamento, si su tesoro lo paga. Si estás cerca lo ves llegar; si llega, saquea el acopio (comida, grano y plata) y se vuelve, y el enojo se calma. Si estás lejos, el guardián te lo cuenta.
+- **La guerra:** con la relación por el suelo o con mucho rencor, la ciudad cierra su mercado y sus puertas. La muralla corta el paso, y su guarnición sale a pelear cuando te acercas.
+- **El asedio:**
+  - se entra trepando (la trepa, `L`), por una escala de asedio (se hace a mano con troncos y cuerda; `F` la apoya en la muralla y `F` sube) o quemando una puerta con flechas encendidas o con la antorcha (`F`);
+  - un campamento de la tribu cerca de la ciudad la cerca: no entra grano. Las flechas encendidas que caen adentro queman su granero;
+  - «Exigir la rendición» (en el palacio, o hablando con la guardia de una puerta): se rinde sin soldados, sin grano o en revuelta. «Pagar la paz» la vuelve a abrir.
+- **La ciudad tomada** te paga tributo cada estación (al acopio del campamento inicial) y su fundición es tu taller: dentro de su muralla se forja y se templa como en el taller del herrero. Si tomas la capital del kanato, ya no le debes tributo.
+
+Pruebas: `--asedio puerta|trepa|escala|fuego|quemada|salida|rendicion|tomada` (la capital del kanato en guerra), `--asedio expedicion` (la expedición de castigo contra el campamento), `--asedio ejercito|carro` (un ejército en formación, o un carro, delante) y `--asedio partida` (lo de la partida de referencia).
+
+La vegetación (v0.9.2):
+- **Pasto, stipa, flores, helechos y juncos** alrededor del jugador, del color del suelo de su región y su estación: verdes en primavera (con tulipanes y lirios en la estepa), la stipa con sus plumas plateadas en verano, secos y ocres en otoño, aplastados en invierno, con los tallos secos asomando en la nieve. Los juncos crecen en las orillas, con su espiga parda; los helechos, en el bosque.
+- **El viento** los inclina y los mece en olas que cruzan el pasto; al pasar, a pie o a caballo, se apartan. No crecen en el agua honda, la roca, el lecho de los ríos, los pueblos y sus campos ni en los campamentos (pisoteados), y lo quemado reverdece de a poco.
+- En Android se dibujan más cerca (18 m en vez de 26) para que no pese.
+
+Pruebas: `--ir estepa --dia 10` (verano), `--dia 17` (otoño), `--dia 24` (invierno), `--ir meandro` (juncos) y `--montado lanza` (al galope por el pasto).
+
+Los modelos y sus animaciones (v0.9.3, hoy a mano):
+- **Del modelador al juego:** la malla sale de Canva AI o Hunyuan 3D (Higgsfield) hecha a mano y entra directa en la ruta canónica de su id en `assets/models/<categoria>/<sub>/<id>.glb`, con su fila en `assets/inventario.tsv`. No hay tuberías de descarga ni de scraping.
+- **Personas y animales** llevan su esqueleto y sus clips, registrados en `assets/animaciones.tsv`.
+- **`--ver <id>`** muestra un objeto del inventario de cerca, con el jugador al lado.
+- Guía: [assets/models/README.md](assets/models/README.md) y las skills `modelos` y `animaciones`.
+
+Los edificios de la edad del hierro (v0.10.0):
+- **Cada región, su arquitectura**: yurtas de fieltro y carretas-casa en la estepa (escitas y sakas); casas de postes con zarzo y paja en el bosque (Hallstatt y La Tène); piedra abajo y adobe arriba en el altiplano (Urartu); casas largas de turba en los fiordos; adobe con patio en el desierto (Bactria y Sogdiana).
+- **Las ciudades, las aldeas y las tribus** se arman con el kit: el palacio (la orda del kan sobre su tarima, la sala larga con escudos o la sala de columnas sobre su terraza), la fundición con su horno de cuba, el cuartel, la carpintería, las casas (las grandes en la capital), los graneros, el templo del fuego (desierto y altiplano) y las carretas. Cada tipo tiene cuatro variantes por región, y la guardia del palacio se para a los lados de su puerta.
+- **Más liviano:** lo de adentro, que no se ve, se rellena, y de lejos los edificios se dibujan con la mitad de detalle.
+
+Pruebas: `--edificios tipo[:region]` (casa, palacio, fundicion, cuartel, carpinteria, granero, templo o carreta: las cuatro variantes de cada región), `--ir plaza-<region>`, `--ir capital-<region>` y `--ir aldea-<region>` (con `--dron 40 --camara 0.85`, desde arriba).
+
+El mundo en seco (v0.10.1):
+- **Nada en el agua:** ningún pueblo, tribu, estructura o guarida queda sobre un lago o dentro de él (ni sobre un río, el canal o el mar), mirando toda su huella: la capital con su muralla, la aldea con sus casas, el corro de la tribu.
+- **Ni sobre el glaciar:** los pueblos y las tribus quedan por debajo de la nieve de todo el año. Tash-Dag, la capital del altiplano, ya no está sobre el hielo.
+- Lo que no cumplía se corre al lugar válido más cercano; el resto del mundo, sus nombres y las partidas guardadas quedan igual.
+- **Las reglas de ingeniería** estan en [AGENTS.md](AGENTS.md) (sección 5): ramas `feat/<milestone>` y PR, C11 que compile en Linux, Windows y Android, los archivos nuevos en `CMakeLists.txt`, sin bibliotecas nuevas y con el CI en verde antes de fusionar.
+
+La muralla, las ruinas y las obras con el kit (v0.10.2):
+- **La muralla de las capitales**, al estilo de su región: el terraplén con la empalizada en la estepa, el *murus gallicus* en el bosque, piedra con contrafuertes en el altiplano, piedra seca y turba en los fiordos, adobe sobre zócalo en el desierto, con sus torres.
+- **La puerta acodada:** delante de cada puerta, un antemuro cerrado de un costado. Se entra por la boca, a lo largo de la muralla, y se dobla hacia la puerta, bajo el adarve. El antemuro también corta el paso y las flechas; los enemigos y la guarnición lo rodean por el camino más corto.
+- **Las ruinas:** la fortaleza derruida (con la muralla de su región) y la ciudad enterrada del desierto salen del kit: lo alto cae primero, lo caído se amontona al pie y las cubre el pasto, el musgo o la arena.
+- **Las obras de la tribu** sin modelo se ven como son, a su medida: el refugio, la empalizada, el muro de piedra seca, los hornos, la atalaya, el corral, el taller del herrero, la tienda y la choza de fieltro, las casas, y lo que queda de ellas (escombros, cenizas, la yurta quemada).
+
+Pruebas: `--edificios` con muralla, torre, puerta, fortaleza, enterrada, refugio, empalizada, muro, horno, horno_fundicion, atalaya, corral, taller, tienda, escombros o cenizas; `--ver <id>` (una obra de cerca); `--asedio puerta` y `--asedio salida`.
+
+Una sola rama y más vida (v0.10.3):
+- **Las tres ramas, en una:** `main` tiene todo. La rama que el Codespace había subido sobre la base vieja de Cline se unió sin perder su historia, y su cambio se pasó al código actual.
+- **Más gente:** la capital arranca con 2500 a 3300 almas y la aldea con 300 a 450, con más tierra (4000 y 600); las casas y los campos crecen con ellas.
+- **Más árboles:** en el bosque, los fiordos, las faldas del altiplano y junto al agua de la estepa; y el doble alrededor del campamento.
+- **Más pasto:** el pasto, la stipa, las flores, los helechos y los juncos crecen más tupidos (hasta dos matas por m²), y en la PC se ven hasta 39 m (en Android, 18 m, para no perder cuadros).
+
+Las casas y los campos por persona (v0.10.4 y v0.10.7):
+- **Más casas y campos a la vista** con la misma gente: cada casa aloja 110 almas en la capital y 45 en la aldea (antes 150 y 70), y cada campo alimenta a 180 y 40 (antes 250 y 80). Los números están en `src/sim/city.h` (`CITY_MAX_ALMAS_*`).
+
+El objetivo con Ctrl+Q y Ctrl+E (v0.10.5): en combate, `Ctrl+Q` pasa al enemigo anterior y `Ctrl+E` al siguiente, además de `Tab` y `Mayús+Tab` (desde la v0.12.0, `O` y `Mayús+O`). La v0.10.6 no cambió el juego (solo la documentación de la tubería de modelos de la v0.9.3).
+
+Personajes con equipamiento, sin conectar (v0.10.8): `src/entities/` tiene la base de un sistema de personajes 3D con piezas de armadura en los huesos y texturas por material. Nada del juego lo usa todavía: espera los cuerpos riggeados y los modelos de cada pieza (ver `docs/ARQUITECTURA.md`).
+
+Las 67 personas de la estepa (v0.18.0), la fase 3 de [docs/PLAN_BIBLIOTECAS_Y_MONTURA.md](docs/PLAN_BIBLIOTECAS_Y_MONTURA.md):
+- **Cada NPC, una persona:** la tropa y los enemigos ya no llevan el cuerpo de su clase, sino una de las 67 personas de
+  `IMPORTED/CHARACTERS` (en `arte/fuentes/personajes`). Se elige por el oficio, el sexo y la región de donde sale
+  (`gente_cuerpo`, `src/sim/gente.c`): la gente del desierto y la de los glaciares del altiplano tienen las suyas; los
+  comerciantes quedan para las caravanas y los legendarios, para más adelante. Cada uno lleva siempre la misma, con sus
+  colores (`src/sim/gente_capas.inc`).
+- **La malla, tal cual:** cada persona conserva los triángulos de su malla de Hunyuan3D. `tools/modelos/personajes.py`
+  le pone el esqueleto del maniquí a su medida y sus pesos, y el juego la mueve con los clips de su clase.
+- **La textura por partes:** la imagen de frente, pixelada y como pinceladas, y la espalda de las hojas que pasó el
+  usuario. Lo que no se ve en ninguna lleva el color de lo visto de la misma pieza a la misma altura.
+- **Nada encima:** las NPC no llevan casco, coraza, botas ni aljaba, solo lo que empuñan al pelear
+  (`ga_draw_wielded`). El equipo por partes queda para el jugador.
+- **Lo que cuelga sigue al cuerpo:** los mantos, los caftanes y las túnicas se mueven con la cadera y las piernas (el
+  ruedo salía volando al lanzar la lanza), y los triángulos sueltos de la mano a la cadera o al otro brazo quedan sin
+  área.
+
+Pruebas: `--ver personaje.gente.p05 --patron empunado` (o `guardado`): una persona animada con los clips de su clase, de
+frente y de espaldas. `--enemigos bandidos`: una banda delante del jugador, cada uno con su persona y sus colores.
+
+La montura que anda, las ovejas y la liebre (v0.17.5), con el plan en [docs/PLAN_BIBLIOTECAS_Y_MONTURA.md](docs/PLAN_BIBLIOTECAS_Y_MONTURA.md):
+- **La marcha de la montura:** antes se deslizaba con el clip de quieta, porque nadie le medía la velocidad. Ahora la
+  mide al seguirte (`mount_follow`, `src/sim/riding.h`) y anda con el clip que le toca. El caballo multiplica tu paso
+  por 2,4: con sigilo trota (unos 4 m/s), con W galopa (de 8 a 10) y corriendo va al galope tendido (de 17 a 20).
+- **Los cascos no patinan:** el clip se acelera con la velocidad, hasta el doble. La velocidad natural de cada marcha
+  sale del caballo de referencia, por el avance de sus cascos: 0,75, 1 y 2,4 altos por segundo al paso, al trote y al
+  galope. Al galope tendido todavía resbalan un poco; para eso haría falta un clip de zancada más larga.
+- **El jinete sube y baja con el lomo** en cada marcha, y los jinetes enemigos acompasan su caballo igual.
+- **Las ovejas:** una especie nueva, el rebaño del campamento junto a las cabras. Se esquilan (dan lana), se ordeñan y
+  dan carne. Son dos modelos, con cuernos y sin ellos, de `IMPORTED/Better animals/Modelos/27_11`.
+- **Cada animal, su pelaje:** las ovejas son crema, crema clara, grises, pardas o negras, como en la foto de referencia.
+  El color va por capas de la malla (el vellón, la cara, las mejillas, las patas y los cuernos) y el juego las pinta
+  con el pelaje de cada una (`src/sim/coats.h`). La liebre es parda en verano y blanca con nieve.
+- **La liebre salta:** se sienta en cuclillas (las patas traseras dobladas y el pie entero en el suelo), empuja, vuela,
+  cae sobre las manos y se vuelve a sentar. El salto mide siempre lo mismo; si va despacio, se queda más tiempo
+  sentada (`anim_hop_frame`, `src/sim/anim_index.h`). Al huir galopa a saltos largos. Sus clips salen de poses
+  (`LIEBRE_POSES` en `tools/modelos/rigs.py`), sobre el esqueleto de la hiena, y ningún pie atraviesa el suelo.
+- **Los dedos ya no siguen al hombro:** `rigs.py` daba a las puntas de los dedos largos los pesos del brazo, porque
+  quedaban fuera del radio de la pata. Ahora son de su pata. Y las piezas que la reducción separó de la malla (los dedos
+  del perro pastor, trozos de las patas de la vaca) se mueven pegadas a su pata en vez de flotar al lado. Con eso se
+  rehicieron el perro pastor, la vaca, el burro 2, la gacela y tres de los caballos.
+
+Pruebas: `--montado trote|agotado|galope --giro-camara 90 --vista media` (de lado: con sigilo, sin correr y al galope
+tendido). `--secuencia 8 2` con `--screenshot` guarda además ocho fotos antes de la final, una cada dos cuadros
+(`<foto>_00.png`...), para ver las patas cambiar. Al terminar, la captura dice el clip y la velocidad de la montura
+(«Montura: galopar a 17.31 m/s»). `--liebre paso|galope --vista media`: una liebre cruza de lado delante de la cámara,
+saltando o huyendo (con `--dia 10`, de verano).
+
+Los arreglos del combate (v0.17.4): lo que el usuario pidió arreglar antes de seguir.
+- **El odre:** su casilla lo llena frente al agua, un pozo o un recipiente con agua a mano (el acopio, la carreta, las
+  alforjas), y `F` sobre un odre en el suelo lo guarda en la mochila (antes quedaba en la mano, para lanzarlo).
+- **La guardia (`K`):** mientras la mantienes, el escudo en alto delante del pecho, de frente. Cansa: sostenerla gasta
+  aguante y cada golpe parado más, según su fuerza; sin aguante el brazo cede, la guardia cae y `K` queda en gris
+  hasta recobrar el aliento.
+- **La lanza ligera, aparte del escudo:** es su propia casilla (la 5) y va en la mano derecha sin tocar el escudo (la 2).
+  Golpea de punta, también el golpe pesado, y perfora la armadura. `J` la arroja: mantener la pone en alto sobre el
+  hombro y apunta; soltar la lanza. Queda clavada donde cae y `F` la recoge.
+- **El último aliento:** la primera vez que te quedas sin vida caes de rodillas 10 s; te levantas pegando más fuerte,
+  más lento, cansándote antes y con la vista en túnel hasta sanar. Si caes otra vez antes, mueres.
+- **Las poses de las armas,** con el reposo de cada cuerpo: la lanza apunta adelante y el escudo mira al frente (antes
+  se torcían hasta 30 grados). Una página nueva del instructivo lo explica todo.
+
+Pruebas: las del apartado del combate (más arriba: `--aguante`, `--ultimo-aliento`, `--usar-casilla 5 20 --tecla j 40 60`).
+
+Los animales de *Better animals* y el jinete en la silla (v0.17.3): las mallas y los rigs que subió el usuario a
+`IMPORTED/Better animals/Modelos`, y su referencia del jinete (`IMPORTED/References 3d`).
+- **17 modelos nuevos:** los cuatro caballos, los dos burros, el camello bactriano, el dromedario, el elefante, el buey,
+  la vaca, el perro pastor, el lobo, el oso, la hiena, el zorro y la gacela (`arte/fuentes/animales/mejores`). Cada uno
+  lleva el esqueleto y los clips del caballo o de la hiena de referencia (`arte/fuentes/animales/rigs`), llevados a su
+  cuerpo (`tools/modelos/rigs.py`).
+- **Pastar:** el cuello baja hasta que la boca toca el suelo, sin abrir las patas de adelante.
+- **La silla de montar:** la de la referencia, con sus estribos. Va donde la referencia la pone: a un 64 % del camino
+  de las patas de atrás a las de adelante (`tools/modelos/jinete.py`). Cada montura lleva su hueso `asiento`; en el
+  camello bactriano, entre las gibas.
+- **El jinete, sentado en ella:**
+  - la pelvis en el asiento, que sube y baja con el lomo en cada clip;
+  - los pies en los estribos y las manos adelante, en las riendas;
+  - la cámara sigue la altura del asiento (en el elefante, más arriba).
+- **Los jinetes bandidos, también:** montan el caballo estepario con su silla (antes, uno de cápsulas), al paso, al
+  trote o al galope según su velocidad, y van sentados como el jugador.
+
+Pruebas: `--montado quieto --giro-camara 90` (quieto y de lado) y `--enemigos jinetes`.
+
+Los cascos donde los colocó el usuario (v0.17.2): siete cascos, colocados a mano sobre el cuerpo
+(`IMPORTED/References 3d`, pasados a `arte/fuentes/patron/cascos_colocados.glb`), van en el juego en el lugar exacto
+(`tools/modelos/patron.py`; el patrón y los pasos para un casco nuevo, en `assets/models/README.md`, «Cascos»).
+- **El patrón de los colocados:**
+  - derechos (solo dos, inclinados 5°);
+  - el alto y el ancho a la misma escala, y el fondo estirado de 0 a 25 % para que el hueco de la banda quede parejo;
+  - apoyados en la cabeza: la piel entra de 1 a 4,5 mm en el grosor del casco y nunca asoma;
+  - el borde de adelante, de 4 a 8 mm sobre las cejas.
+- **Sin referencia, la regla:** el casco del culto se calza con ese patrón:
+  - de frente por su simetría;
+  - el fondo estirado hasta que la banda quede pareja;
+  - el borde 6 mm sobre las cejas;
+  - la escala menor con la que se apoya.
+- **En cada cuerpo:** la mujer, el gigante y el protagonista llevan el casco escalado según los ejes de su cabeza
+  (fondo, alto y ancho), con el mismo apoyo que en el cuerpo común (`GEAR_HEAD` y `GEAR_HELMET_FIT`). Lo verifica
+  `patron.py cascos`.
+- **Los triángulos justos:** de 1.400 (el bronce) a 3.400 (el culto), el mínimo con el que el casco no pierde su forma
+  ni sus detalles.
+
+El equipo de los humanoides (v0.17.1): el del patrón que armó el usuario (`arte/fuentes/patron`), puesto en el
+jugador, la tropa y los enemigos por `tools/modelos/patron.py` (el detalle, en `assets/models/README.md`).
+- **Lo que se lleva puesto:** las corazas y las botas se mueven con el cuerpo (sus huesos y sus pesos, una versión
+  para cada cuerpo: el común, la mujer, el gigante y el protagonista), a 5 mm de la piel como mínimo. El casco, las
+  armas, los escudos, la aljaba y la antorcha siguen a su hueso: guardados (el escudo, la aljaba y el arco a la
+  espalda; el sable y la daga al costado) o en la mano (el escudo, en el antebrazo).
+- **Los cascos, en la cabeza:** apoyados en el cráneo y no en el aire, derechos, con el borde de adelante justo
+  arriba de las cejas y a 2 a 5 mm de la cabeza, sin que el cráneo asome, en los cuatro cuerpos (cada casco, a su
+  escala en cada cabeza). Con 1.800 triángulos (el del padre, 2.400): la banda de la frente, los nervios con
+  remaches, el águila, las carrilleras caladas y el rollo de piel del gorro de fieltro, que ahora va derecho.
+- **La luz de los modelos:** un shader (GLSL 330 y ES 100, con respaldo sin shader) ilumina a las personas, los
+  animales y su equipo con el cielo, el suelo y el sol de cada momento, con las normales siguiendo a la piel.
+- **Más triángulos y sin manchas:** los cuerpos, de 2.400 a 4.000 triángulos (el común y la mujer 2.400, el gigante
+  3.000, el protagonista 4.000), y el equipo con los suyos, sin agujeros ni púas; las texturas, sin manchas claras ni
+  triángulos negros; el oso polar, centrado.
+- Para verlo: `--ver armadura.casco.<nombre> --desde frente` (o `tres_cuartos`, `lado`, `atras`; `--cuerpo <id>`
+  para otro cuerpo) y `--ver personaje.base.cuerpo_comun --patron guardado` (o `empunado`).
+
+El mar y las transiciones (v0.17.0):
+- **El nivel del mar, en todo el mundo:** el mar llega a todo lo que queda bajo el nivel del mar y se alcanza desde mar
+  abierto; una cuenca bajo el nivel del mar que el relieve aísla queda seca. El canal del bosque entra al mar a su
+  nivel, sin escalón ni zanja seca. Bajo el nivel del mar no nace nada de tierra (ni árboles, ni rocas, ni el decorado,
+  ni los animales que no nadan): bajo el agua, lo del fondo; en una cuenca seca, juncos.
+- **El arrecife y el mar hondo:** junto a la playa de los fiordos, el agua es clara y deja ver el pasto marino (hasta
+  4,5 m de hondo) y las algas (hasta 7 m), que se mecen con la resaca; más allá, el mar se oscurece como una niebla y
+  no deja ver el fondo.
+- **Hacia el desierto, todo seco:** donde el desierto ya pesa, el pasto, las hierbas, las matas y el suelo están secos
+  todo el año, sin flores ni helechos, y los árboles, secos o muertos (junto al agua no: los oasis siguen verdes).
+- **Hacia el bosque, en manchas:** bosquecillos que entran en la estepa y claros que entran en el bosque, en una franja
+  más ancha.
+- Para verlo: `--ir arrecife`, `--ir linde-bosque`, `--ir linde-desierto` y `--ir bosque-seco` (`docs/MUNDO.md`).
+
+El sonido (v0.16.0): sin música, el ambiente natural y lo que suena en cada lugar del mapa.
+- **El ambiente, en bucle:** el viento (más en lo abierto y con viento fuerte; el bosque lo frena), el bosque de día y
+  de noche, la lluvia, la tormenta, el río, la cascada, el mar, la cueva y el fuego. Cuánto suena cada uno lo decide
+  `amb_mix` (`src/sim/sonido.c`, con sus pruebas) según dónde está el jugador y qué tiempo hace: el río que corre (ni
+  seco ni helado; el de poca agua, más bajo), el pie de la cascada, el mar sin helar, la fogata, la hoguera o la
+  antorcha más cercanas, el bosque o el campo abierto, la hora y el clima. Adentro de una cueva, solo la cueva y sus
+  fuegos. El río, la cascada y el mar suenan del lado en que están.
+- **Lo que pasa:** los pasos al ritmo de la animación, según lo que se pisa (tierra, piedra, agua o madera de un
+  puente) y más bajos en sigilo; las brazadas al nadar; aves de día y sin lluvia (pájaros y grajillas en el bosque,
+  cuervos en lo abierto); los golpes (el arma que corta el aire, la que da, la que paran, el escudo, el puño, la
+  patada, el parry), el arco y la flecha que se clava, y el quejido del jugador. Con la distancia bajan y suenan del
+  lado en que pasan (`src/game/audio_game.c`).
+- **El volumen,** en el menú del título y en el de pausa (el ícono del altavoz): 0, 25, 50, 75 o 100 %, guardado en
+  `ajustes.txt`. Sin dispositivo de audio, el juego sigue en silencio.
+- **Los sonidos,** elegidos de los paquetes subidos a `IMPORTED/Sound/SFX` (los de origen, en `arte/fuentes/sonidos`) y convertidos por `tools/sonido/sonidos.py`
+  (mono, 22 050 Hz, Vorbis, nivelados, y los bucles sin costura): 55 archivos, 2,2 MB en `assets/sonidos`, con sus
+  créditos en `assets/sonidos/CREDITOS.md`.
+
+Las animaciones de la Universal Animation Library y el cuerpo de mujer (v0.15.11):
+- **UAL1 y UAL2 de Quaternius** (CC0, `IMPORTED/Humanoid/Animaciones`), llevadas al esqueleto del juego como el paso
+  y la carrera de la v0.15.8 (`--ual` y `DE_UAL` en `tools/modelos/humanoide.py`), para los clips que tenían uno
+  prestado: llevar (Walk_Carry), hablar (Idle_Talking), lanzar, el lazo y la trepa (OverhandThrow), forjar
+  (TreeChopping), la estocada de lanza (Sword_Dash, antes un puñetazo), el remate del combo (Sword_Regular_C),
+  construir, agacharse a trabajar y curar (Fixing_Kneeling, solo la parte de rodillas), encender, ensillar y cocinar
+  (Interact).
+- **El cuerpo de mujer** (`personaje.base.cuerpo_mujer`, 1,60 m): el maniquí femenino de UAL2, con los pesos de su rig
+  y su reposo, su paso y su carrera de la misma biblioteca. Las mujeres de la tribu lo llevan: las que tienen nombre
+  de mujer (`troop_name_is_woman` en `src/sim/troop.c`, con su prueba: Borte, Temulun, Altani, Khulan...); los
+  grandes guerreros, el gigante.
+- **Los GLB, un cuarto más livianos:** los canales de un clip comparten sus tiempos (el protagonista, de 2,0 a 1,6 MB).
+
+Los animales que faltaban (v0.15.10):
+- **Doce cuadrúpedos más,** los de `arte/modelos/para_riggear` (`tools/modelos/animales.py --para-riggear`): el caballo
+  estepario y sus dos variantes, el caballo de guerra, el lobo y su variante, la vaca, el coyote, el jabalí, el oso
+  polar, el perro salvaje y el tigre, con su esqueleto y los clips que les tocan (`assets/animaciones.tsv`).
+- **Rehechos en vóxeles** (`en_voxeles`): con tan pocas caras las patas no se doblaban (al galopar salían aletas). En
+  la vaca, los caballos estepario y de guerra, el jabalí y el lobo, la hoja de tres vistas traía las patas de atrás
+  escalonadas y el volumen de las dos vistas las cruzó en cuatro: quedan las de más volumen. Las patas de un lado,
+  separadas de las del otro (el tigre las traía pegadas). El color, el de su textura.
+- **Pastar, en todos:** la cabeza baja casi vertical (no 25° más que el cuello: la del caballo quedaba mirando al
+  pecho), y el lomo, la cruz y las gibas, detrás de donde arranca el cuello, no se mueven con él (`clips` y `pesos`).
+
+Los golpes sin astillas (v0.15.9):
+- **El cuerpo, cerrado:** la reducción a su tope de triángulos ya no quita los lados largos (los de un muslo o un
+  antebrazo, hasta un quinto del alto), solo los puentes de una punta del cuerpo a otra (más de un tercio), ni deja
+  restos sueltos. Antes, el cuerpo riggeado quedaba con agujeros y el antebrazo, en tiras que en los golpes se veían
+  como astillas en la mano (y en las pantorrillas). Los tres cuerpos, sin bordes abiertos y en una sola pieza.
+- **Las articulaciones del maniquí,** en las del esqueleto de la malla (estaban a 11–15 cm): la piel gira alrededor
+  de donde se pintaron sus pesos (`reducir` y `armar` en `tools/modelos/humanoide.py`).
+
+El cuerpo humano riggeado (v0.15.8):
+- **La malla nueva** (`IMPORTED/Humanoid/rigged-model.glb`, ya riggeada con un esqueleto de 22 huesos de Mixamo) es el
+  cuerpo común, el del protagonista y el del gigante.
+- **Sus pesos**, los del rig y no los automáticos: cada vértice de la malla reducida toma los del más cercano de la
+  original, llevados a los huesos del maniquí (`MIXAMO` en `tools/modelos/humanoide.py`).
+- **Sus animaciones** de reposo, caminar y correr (Idle, Walk y Sprint), llevadas a los huesos del maniquí: cada
+  hueso gira en el mundo lo mismo que su par de Mixamo desde la pose T, y la pelvis sube y baja sin avanzar
+  (`de_la_malla`). Las otras 69 (los ataques, el escudo, la patada, la monta, el nado...), las de la biblioteca.
+
+Los animales, con su cuerpo y sus animaciones (v0.15.7):
+- **Veinte modelos** de `IMPORTED/Animals/Models`, revisados en una ficha numerada y puestos en su lugar: el leopardo
+  de las nieves, el íbice (y una variante), la hiena, el puma, el ciervo y la cierva, el camello bactriano (y una
+  variante), el dromedario, el yak, la cabra, el buey, la gacela, la mula, el zorro, el reno (salvaje y de tiro), el
+  elefante de guerra, el oso y el perro pastor. Antes, los animales eran cápsulas.
+- **La malla:** sin las piezas sueltas de la reconstrucción, alisada y reducida a su tope de triángulos, de frente a +X
+  y a la medida del inventario. **El color**, el de la imagen de referencia de la que salió cada uno, proyectada de
+  costado (el leopardo trae su textura; el oso y el perro, sin imagen, uno liso).
+- **El esqueleto**, donde está cada parte en la malla (las cuatro patas bajo el vientre, la columna, el cuello, la
+  cabeza con sus cuernos o astas y la cola), con pesos automáticos, y **los clips** del rig cuadrupedo que le tocan
+  (caminar, trotar, galopar, pastar, acechar, comer_presa, atacar, morir...), armados con poses:
+  `tools/modelos/animales.py`.
+- **En el juego:** cada animal empieza su clip desde el principio (el ataque, entero; muerto, cae una vez y queda), y
+  la mitad de los íbices y de los camellos bactrianos lleva la variante (`animal_item` en `fauna_game.c`).
+
+Las animaciones de las personas, revisadas (v0.15.6):
+- **El frente:** el cuerpo estándar miraba a su derecha al caminar; ahora mira hacia donde va (los modelos animados,
+  como todos, miran a +X: el juego los dibuja girados `yaw - PI/2`).
+- **El ritmo:** los clips iban a la mitad de su velocidad (raylib muestrea los GLB cada 17 ms y el juego los leía a
+  30 cuadros por segundo).
+- **Los golpes completos:** cada personaje lleva el arranque de su clip (`AnimTrack`): un ataque, una patada o una carga
+  empiezan en su primer cuadro y, si no se repiten (`anim_loops`, la columna bucle de `assets/animaciones.tsv`), quedan
+  en el último (morir ya no se repite). Un golpe (`anim_is_stroke`) se acelera o se frena para caber entero en lo que
+  el juego le da: 0,4 s el tajo del jugador, la guardia y el tajo de un enemigo; los clips duran de 0,5 a 2 s.
+- **Las animaciones que faltaban:** la patada (de la guardia, la rodilla arriba y la pierna extendida al frente), el
+  jinete a horcajadas y la caída, armadas con poses en `tools/modelos/humanoide.py`.
+
+El cuerpo gigante y las cuevas y ruinas en el mapa (v0.15.5):
+- **El cuerpo gigante:** los grandes guerreros de la tropa (`personaje.base.cuerpo_gigante`, de 2,3 m) llevan el mismo
+  cuerpo, con su esqueleto y sus animaciones (1430 triángulos, `tools/modelos/humanoide.py`).
+- **El mapa (F5 o Ctrl+M):** muestra las guaridas y cuevas (conos rojos, más grandes que antes), las ruinas (pardas) y las
+  estructuras en uso (grises), con una leyenda. Antes las ruinas no se dibujaban y las cuevas apenas se veían.
+
+El cuerpo humano estándar (v0.15.4):
+- **Un cuerpo con esqueleto y animaciones** para el jugador (`personaje.narrativo.protagonista`), la tropa y los NPC
+  sin modelo propio (`personaje.base.cuerpo_comun`). Sale de `IMPORTED/Humanoid` (hoy, `arte/fuentes/humanoide`):
+  la malla en pose T (`sample_*.glb`) y el esqueleto con sus 50 clips (`exported-model.glb`), unidos con
+  `tools/modelos/humanoide.py` (pesos automáticos, 1112 y 1968 triángulos, los clips con los nombres del juego).
+- **Lo que se lleva** va en los huesos de las manos: el arma en la derecha, el escudo en el antebrazo izquierdo.
+- **La tropa y los enemigos**, el mismo maniquí teñido del color de su oficio o de su bando.
+
+Las transiciones entre regiones, el suelo del bosque y el árbol viejo derecho (v0.15.3):
+- **Las hierbas, los pastos y las matas se atraviesan:** la hierba alta, las matas del campamento y el arbusto seco ya
+  no chocan; chocan los troncos, las rocas y las obras.
+- **Las transiciones entre regiones:** el suelo, la vegetación, las rocas y el decorado pasan de la estepa a las
+  regiones de afuera en unos 520 m (eran 140), con lenguas de una región que entran en la otra; entre las de afuera,
+  11° a cada lado (eran 7°). El relieve, el agua y los lugares siguen igual (`world_region_weights_soft`).
+- **El suelo del bosque:** hasta 16 hongos, ramas y raíces por trozo (eran 5), con el triple de chance al pie de cada
+  árbol; los hongos, en corros de dos a cuatro.
+- **El árbol viejo:** el eje de su tronco tortuoso, vertical (estaba inclinado unos 33°).
+
+Las rocas de cada región, la estepa de pasto y el campamento que choca (v0.15.2):
+- **Las rocas:** cinco variantes, una por región. En la estepa, piedra gris con liquen seco; en el bosque, gris oscura
+  con musgo; en el altiplano, gris fría con nieve; en los fiordos, pizarra oscura con liquen; en el desierto, arenisca
+  ocre con vetas y polvo de arena.
+- **El árbol viejo:** estaba invertido; ahora tiene las raíces gruesas abajo, 70 cm metidas en el suelo.
+- **La estepa:** un tercio de los árboles de antes, con predominio de las hierbas y los pastos. Las rocas, pocas, salvo
+  cerca de los ríos y los lagos.
+- **El campamento:** sus pinos, sus yurtas, el fogón y sus cosas ya no se atraviesan.
+
+Las rocas que se trepan y la vegetación por suelo (v0.15.1):
+- **Las rocas:** las 15 rocas, crestas, acantilados y colinas de OpenGameArt están cerradas por todos lados y llevan
+  bloques de vóxeles (`tools/modelos/rocas_oga.py`), con el tono de la región donde están. Se caminan: un paso de
+  hasta 50 cm se sube andando; más alto, solo saltando, si al saltar se alcanza el borde (hasta 1,9 m sobre los pies).
+- **La vegetación:** en la estepa predominan el pasto, las hierbas y los arbustos chicos, y los árboles aumentan de
+  forma exponencial hacia el bosque y las colinas de los fiordos. En el desierto, el suelo de arcilla (agrietado)
+  tiene algunos árboles y arbustos secos y pasto seco; en la arena son muy raros.
+- **Los árboles:** el gran árbol seco está de pie (estaba tumbado), los sauces no pierden la hoja en invierno, y los
+  pinos y los demás árboles chocan.
+
+El decorado, las cuencas, los puentes y las colisiones (v0.15.0):
+- **El decorado de OpenGameArt:** 41 modelos del paquete *FREE Remastered Meadows* (EmacEArt, CC0), con el color y la
+  escala del juego, sembrados con normas: crestas de roca en el altiplano y los fiordos, rocas, colinas, acantilados,
+  árboles y arbustos por región, hongos, ramas y raíces al pie de los árboles del bosque, cercas, carros, bancos y
+  barriles en las afueras de los pueblos, un corral junto a los campamentos, restos alrededor de las ruinas y muelles
+  en la orilla de lagos y del mar.
+- **Los lagos:** la cuenca contiene su agua, con una orilla que sale del agua y el fondo de grava de los ríos; el agua
+  ya no cuelga sobre el suelo de afuera ni deja huecos en el borde.
+- **Los puentes:** cruzan el arroyo de orilla alta a orilla alta, con las dos puntas en tierra y el tablero de 1,8 a
+  8 m sobre el agua. Se caminan: sobre el puente y los muelles no se nada.
+- **Las colisiones:** los troncos, las rocas, el decorado, los edificios, las ruinas y las formaciones de voxeles ya
+  no se atraviesan; contra una pared, el jugador se desliza.
+- **El cuerpo de la tropa:** vuelve a ser el cuerpo animado (un cuerpo base sin esqueleto la mostraba quieta).
+- **El niño,** a la medida de su cuerpo base.
+
+Las partidas de antes cargan igual: los lugares siguen donde estaban.
+
+La estepa más tupida y más ruinas (v0.14.7):
+- **La estepa:** más pasto, stipa, hierbas y flores (unas 3,4 matas por m², eran 2,5); el pasto se ve hasta 48 m (24 m
+  en Android; eran 39 y 18), y a lo lejos van menos matas pero más anchas. Los arbustos crecen en manchas, tupidas en
+  unas y ralas entre ellas, y en la llanura hay bosquecillos de pinos.
+- **Las ruinas:** en cada mundo hay 26 fortalezas derruidas, en todas las regiones (eran 14), y 6 ciudades enterradas
+  en el desierto (eran 2). Van al final de la lista de sitios, con su propio azar: en las partidas viejas, lo que ya
+  estaba queda igual, y las nuevas aparecen para descubrir.
+
+Lo lejano en Android (v0.14.6): en muchos teléfonos (con GPU Mali o PowerVR), lo que estaba lejos del campamento se
+deformaba o no se veía: las personas, el decorado de las bocas de las cuevas, las llamas y el terreno; en la orilla del
+mundo, ni el jugador. El shader por defecto de raylib para OpenGL ES 2 hacía las cuentas de cada vértice en `mediump`,
+que en esos teléfonos es de 16 bits; ahora van en `highp` (lo cambia `CMakeLists.txt` al configurar), y también las del
+agua.
+
+Las bocas de las cuevas como sus referencias (v0.14.5), con otras 20 imágenes de Perchance del usuario (cuatro por tipo;
+el detalle, en [docs/PLAN_TACTICO_Y_CUEVAS.md](docs/PLAN_TACTICO_Y_CUEVAS.md#b1--la-boca-y-la-planta)):
+- **La roca:** un montículo de peñascos de distinto tono, con la grieta oscura entre uno y otro, liquen y pasto encima;
+  la de una tribu, de piedra ocre. Las antorchas, con las llamas de los fogones.
+- **La guarida de fieras:** cráneos con cuernos, huesos y piedras sueltas.
+- **La cueva abandonada:** el arco de dovelas de la fachada, con una caída, musgo y las losas rotas del frente.
+- **El refugio de forajidos:** estacadas de palos aguzados a los dos lados, cajas, un tonel y un camino de tierra.
+- **El refugio de una tribu:** el sol rojo con sus rayos, la tela colgada de una vara, vasijas y un camino de piedras.
+- **El almacén del imperio:** un pórtico con su arco y un balcón con columnas y baranda, la plataforma con escalones,
+  una plaza de losas y los estandartes en sus mástiles.
+
+Las cuevas como sus referencias (v0.14.4), con las 20 imágenes de Perchance del usuario (cuatro por tipo; lo que se
+tomó, en [docs/PLAN_CUEVAS_GRANDES.md](docs/PLAN_CUEVAS_GRANDES.md#lo-que-se-tomó-de-las-referencias-de-perchance)):
+- **En todas:** la roca en facetas, como el low poly de las imágenes, y el decorado con sombra en cada cara (antes, de un
+  solo color). En las cuevas frías, el fuego alumbra más blanco y la roca sigue de su color.
+- **La guarida de fieras:** el lago oscuro con el reflejo de la luz que baja, rayos fríos y enredaderas en el agujero,
+  y las columnas y los racimos de calcita azulada.
+- **La cueva abandonada:** rayos verdes de bordes suaves, columnas talladas en pie o rotas, con musgo y un tambor caído,
+  y musgo sobre los bloques del derrumbe.
+- **El refugio de forajidos:** marcos de madera contra la roca, antorchas de pared que la alumbran, jergones claros
+  sobre bastidores bajos y palotes y monigotes al carbón más grandes.
+- **El refugio de una tribu:** más luz y una bruma dorada, el friso grande de ciervos y cazadores con manos rojas, el
+  fogón con su anillo alto de piedras, tapices de fieltro y postes pintados del suelo a la bóveda.
+- **El almacén del imperio:** piedra gris en vez de parda, columnas sueltas y adosadas de sillares, braseros que
+  alumbran cerca y el óculo con su anillo de piedra.
+- **Con `--cueva tipo:lugar`**, también `columna_rota`, `marco`, `antorcha_pared`, `tapiz` y `poste`.
+
+Las cuevas por dentro, según quién vive en ellas (v0.14.3), con el plan de [docs/PLAN_CUEVAS_GRANDES.md](docs/PLAN_CUEVAS_GRANDES.md#1b-el-plan-de-cada-tipo-v0143-hecho):
+- **Cada tipo tiene su forma, su roca, su luz y su decorado**, armados con el orden de WorldClaw (el plan, la forma, lo
+  de cada sala y la revisión mirando capturas):
+  - **la guarida de fieras:** caliza gris azulada y mojada, con entrantes; en la Cisterna, un lago oscuro, columnas
+    naturales y racimos de estalactitas y estalagmitas; huesos y hongos que brillan en lo oscuro; una bruma azul;
+  - **la cueva abandonada:** roca con grietas y musgo y una niebla verde; la luz del día entra por un agujero de la
+    bóveda sobre el derrumbe; escombro, cajas rotas y columnas caídas;
+  - **el refugio de forajidos:** roca picada a mano y tiznada arriba; jergones alrededor del fuego, cajas, sacos y
+    puntales; rayas de conteo al carbón en la pared;
+  - **el refugio de una tribu:** roca ocre gastada y tierra roja; alfombras de fieltro alrededor del hogar, lámparas
+    de barro, bastidores con pieles, vasijas y postes pintados; manos en negativo y cazadores en las paredes;
+  - **el almacén del imperio:** salas labradas de lados rectos, de sillares, con cornisa, cúpula de ladrillo y pilastras;
+    suelo de losas; túneles con bóveda de cañón; braseros en ronda, estelas sobre su tortuga, lámparas colgadas,
+    columnas con capitel y la mercancía en filas.
+- **Las texturas se pintan al entrar** (roca, sillares, ladrillo, losas, grava, tierra): no hay archivos nuevos.
+- **Con `--cueva tipo:lugar`** se mira cada pieza: `racimo`, `poza`, `claraboya`, `jergon`, `alfombra`, `brasero`,
+  `estela`, `pilastra`...
+
+Los muros del borde y las ruinas (v0.14.2):
+- **El muro del cañón del desierto:** sus estratos de las fotos de los badlands pintados (rojo óxido, crema, ocre,
+  salmón, blanco y malva) en franjas horizontales que siguen la altura, sin estirarse ni correrse; acantilados sobre
+  taludes, con promontorios, cárcavas en V que entran en la pared, contrafuertes y agujas en el filo de arriba, más
+  alto en los macizos (de 132 a 188 m), como los acantilados de los mapas de WorldClaw. De lejos, las mismas franjas.
+- **El muro de hielo del altiplano:** un frente casi a pique de 56 a 112 m en columnas (tubos de órgano) coronadas de
+  agujas, con sus grietas de azul hondo y las capas del hielo; detrás, el hielo sube hasta el borde. Al pie, unos
+  bloques de hielo caídos (antes, un caos de cubos con ruido).
+- **Las rocas del desierto:** torres y farallones de arenisca color óxido en capas, con estrías, grietas y una cueva al
+  pie; hongos de roca; arcos naturales; creta blanca lisa; y cantos de arenisca en bloques (antes, discos chatos).
+- **Las fortalezas derruidas:** catorce por mundo (eran cinco); las grandes, con un torreón de tres pisos (entrepisos
+  de vigas a medio caer, ventanas, escalera) y torres en ruinas de uno a tres pisos en las esquinas; las chicas, una
+  torre sola con un pedazo de muralla.
+- **El ladrillo:** los muros de la ciudad enterrada, de las fortalezas del desierto y de los asentamientos antiguos van
+  en ladrillo trabado (cada hilada corrida media pieza, la junta oscura), de cerca y de lejos; la arena de las dunas,
+  sin el ruido de celda a celda.
+
+El paisaje de voxeles (v0.14.1):
+- **Los árboles, de voxeles:** los pinos del paisaje y los del campamento son el pino de voxeles del inventario. Junto a
+  los lagos y los ríos crecen sauces llorones, sobre todo en el bosque y la costa, y en el bosque hay arces, menos que
+  pinos. Cambian con el año: en otoño el arce se pone rojo y naranja y el sauce amarillo; al caer la hoja quedan
+  pelados; en invierno, los pinos nevados. De cerca, con todo su detalle; de lejos, con menos. Con la cámara lejana en
+  el bosque, la copa que tapa al personaje no se dibuja.
+- **Más hierbas en la estepa y más pasto en el bosque:** hasta tres matas por m²; entre el pasto y la stipa de la
+  estepa, el ajenjo, el tomillo y la salvia, con sus espigas moradas cuando la stipa echa sus plumas.
+- **Sin cajas junto a los campamentos:** la hierba alta del escondite, las hierbas curativas y el arbusto, con las hojas
+  de la vegetación (se mecen con el viento); las rocas, el pedernal, el montón de piedras, el barro, la leña, el
+  caldero, el odre y el arrecife de coral, de voxeles. El cofre espera un modelo animado (se abre y se cierra).
+- **Los carros, a la escala de la gente:** el carro de la yunta, con ruedas de 1,3 m y el piso de la caja a 1 m (antes,
+  ruedas de 2 m y el piso a 1,5 m); la carreta de mercancías, con ruedas de 1 m.
+- **La carreta-casa de las tribus, rehecha:** la casilla de fieltro va sobre la plataforma, la plataforma sobre los ejes
+  y las ruedas de rayos, de 1,25 m, por fuera y sin tocarse; adelante, la lanza con el yugo.
+
+La cámara cerca, `F` y `Enter` (v0.14.0):
+- **La cámara, cerca:** de serie va detrás del personaje, a la altura de su cabeza: se lo ve de la cabeza a las rodillas,
+  y adelante el paisaje. `N` pasa a media distancia y a lejos (`Mayús+N`, la anterior); la vista elegida queda para la
+  próxima partida. A caballo sube y se aleja. Con una yurta, una casa, una muralla o una ruina detrás, sube por encima o
+  se acerca en vez de meterse adentro. Para las pruebas, `--vista cerca|media|lejos`.
+- **`F` para las cosas, `Enter` para la gente:** `F` toma, recoge botín, saca agua, usa el horno, rescata, atiende a los
+  animales, saquea y explora una cueva; `Enter` habla con el guardián, el druida, el orfebre y los prisioneros, y
+  comercia. Con alguien al alcance, la pista lo dice; `F` junto a alguien avisa que es con `Enter`.
+- **Sin la columna de acciones:** lo que tenía está en `Tab`, en la barra rápida o en su tecla. Beber y llenar el odre
+  van en su casilla (`3`); las hierbas contra la fiebre del agua, en `B` cuando no hay heridas que vendar.
+- **El arma en la mano:** sigue al antebrazo (con su modelo, si lo tiene); guardada, cuelga del cinto, y el escudo
+  guardado va a la espalda.
+
+Las estructuras de voxeles y los modelos (v0.14.0):
+- **Voxeles desde las hojas del usuario** (`tools/voxeles`): tres vistas, un splat de Idol o un GLB, a `.vox`, que el
+  juego lee (`--vox`). Armados a mano, con la distribución y el color de su hoja: el templo del culto, la forja
+  portátil, la piedra-ciervo y sus dos estelas, la atalaya de madera, el muro en ruinas, la carreta, el carro de la
+  yunta, la puerta fortificada de 24 m, el pino, el roble y el sauce llorón. Las caras planas se juntan en rectángulos
+  (el templo pasa de 16 708 a 4646 triángulos).
+- **Los asentamientos antiguos:** los vestigios de pueblos de otros tiempos, como en las excavaciones: un palacio con su
+  patio y casas de dos a cinco cuartos separadas por calles, con los muros casi a ras del suelo y unos pocos tramos de
+  pie. Aparecen solos en el mundo, de uno a tres por región (`--ir asentamiento`, `--edificios asentamiento`).
+- **Personas, animales y armas al estilo PS2** (`tools/modelos/piezas.py`): pocas caras y la textura de su hoja. Los
+  animales, al tamaño de los ejemplares más grandes de su especie.
+
+Las cuevas grandes (v0.14.0), la base del plan de [docs/PLAN_CUEVAS_GRANDES.md](docs/PLAN_CUEVAS_GRANDES.md):
+- **Explorar:** junto a la boca, `F` (o un toque en el aviso). La cueva se carga aparte, con «Explorando la cueva...» en
+  pantalla, y se entra; al salir caminando por la boca, se libera. Mientras tanto el mundo de afuera ni se mueve ni se
+  dibuja.
+- **Más grandes y más altas:** las recámaras, de 6,5 a 9,5 m de radio, y la Cisterna Magna, de 13 a 17. Sobre todo el
+  suelo, el techo está a más de tres personas: la pared sube recta hasta 6 m (la Cisterna, 12) y la bóveda, hasta 9 (18).
+- **Pasillos largos y con vueltas:** de 10 m o más (los de la boca, hasta unos 70) y con hasta tres vueltas. La bajada a la
+  Cisterna sigue recta, empinada y sin vuelta.
+- **De voxeles:** las estalactitas, más largas; las estalagmitas, de calcita con sus anillos; y las rocas sueltas de cada
+  sala (las grandes, junto a la pared, tapan el paso).
+- **Las partidas de antes** cargan igual: cada objeto de cada cueva es el mismo, y lo que ya tomaste sigue tomado.
+- **Los controles de combate, otros:** `H` ataque, `J` parry, `K` bloqueo y `L` carga o patada; `I` el inventario, `Tab` el
+  menú de acciones y `Mayús+V` encender la flecha. El clic ya no golpea: un clic corto (o un toque), izquierdo o derecho,
+  cambia de objetivo como `Ctrl+Q`/`Ctrl+E` (arrastrar la cámara no cuenta), y `Ctrl` sola lo elige o lo suelta. La primera
+  tecla en una tableta con teclado ya cuenta.
+- **Los materiales de la roca:** estratos, facetas, la base húmeda de las paredes y la grava del suelo, que cambian sala por sala.
+
+Lo que sigue (los voxeles de las columnas, los cofres, las fuentes y el lago; los huesos, las antorchas, las pinturas, las
+celdas, los túneles labrados y la boca vista desde adentro, según las referencias del usuario) está en el plan, en
+tareas para Copilot.
+
+Pruebas: `--explorar` (F en la boca más cercana) y, en `--cueva`, `pasilloN`, `estalactita`, `estalagmita`, `huesos` y
+`roca`.
+
+Las bocas de las cuevas (v0.13.1), la fase B1 pulida ([docs/PLAN_TACTICO_Y_CUEVAS.md](docs/PLAN_TACTICO_Y_CUEVAS.md)):
+- **La roca, de voxeles:** cada boca es un risco de la piedra de su región, con su arco natural, el túnel hueco detrás y
+  dos rocas bajas en el umbral, que se rodean. En el desierto es arenisca en estratos; en el altiplano, granito; en el
+  resto, piedra con liquen y pasto en lo alto. En una ladera, su cimiento no deja nada en el aire.
+- **De afuera se ve de quién es:**
+  - las habitadas tienen una escalera que sube a un saliente (el del imperio, de piedra y con baranda);
+  - la tribu, un bastidor con un cuero;
+  - los forajidos, una estacada a los dos lados;
+  - las abandonadas, una escalera rota y la fachada de una civilización desaparecida: jambas y dintel de sillares,
+    nichos, una hornacina y la reja oxidada, caída a un costado.
+
+  Todo está fuera del paso: se sigue entrando caminando por la boca.
+- **Las partidas de antes** cargan igual: no cambia nada de lo que se guarda.
+- **Copilot en el Codespace:** el agente `pulir` (en el selector de agentes) y las instrucciones de lo que se ve
+  (`.github/instructions/arte.instructions.md`) lo llevan a las skills de `.claude/skills/`.
+
+Pruebas: `--ir boca-<tipo>-ladera` (la boca de ese tipo con más desnivel) y `--ir boca-<tipo>-lado` (de costado).
+
+El sistema táctico y las cuevas (v0.13.0), el resto de las hojas ([docs/PLAN_TACTICO_Y_CUEVAS.md](docs/PLAN_TACTICO_Y_CUEVAS.md)):
+- **La barra rápida, de 10 casillas** (`1` a `9` y `0`): con el inventario abierto (`Tab`), un número (o un toque en la fila
+  de abajo) pone lo elegido en esa casilla. El odre bebe o, junto al agua o a un pozo, se llena; el lazo va al animal
+  elegido; el gancho y la montura, también desde la barra.
+- **El objetivo:** enemigos y animales salvajes, con `O`, `Ctrl+Q`/`Ctrl+E` o un toque sobre la silueta. Con arco, el clic
+  cambia de objetivo y mantenerlo 1 s lo suelta. El personaje lo mira siempre y se pierde a los 25 m o tras 6 s sin verlo.
+- **Descubrirte lleva tiempo:** un enemigo tarda 5 s de día, 7 de noche y 3 con la antorcha (menos de cerca); mientras, un
+  «?» sobre él; al reconocerte, «!».
+- **A cubierto:** `C` junto a un tronco, una roca, una peña o una ruina te pega a él y no te ven desde el otro lado; con el
+  arco, `H` te asoma, disparas y vuelves.
+- **Las cuevas:** cada guarida tiene la suya (de fieras, abandonada, de forajidos, de una tribu o un almacén del imperio).
+  Se entra caminando por la boca: un vestíbulo, la bajada que no se sube a la Cisterna Magna y el anillo de recámaras
+  por donde se sale. Adentro está oscuro: la antorcha y las de las paredes alumbran. `F` toma lo que hay (cofres, ánforas,
+  armas, botín, vetas, huesos, nidos), enciende las antorchas y las fogatas, muestra las pinturas y libera a los
+  prisioneros, que se unen a la tribu o te traicionan. Las habitadas tienen guardias que salen a la boca una vez por día.
+- **Las partidas de antes** cargan igual: la décima casilla vacía y las cuevas sin tocar. Guardada adentro de una cueva,
+  la partida aparece en la boca.
+
+Pruebas: `--cubierto`, `--objetivo`, `--ir boca-forajidos` y `--cueva forajidos:0 --antorcha` (ver la «Captura automática»).
+
+Las manos (v0.12.0, que no se publicó sola: sale con la v0.13.0), la primera fase del sistema táctico de las hojas ([docs/PLAN_TACTICO_Y_CUEVAS.md](docs/PLAN_TACTICO_Y_CUEVAS.md)):
+- **Las teclas de las hojas:** `H` ataque, `I` parry, `J` bloqueo, `K` carga o patada. `Tab` abre el inventario, `L` el menú de acciones y `O` elige el objetivo (`Mayús+O`, el anterior). Desde la v0.14.0 son otras: `J` parry, `K` bloqueo, `L` carga o patada, `I` inventario y `Tab` acciones.
+- **La espada y el escudo, por separado:** de serie, `1` la espada (otra vez, la enfundas), `2` el escudo (al brazo o a la espalda) y `3` el odre; cada uno se guarda sin tocar al otro. Los cuatro botones cambian con lo que tengas fuera: con el escudo solo, puñetazo, parry con el escudo (lo desvía y lo aturde con el canto), cubrirse y carga. Elegir el arco guarda solos la espada y el escudo.
+- **Por la espalda y con un rehén:** `H` mata en silencio, `H` ejecuta al rehén e `I` lo empuja; `H` remata a un abatido.
+- **Las partidas de antes** cargan igual y conservan su barra rápida: su casilla «sable y escudo» enfunda los dos, y `Alt+número` la cambia.
+
+Pruebas: `--manos escudo|espada|nada` (la espada enfundada con el escudo en el brazo, el escudo a la espalda, o todo guardado).
+
+Los bordes (v0.11.4), la fase 5 y última del diseño del agua ([docs/AGUA.md](docs/AGUA.md)):
+- **Un muro de roca tras el canal del bosque:** del otro lado del canal se alza un muro de estratos levantados, de unos 120 m, en grises y ocres. Se ve desde la orilla, que quedó despejada, y desde lejos; no se alcanza.
+- **El mar abierto:** en la costa se nada hasta una línea mar adentro. Más allá aparece una aleta que da vueltas cada vez más cerca: si no vuelves hacia la orilla, el tiburón muerde.
+- **El jugador nunca muere:** tras la mordida, la pantalla se funde a negro y despiertas en la playa, herido en un muslo y con **secuelas**.
+- **Las secuelas:** menos velocidad, y el aguante rinde menos (correr cansa más y se recupera más despacio). No se curan solas: el **curandero** las trata de a poco mientras estás en el campamento, y el **druida** las cura de una vez («Curar mis secuelas», por dos hierbas y una miel).
+
+Pruebas: `--ir muro-canal` (el muro desde la orilla), `--ir mar --trampa tiburon` (la aleta) y `--ir mar --trampa mordida` (despertar en la playa con secuelas).
+
+Cómo se ve el agua (v0.11.3), la fase 4 del diseño del agua ([docs/AGUA.md](docs/AGUA.md)):
+- **El agua tiene su shader**, en la PC y en Android (GLSL 330 y GLSL ES 100, del mismo código). Si un teléfono no lo compila, el agua se ve como antes.
+- **Los lagos se mecen:** el agua sube y baja unos centímetros, dos ondas se cruzan a la deriva y brillan donde coinciden.
+- **Los ríos corren por su cauce:** la superficie avanza aguas abajo, más rápido en lo empinado y en los arroyos, y más lento con poca agua.
+- **El mar trae olas:** el oleaje de alta mar y, en la costa, las olas que suben y se retiran con su línea de espuma.
+- **La espuma:** en las orillas, en las rocas del agua (los cantos de los ríos, el basalto y los farallones del mar, los témpanos) y en los rápidos; y alrededor de quien vadea o nada: tú, la tribu, los enemigos y los animales.
+- **Las cascadas:** la cortina baja, y al pie se levanta una bruma que se desvanece.
+- **El CI prueba el shader de Android:** compila el juego para OpenGL ES 2.0 y lo dibuja con Mesa en cada PR.
+
+Pruebas: `--ir cascada-pie` (la cascada de cerca), `--ir rapidos`, `--ir mar --dron 6`, `--ir meandro --trampa nado` (la espuma de quien nada) y `--sin-shader` (el agua de antes, como si el shader no compilara).
+
+Hielo, nado y pesca (v0.11.2), la fase 3 del diseño del agua ([docs/AGUA.md](docs/AGUA.md)):
+- **La tribu y los enemigos nadan:** vadean hasta el pecho y, más hondo, cruzan un río a nado (un lago o el mar los rodean, como antes). Nadando van más lento, con la cabeza afuera, y nadie dispara (cuerpo a cuerpo, sí). Los carros de guerra no entran al agua honda.
+- **Los animales también:** cada uno vadea según su tamaño y nada más hondo. Un río lo cruzan a nado si huyen, cazan o siguen a la manada; pastando, lo rodean.
+- **El hielo se rompe bajo todos:** un caballo rompe el hielo delgado más del doble de veces que una cabra. El animal que cae forcejea y sale asustado, o se ahoga. El enemigo que cae pierde el caballo, forcejea sin pelear, helándose, y sale huyendo (si lo abaten en el agua, se ahoga). El de la tribu que cae cerca de ti espera con la cabeza afuera a que lo saques (`F`, con el minijuego).
+- **La pesca en el hielo:** con el **picahielo**, un objeto nuevo que va siempre en el equipo (también en las partidas guardadas), se abre un agujero delante (`L` → Acciones), sobre el hielo de un lago o un río hondo. Junto al agujero se pesca: acuden los peces de cerca, y con una lanza en la mano pican más. Los agujeros se hielan de nuevo durante la noche, y quien pisa uno cae al agua.
+
+Pruebas: `--ir meandro --trampa nado` (la escolta cruza el río a nado hacia ti); `--dia 25 --ir lago` con `--trampa agujero` (sobre el hielo, junto a un agujero para pescar) o `--trampa hundido` (un compañero que rompió el hielo espera a que lo saques).
+
+Las estaciones del agua (v0.11.1), la fase 2 del diseño del agua ([docs/AGUA.md](docs/AGUA.md)):
+- **Los ríos del glaciar se secan con la helada:** corren de mediados de la primavera a mediados del otoño. En invierno queda su cauce de grava o de cantos, con unos charcos helados, y se cruza a pie. Los de la lluvia y los que salen de un lago no se secan: se hielan. Con poca agua, el nivel baja hacia lo hondo del cauce, y las cascadas de un río seco desaparecen.
+- **Cada lago y cada río tiene su hielo:** los chicos (el lago del campamento, los oasis, los arroyos, los charcos) y los altos se hielan primero; los lagos grandes, los ríos grandes y el canal, de uno a tres días después, y se deshielan también después. El hielo que aguanta se ve blanco y con grietas, y se rompe bajo el jugador como antes.
+- **El mar se hiela en la costa** al final del invierno, desde donde es bajo, y en la primavera se rompe en témpanos que flotan a la deriva. Mar adentro sigue abierto.
+- **El glaciar avanza y retrocede:** su lengua cubre la morrena al pie del muro de hielo al final del invierno y se retira en el verano. La morrena no tiene pasto ni árboles.
+- **Para construir** cuenta el agua de los cauces llenos: no se levanta nada en un cauce seco ni sobre el hielo.
+
+Pruebas: `--ir lengua` (el pie del glaciar) y `--ir cascada-helada` (la cascada de un río que no se seca), con `--dia` para la estación (de 1 a 28: la primavera empieza el día 1, el invierno el 22).
+
+El agua baja (v0.11.0), la fase 1 del diseño del agua ([docs/AGUA.md](docs/AGUA.md)):
+- **Las alturas del diseño:** de mayor a menor, el altiplano, el desierto, la estepa, el bosque y la costa. Entre el altiplano y el desierto, y entre el altiplano y la costa, dos cordilleras.
+- **Los ríos bajan por donde baja el agua:** nacen del deshielo del glaciar y de las lluvias, siguen la cota más baja y se juntan como raíces hasta el canal del bosque, el mar de los fiordos o el cañón del desierto. Trenzados en el altiplano y la costa, de meandros en la estepa, tributarios en el bosque, arroyos en todas partes. En el desierto no nace ninguno.
+- **Cada lago llena una depresión** hasta su punto de desborde, y de ahí sale su río (en la estepa, el bosque, el altiplano y la costa; el desierto solo tiene oasis). Hay siempre uno cerca del campamento, que queda en una loma: el agua lo rodea.
+- **Cascadas** donde el agua cae sin pendiente: una cortina de agua con espuma al pie (en invierno, helada).
+- **Cómo se hace:** Priority-Flood (Barnes, 2014) y la suma del agua sobre una grilla de 40 m, en `src/sim/hydro.c`, con sus pruebas. Cada río sabe de dónde viene (la lluvia, el glaciar o un lago) y cuánto de su agua es deshielo: en la fase 2, los del glaciar se secarán en invierno.
+- **Las partidas guardadas** cargan con el agua nueva; si el jugador quedó en agua honda, aparece en la orilla.
+
+Pruebas: `--ir lago`, `--ir desborde`, `--ir cascada`, `--ir meandro`, `--ir trenzado`, `--ir arroyo` y `--semilla N --mapa-mundo mapa.png`.
+
+La verificación (v0.10.9):
+- **El combate, arreglado:** `Ctrl+Q` y `Ctrl+E` cambian de objetivo y `Q`/`E` solas vuelven a ser solo de la cámara (en la v0.10.5 hacían las dos cosas a la vez). El parry vuelve a subir suave, el desvío y el gancho al escudo recuperan su pose, y los guerreros de la tribu ya no levantan un parry en medio de su golpe.
+- **Cada tarea, en su rama:** se abre una rama `feat/<milestone>` con su PR, las reglas de [AGENTS.md](AGENTS.md) y el CI en verde antes de fusionar.
+- **Las guardas del CI** (`tools/ci/guardas.py`): frenan pruebas borradas o recortadas, archivos vacíos o falsos en `assets/`, texto roto, tipos repetidos, enums que crecen por el medio, archivos sueltos y versiones sin novedades. En el Codespace, el pre-push (`.githooks/`) además impide subir a `main` o a `claude/*`.
+- **El Codespace roto, a salvo:** lo que tenía sin subir (el VAT de Copilot, el campamento nodal y el comienzo del agua) quedó en la rama `cline/rescate-codespace`, de archivo; `main` no se tocó.
+
+Fabricar y reparar (`L`, pestañas Fabricar y Reparar): a mano, flechas (leña + plumas + pedernal → 5), virotes, piedras de honda, cuerda de tendones, ungüento (hierbas + miel), coraza de cuero y botas de fieltro, y lo de los oficios (más abajo, «Oficios, comercio y saqueo»); lo forjado pide herrero y horno. Los ingredientes se recolectan: matas de hierbas y pedernal en el campo (`F`), plumas de las aves y hueso y tendones de los demás animales al despiezarlos (`F`). Reparar: fieltro y cuero con pieles (sin pieles, se untan con grasa: devuelve menos); bronce, hierro y acero con herrero, horno (o la forja móvil) y metal.
+
+Botín: los enemigos abatidos dejan una bolsa (su arma, su escudo, flechas, comida, a veces un amuleto y piezas de su armadura con el desgaste que tengan); `F` junto a ella guarda lo que quepa.
+
+Mochilas:
+- **Tamaños:** pequeña (15 kg, 12 huecos), mediana (25 kg, 18) o grande (40 kg, 28). La grande frena aun vacía.
+- **`Mayús+G`:** deja la mochila (en la carreta o en el lomo de una mula, burro, camello, caballo o buey ensillado si están al lado; si no, en el suelo) y la recoge. Sin ella vas más ligero para pelear.
+- **`U` sobre una mochila en el inventario:** cambias de mochila (lo que llevas tiene que caber).
+- **La escolta lleva mochila:** las de quien esté a tu lado aparecen como contenedores en el inventario. Al disolver un campamento, la gente carga lo que quepa.
+
+Animales de la tribu:
+- **Comen.** Los herbívoros pastan solos si hay pasto. Con nieve hay que darles forraje: `F` corta hierba alta y los pastores lo juntan cada día.
+- **Los carnívoros** comen carne o cazan presas cercanas cuando tienen hambre.
+- **`F`** da de comer al animal hambriento que tengas al lado. Los pastores alimentan, con el acopio, a los que están en su campamento.
+- **El hambre:** sobre la cabeza aparece un cuenco. Con mucha hambre adelgazan y al final se van y vuelven a ser salvajes.
+
+Campamentos:
+- **Fundar:** al levantar una tienda (`L`, «Instalar tienda») o un refugio lejos (más de 70 m) de los demás campamentos, nace uno nuevo. Hay que nombrar guardián a alguien de la escolta, que se queda a administrarlo.
+- **Lo propio de cada campamento:** su acopio y su gente. Las obras las levantan los del lugar; fuera de todo campamento, la escolta.
+- **Ubicar una obra:** al elegirla (`L` → Obras, o el guardián), la cámara sube sobre el campamento. La obra sigue al puntero, al dedo o a `WASD`; `Q`/`E` la giran, `Mayús` la alinea a una rejilla de 2 m. Verde: el sitio vale; rojo: no, y abajo dice por qué (fuera del campamento, en el agua, demasiado empinado o encima de algo). `Enter` o un clic sobre ella la coloca; `Esc` cancela sin gastar. Las cercas y los muros se marcan de un extremo al otro y se levantan por tramos de 4 m. Prueba: `--ubicar refugio|empalizada|muro|hoguera|totem|horno|bronce|acero|torre|corral|adobe|cabana|choza|taller`.
+- **El guardián (`Enter` junto a él):**
+  - ordenar obras con el acopio del campamento;
+  - elegir quién sale de escolta;
+  - reclutar gente nueva: alguien sale a buscarla con comida;
+  - capacitar en un oficio: soldado, herrero, druida, orfebre, pastor, cazador o explorador;
+  - ver el estado (gente, tareas, acopio y lo que vale en plata);
+  - migrar: llevar el campamento a otro sitio;
+  - disolver el campamento.
+- **Tareas:** gastan recursos y ocupan gente. Avanzan más rápido con más gente sin tarea (hasta ×2) y mucho más con un maestro del oficio (+60 % cada uno).
+- **Disolver:** se queman las estructuras (y las yurtas del campamento inicial). Lo del acopio se carga en la carreta y en las alforjas que estén cerca; lo que no cabe se pierde. La gente sigue al jugador.
+- **El campamento inicial:** su guardián es el lugarteniente.
+
+Migrar (v0.7.2):
+- **Levantar el campamento (el guardián, «Migrar»):** desarman las yurtas, las tiendas y las chozas de fieltro y las cargan con el acopio. Las demás obras (pozos, hornos, corrales, cercas) quedan donde estaban.
+- **La columna:** la gente del campamento te sigue como escolta, y el rebaño también, desde más lejos (hasta 60 m) y aunque estés quieto. Los que estaban de salida vuelven a la columna; los que despaches allí la alcanzan.
+- **En marcha:** el acopio va con la columna. Lo usas desde el inventario, y de él comen la escolta y la columna. Si te desmayas, la columna te atiende ahí mismo. Si muere toda la columna, la caravana se pierde con su carga.
+- **Plantarlo:** `Enter` junto al guardián, en un sitio seco y llano a más de 70 m de los demás campamentos. Las viviendas se arman en corro alrededor de un fogón, con la puerta hacia él, y la gente y el rebaño se quedan. Si es el campamento inicial, el fuego de la tribu pasa a ser ese fogón: ahí te llevan si te desmayas.
+- **Los pastos de cada estación:** el pasto rinde según la región y la estación. La estepa rinde en primavera (y algo en otoño), las montañas en verano y el desierto en invierno. Con buen pasto, cada pastor junta 1 o 2 de forraje por día; con poco, el ganado del campamento pasa hambre. Al cambiar la estación, el guardián avisa en sus informes si conviene migrar.
+
+Pruebas: `--hablar guardian`, `--fundar`, `--migrar marcha|plantar` (`plantar`: lo lleva 170 m y lo planta).
+
+Oficios, comercio y saqueo:
+- **Los oficios trabajan cada día** lo que sobra del acopio de su campamento, una tanda por persona y guardando una reserva: el cazador curte pieles (cuero) y talla puntas de hueso; el pastor hace fieltro con pieles de cabra; el constructor labra madera y hace adobe; el cocinero, velas de sebo; el curandero, ungüento; el orfebre, peines. Lo que hicieron sale en los informes del campamento.
+- **Fabricar a mano (`L`, Fabricar):** cuero (2 pieles), silla de montar, brida, alforjas, aljaba, casco, brazales y grebas laminares de cuero; puntas y flechas de hueso, peine, piezas de arco (hueso y tendón) y el arco compuesto; velas, antorchas, queso seco, fieltro, madera labrada y adobe.
+- **Obras duraderas:** casa de adobe, cabaña de troncos y choza de fieltro. Abrigan a más gente que un refugio y se desgastan menos (el adobe, como la piedra).
+- **El valor:** todo se mide en plata, la moneda (50 g la unidad). El estado del guardián y el inventario dicen cuánto vale el acopio, y la leyenda de cada objeto, cuánto vale uno.
+- **Comerciar (`Enter`):** junto a una tribu amiga o neutral, una aldea, una capital, un caravasar o una caravana (abajo aparece «Enter: comerciar con...»). Vendes lo que llevas encima, en las alforjas, en la carreta o en las mochilas de la escolta (`Mayús`: todo de una vez) y compras lo suyo (`Mayús`: cinco). Cada mercado vende lo propio y lo de su región; lo que abunda en la región vale menos (×0,7) y lo que escasea, más (×1,5). Te pagan el 80 % del valor y te cobran el 125 %.
+- **Caravanas:** van y vuelven, al paso de los camellos, entre cada caravasar y la capital más cercana, con dos jinetes de escolta; se detienen a comerciar. **Asaltarla** baja 10 la relación con el reino: su escolta (dos jinetes, un bandido y un arquero) pelea y, vencida, la carga queda en el suelo (seda, especias, vino, plata, oro y una turquesa). La caravana vuelve a salir de su caravasar a los dos días.
+- **Saquear:** un campamento rival cuyos guerreros ya salieron al paso se saquea con `F` junto a su fuego si no queda nadie en pie a 40 m: cuero, fieltro, carne seca, pieles y plata. Se rearma al alejarte 600 m.
+
+Pruebas: `--comerciar raiz|vender|comprar|ciudad|cerca` (el mercado más cercano: con `--ir aldea`, `--ir tribu`...), `--comerciar caravana|asaltar|saquear|campos`.
+
+Órdenes a la escolta (`Mayús+Y`):
+- **Despachar:** marcas quiénes salen y eliges el destino: un campamento o un sitio marcado en el mapa (`M`). Al menos uno tiene que conocerlo (haber estado allí). Cuantos más lo conozcan, menos riesgo; también influyen la distancia, el tamaño del grupo y la noche.
+- **El viaje:** parten a pie o a caballo, como iban contigo, y se pierden en el horizonte. Aparecen en el destino al llegar, pero solo sabes cómo les fue cuando vas allí: si hubo un percance, algunos llegan heridos y otros no llegan.
+- **Mensajero:** lleva el pedido a un campamento que conozca y vuelve con refuerzos (la gente libre de allí, no el guardián). Tarda la ida y la vuelta hasta donde estés.
+- **La gente aprende los sitios** por donde pasa y conoce su campamento.
+
+Pruebas: `--ordenes`, `--despachar`.
+
+Ropa y clima:
+- **`P`, pestaña Ropa:** cinco capas (cabeza, cuello y cara, cuerpo, capa o abrigo, pies). Cada prenda abriga, da sombra contra el sol, frena la lluvia y algunas pesan.
+- **Frío:** pieles y abrigos de oso, reno, lobo, tigre, puma, hiena o lana de cabra, gorros de piel y botas de piel de reno.
+- **Sol y calor:** sombrero de ala ancha, pañuelo del desierto, túnica de seda blanca y manto blanco. El desierto quema de día (hasta +11°) y hiela de noche. Con calor te sofocas (más lento); con golpe de calor te desmayas y la tribu te lleva a la sombra. La sombra de las yurtas y el agua refrescan.
+- **Escarmiento:** las pieles de depredador espantan. Al verte de cerca, el enemigo puede echarse atrás, y herido huye antes (los fanáticos casi no se inmutan).
+- **Fabricar (`L`, a mano):** con las pieles del despiece (los depredadores, el reno y la cabra dan su piel), la lana de cabra (los pastores esquilan cada día) y la seda del botín de bandidos y jinetes.
+- **La tribu se cambia sola** según el tiempo, con la ropa de su mochila y, en su campamento, la del acopio. Sin ropa adecuada pasa frío o calor (un copo o un sol sobre la cabeza) y baja la moral.
+
+Prueba: `--ropa`.
+
+El mundo ([MUNDO.md](docs/MUNDO.md)):
+- **Una gran tierra casi redonda (4,8 km de radio, de borde fractal) con cinco regiones fijas:** la estepa en el centro (allí acampa la tribu), rodeada de ríos de meandros; el bosque de coníferas, muy tupido, al noroeste; el desierto al noreste; el altiplano glaciar al sureste; la costa de fiordos al suroeste. Cada una tiene su altitud media: la costa, la más baja; el altiplano, el más alto.
+- **El borde:** el mar tras los fiordos, un gran cañón y un muro de estratos en el desierto, un muro de hielo en el altiplano y un canal sinuoso en el bosque, del que salen ríos tributarios. Del altiplano bajan ríos trenzados por lechos de grava. No se puede salir.
+- **Texturas del suelo** low-res inspiradas en fotos de la estepa y del Altai (matas, pasto alto, tundra, grava, nieve, estratos, hielo): `tools/assets/texturas_terreno.py`.
+- **El cielo:** el sol sale por el este y se pone por el oeste; la luna cambia de fase (14 días) y las estrellas giran alrededor del polo. Las nubes van a una altura fija y el viento las lleva; las cumbres altas las atraviesan y quedan envueltas (dentro de una nube, niebla). A lo lejos se ve el horizonte: montañas, muros y mar a ~2,4 km.
+- **Cada partida nueva es otro mundo:** cambian los ríos, los lagos, las montañas, las fronteras entre regiones, los pueblos y las guaridas, siempre con las mismas reglas.
+- **Reinos vecinos:** uno por región, con su capital amurallada y sus aldeas al estilo de la región; al llegar quedan en el mapa.
+- **Guaridas:** de las fieras de cada región; cerca aparecen sus dueños.
+- **Tribus nómadas:** las rivales salen al paso, las neutrales observan y las amigables te señalan sitios en el mapa.
+- **Estructuras:** kurganes, balbales, piedras de ciervos, fortalezas, ciudades enterradas, caravasares, torres, ovoos, pozos y embarcaderos; al verlas quedan en el mapa.
+- **Más vida:** arroyos, rocas, matas y flores; los animales rodean los lagos y beben desde la orilla.
+- **Agua:** una malla continua con el nivel en cada vértice: los ríos bajan en pendiente, sin escalones ni huecos en la orilla; textura de ondas y espuma en rompientes y rápidos.
+- **Pozos:** junto a un pozo (o la fuente de un caravasar) se bebe (N) y se llena el odre (L) con agua limpia, sin hervir.
+- **Paisajes de cada región:** playas de arena volcánica negra con roqueríos de basalto, farallones y espuma en los fiordos; lechos de cantos rodados y rápidos en los ríos; farallones en estratos, torres de arenisca y creta blanca en el desierto; seracs y témpanos en el glaciar.
+- **Voxeles:** las nubes son volúmenes de voxeles al modo de Nubis (perfil y erosión por ruido, luz del sol horneada) y las estructuras y casas son modelos de voxeles; las ruinas, erosionadas.
+- **`F5` o `Ctrl+M`:** vista orbital del mundo entero (flechas: girar e inclinar).
+
+Pruebas: `--semilla N` fija el mundo; `--ir lugar` lleva a `estepa`, `meandro`, `arroyo`, `bosque`, `canal`, `altiplano`, `trenzado`, `hielo`, `cumbre`, `fiordos`, `mar`, `desierto`, `muro`, `capital`, `aldea`, `guarida`, `tribu`, `rival`, `neutral` o a una estructura (`kurgan`, `caravasar`, `ovoo`…); `--camara inclinación` y `--rumbo grados` orientan la cámara; `--orbital [grados] [inclinación]`; `--mapa-mundo archivo.png` (con `--mapa-tam N`).
+
+El agua:
+- **La sed** baja con el tiempo, más con calor y corriendo. Con sed vas más lento y te cansas; con la sed a cero te desmayas y la tribu te lleva al campamento a beber.
+- **La casilla del odre** (`3` de serie) **bebe** lo más seguro que tengas a mano: agua hervida, agua con vino, airag, cerveza, leche, vino y, al final, agua cruda. Si a tus odres les queda lugar, los llena en la orilla mirando al agua, junto a un pozo o de un recipiente con agua a mano (el acopio del campamento, la carreta, las alforjas: primero la hervida); llenos (o sin odre), bebes de allí. Cuenta solo lo que llevas encima: el agua del acopio no llena tus odres. Un odre del suelo, con `F`, va a la mochila.
+- **Espíritus malditos:** el agua que corre por los suelos (ríos, lagos) puede traerlos, más con calor. Se incuban uno o dos minutos y luego dan fiebre: más lento, más sed, te cansas. Se van solos en unos minutos (antes descansando); las hierbas (`B`, sin heridas que vendar) los cortan.
+- **Hervir el agua los elimina** (`L`, «Hervir agua», junto a un fuego, una leña). El alcohol también: la cerveza, el vino, el airag y el agua con vino son seguros. «Llenar el odre» en la orilla da agua cruda (3 tragos por odre).
+- **El exceso de alcohol** emborracha: torpe (menos daño y peor puntería), fatigado y te tambaleas al andar. Se pasa con el tiempo.
+- **Fabricar:** agua con vino (2 de agua y 1 de vino), airag (2 de leche) y cerveza de pan. El vino y la cerveza también salen del botín de jinetes y bandidos.
+- **La tribu bebe cada día** del acopio. Si falta, del río cercano: hervida si hay leña (una cada cuatro); si no, cruda, y a algunos les caen los espíritus (fiebre: baja la vida y el ánimo). Sin agua cerca, pasan sed.
+- **Los animales de la tribu beben** solos junto al agua. Con sed, una gota sobre la cabeza: llévalos al agua o dales de beber (`F` con agua); los pastores les dan del acopio. Con mucha sed se van.
+
+Tatuajes, joyas y nivel:
+- **Nivel:** subes peleando, cazando, fabricando, construyendo y domando.
+- **Tatuajes:** `Enter` junto al druida (Ulagan, en el campamento).
+  - Son permanentes: eliges motivo (lobo, ciervo, grifo, tamga, olas), grado (I, II, III; el III se bifurca en dos ramas que se excluyen) y zona del cuerpo.
+  - La zona cambia a qué atributo va el bonus y cuánto pesa.
+  - Tinta: carbón y hierbas (y miel en el tercer grado).
+- **Joyas:** el orfebre (Altani, `Enter`) hace anillos (dos por mano), brazaletes, collar, aretes y hebilla.
+  - Se hacen con metal (bronce, plata, oro: la potencia) y una piedra (el efecto).
+  - Sin encantar no hacen nada: el druida las encanta con un efecto pasivo (un atributo) o activo (una habilidad), por hierbas y miel.
+- **Piedras y metales:**
+  - rompe rocas a golpes (la maza y el golpe pesado parten mejor);
+  - `F` en los arrecifes de coral de los lagos;
+  - cava trincheras;
+  - criba en la orilla (`L`, «Cribar en el agua»);
+  - el lingote de bronce sale del horno de bronce.
+- **Habilidades activas:** `F2`, `F3`, `F4` (o `Ctrl+1`, `Ctrl+2`, `Ctrl+3`).
+- **Menú de equipo (`P`):** pestañas Armadura, Joyas y Tatuajes (`Q`/`E`).
+
+Pruebas: `--hablar druida|orfebre`, `--joyas`, `--tatuajes`.
+
+Fauna: lazo (menú) para domar monturas o atar un depredador debilitado · `F` dar de comer al atado, despiezar un cadáver u ordeñar · `Mayús+F` sacrificar ganado · caminar cerca del ganado lo pastorea · golpear hacia el agua (o una flecha) pesca · `F` en una colmena con la antorcha encendida: miel. Prueba: `--lago` arranca en la orilla de un lago.
+
+Al reclutar o tomar prisioneros, a veces aparece un gran guerrero por azar.
+
+## Android
+
+El port de Android ofrece la misma experiencia que en PC y **requiere teclado físico** (tablets o Chromebooks con teclado; ratón o mando opcionales). Si no hay teclado conectado, el juego se pausa con un aviso.
+
+Los assets van en la raíz del AssetManager del APK (`aapt2 -A assets`): en Android `platform_asset_path()` quita el prefijo `assets/` (si no, no carga ninguna imagen ni modelo) y las partidas, minifotos y ajustes se leen y escriben con `fopen` en el almacenamiento interno.
+
+Con teclados de tablet que no traen `Esc` ni teclas F, cada atajo tiene su alternativa con `Ctrl` (ver Controles); arriba, junto al minimapa, hay dos botones táctiles (pausa y controles), y abajo a la derecha, los cuatro botones de combate. Si la tablet no informa su teclado, basta pulsar una tecla o tocar el aviso para jugar igual. `Ctrl+D` abre el diagnóstico: versión de OpenGL, teclado detectado, última tecla recibida y assets que no cargaron (también en `adb logcat -s raylib`). Pruebas: `--tactil` muestra los botones en escritorio y `--diagnostico` abre el panel.
+
+```bash
+# Requiere Android SDK + NDK (ANDROID_SDK_ROOT, ANDROID_NDK_ROOT), CMake, Ninja y Java.
+tools/android/build_apk.sh build-android/estepa.apk
+adb install -r build-android/estepa.apk
+```
+
+El CI publica el APK como artefacto `estepa-android`.
+
+**Releases:** al subir una etiqueta `vX.Y.Z` (o desde Actions → Release → Run workflow, con la versión de `VERSION`), `.github/workflows/release.yml` compila y publica en GitHub Releases el APK firmado y el zip de Windows. Las notas salen de `tools/release/notas.md`. Si el repo tiene en sus secrets una clave propia (`ESTEPA_KEYSTORE_B64`, `ESTEPA_KEYSTORE_PASS`, `ESTEPA_KEY_ALIAS`), firma con ella; si no, con la de desarrollo.
+
+### Actualizaciones
+Cada versión nueva **se instala encima de la anterior**, sin desinstalar y conservando los datos:
+- Todos los builds se firman con la misma clave de desarrollo (`android/estepa-dev.keystore`); el script verifica la huella del certificado (`android/dev-cert.sha256`) en cada build.
+- El `versionCode` es automático (minutos desde 1970), así que cada build supera a la anterior.
+- La versión aparece en el HUD: `ESTEPA v0.1.0 (build N)`. Para cambiar la versión legible, edita el archivo `VERSION`.
+
+La clave de desarrollo es solo para builds de prueba. Para publicar en Google Play se usará una clave de release guardada en los *secrets* de GitHub (`ESTEPA_KEYSTORE`, `ESTEPA_KEYSTORE_PASS`, `ESTEPA_KEY_ALIAS`).
+
+## Captura automática
+
+```bash
+./build/estepa --screenshot captura.png --frames 60
+./build/estepa --screenshot aviso.png --frames 60 --sin-teclado   # simula Android sin teclado
+./build/estepa --galeria                                           # galería del inventario de assets
+./build/estepa --dia 25 --minuto 14                                # noche de pleno invierno
+./build/estepa --dia 23 --ir altiplano                             # glaciares en invierno
+./build/estepa --dia 25 --lago --trampa rescate                    # minijuego: sacar a un compañero del hielo
+./build/estepa --semilla 42 --mapa-mundo mapa.png                  # mapa general del mundo 42
+./build/estepa --orbital 30 0.5                                    # vista orbital (grados, inclinación)
+./build/estepa --pos 60 40 --enemigos bandidos --heridas            # combate y heridas
+./build/estepa --enemigos bandidos --objetivo --tactil             # objetivo elegido (anillo) y botones táctiles
+./build/estepa --agachado --camara 0.2                             # agachado (X), de perfil
+./build/estepa --enemigos bandidos --espalda                       # a la espalda de un bandido (la daga)
+./build/estepa --enemigos bandidos --rehen                         # con un bandido de rehén
+./build/estepa --cubierto --enemigos bandidos                      # a cubierto junto a una roca (C)
+./build/estepa --ir boca-forajidos                                 # la boca de un refugio de forajidos (y sus guardias)
+./build/estepa --ir boca-abandonada-ladera --dron 7                # la abandonada con más desnivel, desde arriba (con -lado al final, de costado)
+./build/estepa --ir boca-abandonada --explorar                     # F en la boca: «Explorando la cueva...» y adentro
+./build/estepa --cueva tribu:pasillo3 --antorcha                   # a la mitad de un pasillo, con sus vueltas
+./build/estepa --cueva forajidos:dialogo --antorcha                # adentro, ante un prisionero (--cueva-f: romper las cadenas)
+./build/estepa --vista media                                       # la cámara a media distancia (cerca, media o lejos; N en el juego)
+./build/estepa --ir asentamiento --vista lejos                     # los vestigios de un asentamiento antiguo
+./build/estepa --edificios asentamiento                            # sus cuatro variantes de planta en cada región
+```

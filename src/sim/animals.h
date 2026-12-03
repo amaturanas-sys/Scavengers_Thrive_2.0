@@ -1,0 +1,322 @@
+// Fauna del mundo (C puro; posiciones en el plano XZ, el juego pone la altura
+// del terreno y el modelo del inventario). Cinco clases de animales:
+//  - monturas (caballo, mula, burro, buey, camello, elefante): presas que se
+//    doman con el lazo y se montan con silla;
+//  - depredadores domables (lobo, perro, tigre, puma, halcon, cuervo): hostiles;
+//    se doman peleando hasta debilitarlos, con el lazo y dandoles de comer;
+//  - hostiles (oso, hiena, coyote, jabali): atacan siempre, no se doman;
+//  - presas salvajes (antilope, reno, gacela, ciervo, liebre, ibice): se cazan;
+//  - ganado (cabra, becerro): se pastorea, da leche, carne y piel;
+//  - acuaticos y anfibios: el cocodrilo embosca desde el agua (no se aleja de su
+//    orilla); la tortuga marina huye al agua, donde los de tierra no la alcanzan;
+//  - pequeños venenosos (vibora, escorpion, araña): muerden si te acercas y
+//    dejan veneno (src/sim/health.h); no persiguen lejos de su guarida.
+//
+// Relaciones entre animales:
+//  - sociales: pastan en grupo y se mantienen juntos; los cazadores sociales
+//    eligen la misma presa y la rodean; la alarma se contagia al grupo;
+//  - solitarios: los cazadores acechan despacio (cuesta mas notarlos) y saltan
+//    de cerca; dos adultos de la misma especie en el mismo territorio pelean y
+//    el perdedor se marcha (rivalidad);
+//  - huida: las presas huyen de los depredadores que notan, y de las personas
+//    solo si les hicieron daño (a ellas o a su grupo). Depredadores y hostiles
+//    no huyen salvo con la vida critica.
+#ifndef ESTEPA_ANIMALS_H
+#define ESTEPA_ANIMALS_H
+
+#include <stdbool.h>
+
+#include "body.h"
+#include "health.h"
+#include "rng.h"
+
+typedef enum {
+    // Monturas.
+    SPECIES_HORSE,
+    SPECIES_MULE,
+    SPECIES_DONKEY,
+    SPECIES_OX,
+    SPECIES_CAMEL,
+    SPECIES_ELEPHANT,
+    // Depredadores domables.
+    SPECIES_WOLF,
+    SPECIES_DOG,
+    SPECIES_TIGER,
+    SPECIES_PUMA,
+    SPECIES_FALCON,
+    SPECIES_RAVEN,
+    // Siempre hostiles.
+    SPECIES_BEAR,
+    SPECIES_HYENA,
+    SPECIES_COYOTE,
+    SPECIES_BOAR,
+    // Presas salvajes.
+    SPECIES_ANTELOPE,
+    SPECIES_REINDEER,
+    SPECIES_GAZELLE,
+    SPECIES_DEER,
+    SPECIES_HARE,
+    SPECIES_IBEX,
+    // Ganado.
+    SPECIES_GOAT,
+    SPECIES_CALF,
+    // Acuaticos y anfibios.
+    SPECIES_CROCODILE, // hostil: embosca desde el agua
+    SPECIES_TURTLE,    // presa: huye al agua
+    // Pequeños y venenosos (hostiles si los pisas).
+    SPECIES_SNAKE,
+    SPECIES_SCORPION,
+    SPECIES_SPIDER,
+    // Al final para no mover los numeros de las partidas guardadas.
+    SPECIES_EAGLE, // rapaz grande: caza en picado y se lleva la presa
+    SPECIES_SHEEP, // ganado: el rebaño del campamento, con su pelaje (src/sim/coats.h)
+    SPECIES_COUNT
+} Species;
+
+typedef enum { CLASS_MOUNT, CLASS_TAMEABLE, CLASS_HOSTILE, CLASS_PREY, CLASS_LIVESTOCK } AnimalClass;
+
+// Donde vive (para que aparezca), segun la region (src/sim/world.h): estepa, desierto, frio
+// (altiplano), bosque, costa de fiordos; agua: orillas de los lagos.
+enum { HAB_STEPPE = 1, HAB_DESERT = 2, HAB_COLD = 4, HAB_WATER = 8, HAB_FOREST = 16, HAB_COAST = 32 };
+
+typedef struct {
+    const char *name;  // UTF-8
+    const char *model; // id del inventario de assets
+    AnimalClass cls;
+    float speed;       // m/s a la carrera
+    float walk;        // m/s al paso
+    float size;        // m de largo (cabeza y cuerpo, sin la cola; los mas grandes de la especie, docs/TAMANOS.md):
+                       // un depredador caza presas de hasta hunt_max
+    float hp, damage, reach, cooldown;
+    WoundKind wound;
+    float sense;       // m: nota a depredadores (presa) u objetivos (cazador)
+    float tame_chance; // monturas: probabilidad del lazo
+    bool rideable;
+    float ride_speed;  // multiplica la velocidad del jinete
+    bool social;       // vive en grupo
+    bool flier;        // ave
+    bool defends;      // herido, embiste en vez de huir
+    float hunt_max;    // talla maxima de presa (0: no caza)
+    int meat, hide, milk; // al despiezar (carne, pieles) y leche por dia
+    int group_min, group_max;
+    int habitat;       // HAB_*
+    float rarity;      // peso al elegir que aparece (mayor, mas comun)
+    bool aquatic;      // nada: entra al agua (y alli no lo alcanzan los de tierra)
+    float venom;       // veneno por mordedura o picadura (vida que quita poco a poco)
+    float leash;       // m: no persigue mas alla de esto desde su guarida (0: sin limite)
+} SpeciesDef;
+
+typedef enum {
+    ANIMAL_WILD,
+    ANIMAL_BOUND,   // atado con el lazo, esperando comida (depredadores domables)
+    ANIMAL_TAMED,   // domado: sigue a la tribu
+    ANIMAL_SADDLED, // domado y ensillado: se monta
+    ANIMAL_DEAD,
+} AnimalState;
+
+typedef enum {
+    MODE_GRAZE,  // deambula o pasta
+    MODE_FLEE,   // huye
+    MODE_STALK,  // acecha (solitario, despacio)
+    MODE_CHASE,  // persigue a la carrera
+    MODE_EAT,    // come una presa abatida
+    MODE_RIVAL,  // pelea con un rival de su especie
+    MODE_FOLLOW, // sigue al jugador (domado, ganado pastoreado)
+    MODE_DRINK,  // con sed: va a la orilla (tx, tz) y bebe desde tierra
+} AnimalMode;
+
+// Lo menos que vadea un animal de tierra (m); los grandes, mas (species_wade). Mas hondo nadan: al huir, al
+// perseguir o siguiendo a la tribu cruzan un agua angosta (un rio); pastando, la rodean (docs/AGUA.md, fase 3).
+#define ANIMAL_WADE_MAX 0.3f
+#define ANIMAL_NARROW_WATER 40.0f // m: un agua con tierra a menos de esto (en la direccion del paso) se cruza
+#define ANIMAL_SUNK_COLD 2.5f     // vida por segundo que quita el agua helada a quien cayo por el hielo
+
+// Objetivo: un animal (indice) o una persona (indice en FaunaCtx.humans).
+typedef enum { TGT_NONE, TGT_ANIMAL, TGT_HUMAN } TargetKind;
+
+typedef struct {
+    bool used;
+    Species species;
+    AnimalState state;
+    AnimalMode mode;
+    float x, z, yaw;
+    float alt;            // aves: altura de vuelo sobre el suelo
+    float home_x, home_z; // centro de su territorio (o donde lo dejo el pastor)
+    float tx, tz;         // destino al deambular
+    float flee_x, flee_z; // de donde huye
+    float timer;          // hasta elegir otro destino
+    bool fleeing;
+    bool ridden;
+    float speed;          // m/s en el ultimo paso (para la animacion)
+    Health h;
+    int group;            // grupo (manada, rebaño); -1 solitario
+    TargetKind tkind;
+    int target;
+    float cooldown, attack_anim, hit_anim;
+    float alert;          // s: asustado (huye de lo que lo asusto)
+    float fear_humans;    // s: huye de las personas (le hicieron daño)
+    float hunger;         // [0, 1+]: con hambre (> 0.5) un cazador sale a cazar
+    float thirst;         // [0, 2]: los de la tribu beben junto al agua (src/sim/water.h)
+    float stamina;        // [0, 1]: la carrera cansa (la manada caza por agotamiento)
+    float rival_timer;    // s: pelea de rivales en curso
+    float clock;          // s de vida (aves domadas: vuelo en circulos)
+    float bound_timer;    // s: atado; si no come, se suelta
+    float corpse;         // s que lleva muerto
+    float eaten;          // [0, 1]: cuanto se comieron del cadaver
+    bool butchered;       // despiezado
+    bool milked;          // ordeñado hoy
+    bool weakened;        // con poca vida: el lazo puede atarlo
+    bool killed_by_human; // muerto a manos de una persona (para el registro)
+    // La cria (v0.7.1): sexo, lo heredado, la edad y la preñez. En cero en las partidas viejas.
+    unsigned char sex;    // SEX_UNSET (se asigna solo en fauna_update), SEX_FEMALE o SEX_MALE
+    float pace;           // velocidad heredada: +-TRAIT_MAX sobre la de su especie (montado)
+    float grit;           // aguante heredado: +-TRAIT_MAX (montado, se cansa menos)
+    float foal;           // dias que le faltan para ser adulto (0: adulto); el potro no se monta
+    float pregnant;       // dias que le faltan para parir (0: no esta preñada)
+    float sunk;           // s que le quedan forcejeando en el agua helada (cayo por el hielo, v0.11.2); 0: no
+} Animal;
+
+// Personas cerca de la fauna (jugador, tribu, enemigos). El indice 0 suele ser el jugador.
+typedef struct {
+    float x, z;
+    bool down;     // abatida: los animales la ignoran
+    bool sneaking; // acechando: cuesta mas verla
+    bool enemy;    // enemigo de la tribu: los animales domados la atacan
+    bool hurt;     // malherida o sangrando: los cuervos la rondan
+} FaunaHuman;
+
+typedef struct {
+    const FaunaHuman *humans;
+    int human_count;
+    float px, pz;       // jugador (lo siguen los domados y el ganado)
+    bool player_moving; // pastorear: el ganado sigue al jugador que camina cerca
+    float camp_x, camp_z;
+    bool night;
+    // Profundidad del agua en (x, z) (<= 0 en seco); NULL: no hay agua.
+    float (*water_depth)(void *ud, float x, float z);
+    void *water_ud;
+    bool grass;         // hay pasto (sin nieve): los herbivoros domados pastan solos
+    bool caravan;       // la tribu va en marcha (migra): el ganado y las monturas de la tribu la siguen
+    // El hielo en (x, z) [0, 1] (con ICE_WALKABLE se camina, y puede romperse); NULL: no hay hielo. Con el mismo
+    // water_ud. water_depth da 0 sobre el hielo que aguanta.
+    float (*ice)(void *ud, float x, float z);
+} FaunaCtx;
+
+typedef enum {
+    FEV_BITE_HUMAN,  // un animal ataca a una persona (el juego aplica el daño)
+    FEV_KILL,        // un depredador abatio una presa
+    FEV_RIVAL_WON,   // un rival echa a otro de su territorio
+    FEV_BREAK_FREE,  // un animal atado se solto del lazo
+    FEV_PREY_ALARM,  // una presa noto a un cazador y su grupo huye
+    FEV_HUNGRY,      // un animal de la tribu tiene hambre (pasto, forraje o carne)
+    FEV_STARVED,     // un animal de la tribu se fue por hambre (vuelve a ser salvaje)
+    FEV_THIRSTY,     // un animal de la tribu tiene sed (llevalo al agua o dale de beber)
+    FEV_PARCHED,     // un animal de la tribu se fue por sed
+    FEV_ICE,         // rompio el hielo y cayo al agua helada (forcejea: sunk)
+    FEV_DROWNED,     // se ahogo bajo el hielo
+} FaunaEventKind;
+
+typedef struct {
+    FaunaEventKind kind;
+    int animal; // quien
+    int other;  // a quien (animal o persona)
+    float damage;
+    WoundKind wound;
+    float venom;
+} FaunaEvent;
+
+#define FAUNA_EVENTS_MAX 32
+typedef struct {
+    FaunaEvent ev[FAUNA_EVENTS_MAX];
+    int n;
+} FaunaEvents;
+
+const SpeciesDef *species_def(Species s);
+bool species_is_prey(Species s); // presa de los cazadores (monturas, presas y ganado)
+// Hasta donde vadea (m, de ANIMAL_WADE_MAX a 1,2) y cuanto pesa (kg) un animal de esa talla.
+float species_wade(const SpeciesDef *d);
+float species_mass(const SpeciesDef *d);
+// Busca una especie por el final de su id ("lobo", "caballo_estepario"); -1 si no.
+int species_find(const char *name);
+
+void animal_init(Animal *a, Species s, float x, float z);
+
+// Toda la fauna a la vez (las relaciones entre animales necesitan verlos a todos).
+// events puede ser NULL.
+void fauna_update(Animal *a, int n, const FaunaCtx *ctx, Rng *rng, float dt, FaunaEvents *events);
+// Un solo animal con el jugador en (px, pz) (sin otros animales).
+void animal_update(Animal *a, float dt, float px, float pz, Rng *rng);
+
+// Daño a un animal. by_human: lo hirio una persona (las presas le temen, la alarma
+// se contagia al grupo: pasa a todos los del mismo grupo en a[0..n)).
+// Devuelve el indice de la herida o -1.
+int animal_hurt(Animal *a, int n, int idx, Rng *rng, float damage, WoundKind kind, int part, bool by_human,
+                int attacker_human);
+
+typedef enum {
+    TAME_OK,         // domado (montura) o atado (depredador)
+    TAME_FAILED,     // se zafo del lazo
+    TAME_TOO_STRONG, // un depredador entero: hay que debilitarlo antes
+    TAME_NEVER,      // no se puede domar (hostil, presa salvaje)
+    TAME_ALREADY,    // ya es de la tribu
+} TameResult;
+
+// Lazo. bonus suma a la probabilidad (p. ej., un jinete habil). Una montura queda
+// domada; un depredador debilitado queda atado (ANIMAL_BOUND) hasta que coma.
+TameResult animal_lasso(Animal *a, Rng *rng, float bonus, float camp_x, float camp_z);
+// Compatibilidad: true si el lazo lo deja domado o atado.
+bool animal_try_tame(Animal *a, Rng *rng, float bonus, float camp_x, float camp_z);
+// Dar de comer a un animal atado: queda domado y sigue a la tribu.
+bool animal_feed(Animal *a, float camp_x, float camp_z);
+// Come el que tenga la tribu: carne (cazadores) o forraje (los demas). false si no le toca o no tiene hambre.
+bool animal_feed_tamed(Animal *a, bool meat);
+// Darle de beber (agua de un odre o del acopio). false si no es de la tribu o no tiene sed.
+bool animal_give_water(Animal *a);
+// ¿Come carne? (los cazadores); los demas pastan o comen forraje.
+bool species_eats_meat(Species s);
+bool animal_domestic(const Animal *a); // domado o ensillado
+// Ensillar: solo animales domados y montables.
+bool animal_saddle(Animal *a);
+bool animal_can_ride(const Animal *a);
+// Ordeñar (ganado, una vez al dia): devuelve la leche obtenida.
+int animal_milk(Animal *a);
+// Sacrificar un animal de la tribu (ganado).
+bool animal_slaughter(Animal *a);
+// Despiezar un cadaver: carne y pieles (menos si se lo comieron). false si no se puede.
+bool animal_butcher(Animal *a, int *meat, int *hide);
+// Nuevo dia: se puede volver a ordeñar.
+void animal_new_day(Animal *a);
+
+// ---------------------------------------------------------------- cria (v0.7.1)
+// Las monturas (menos la mula, que no se cria, y el elefante) y el ganado se crian en el
+// campamento: una hembra adulta, bien comida y sin preñar, con un macho adulto de su especie,
+// queda preñada; a los GESTATION_DAYS pare un potro que tarda FOAL_DAYS en ser adulto. El potro
+// hereda la velocidad y el aguante de sus padres (el promedio, con algo de azar).
+enum { SEX_UNSET, SEX_FEMALE, SEX_MALE };
+#define TRAIT_MAX 0.25f       // lo mas que se aparta de su especie (+-25 %)
+#define TRAIT_NOISE 0.05f     // el azar de cada cria
+#define GESTATION_DAYS 3.0f
+#define FOAL_DAYS 4.0f
+#define BREED_CHANCE 0.35f    // por dia, si se dan las condiciones
+
+bool species_breeds(Species s);
+bool animal_adult(const Animal *a);
+// Sexo y rasgos de un animal nuevo (salvaje o de partidas viejas), a partir de una semilla.
+void animal_roll_traits(Animal *a, uint32_t seed);
+// ¿Puede quedar preñada esta hembra de ese macho? (misma especie, adultos, de la tribu, bien comidos)
+bool animal_can_conceive(const Animal *mother, const Animal *father);
+// Lo que hereda un potro: el promedio de los padres mas un poco de azar (sin pasar de TRAIT_MAX).
+void animal_foal_traits(const Animal *mother, const Animal *father, Rng *rng, float *pace, float *grit);
+// El potro recien nacido junto a su madre: de la tribu, con lo heredado y sexo al azar.
+void animal_birth(Animal *foal, const Animal *mother, const Animal *father, Rng *rng);
+// Un dia de cria en un rebaño (idx: los animales de a que estan en el campamento): los potros
+// crecen, las preñadas cuentan (las que llegan a cero paren: sus potros van a births, hasta
+// max_births, y no paren si no hay lugar) y las hembras listas pueden quedar preñadas del mejor
+// macho. Devuelve cuantos nacieron.
+int herd_breed_day(Animal *a, const int *idx, int nidx, Rng *rng, float chance, Animal *births, int max_births);
+
+// Cuerpo aproximado para los impactos (zonas de fiera), segun su talla.
+// Local: +Y arriba, +Z hacia delante (src/sim/body.h).
+void animal_body(const Animal *a, BodyPose *out);
+
+#endif
