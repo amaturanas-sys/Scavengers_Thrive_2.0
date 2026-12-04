@@ -36,7 +36,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 # Lo que puede haber en la raiz y en src/ (algo nuevo se agrega aca, a la vista en el PR).
 RAIZ_ARCHIVOS = {".gitignore", ".gitattributes", "AGENTS.md", "CMakeLists.txt", "README.md", "VERSION"}
-RAIZ_CARPETAS = {".claude", ".github", "android", "assets", "docs", "src", "tests", "tools"}
+RAIZ_CARPETAS = {".claude", ".github", "android", "arte", "assets", "docs", "src", "tests", "tools"}
 SRC_PERMITIDOS = {"entities", "game", "sim", "ui", "world", "main.c", "platform.c", "platform.h"}
 # Basura que nunca va al repositorio, este donde este.
 PROHIBIDOS = re.compile(r"(^|/)(__pycache__/|[^/]*\.pyc$|[^/]*\.log$|build_log\.txt$|[^/]*\.(orig|rej|bak)$|campamento\.json$)")
